@@ -13,6 +13,32 @@ There is no LLM inside agent-fit. It is a set of rules written as data. The same
 | `single_agent` | The next step depends on results, or the task is open ended. |
 | `multi_agent` | Subtasks must run separately and stay isolated. |
 
+## Try it in two minutes
+
+You need Node 24.20.0 (see `.nvmrc`) and pnpm.
+
+```
+git clone https://github.com/MychelGarzon/agent-fit.git
+cd agent-fit
+pnpm install
+pnpm build
+node packages/mcp/scripts/try.ts
+```
+
+The demo calls the server with this task: "Can you build me an AI agent that keeps an eye on our website and texts me if it goes down? It happens every few weeks." You get:
+
+```
+approach: workflow
+accepted:   writes = irreversible  (quote: "texts me if it goes down")
+downgraded: sensitiveData (not_in_task_text)
+provisional guardrail items: 6
+open question: sensitiveData (assumed both)
+```
+
+The task asks for an "AI agent", but the steps are fixed and need no judgment, so the answer is a plain workflow. The demo also gives a made-up quote for `sensitiveData`. The server checks it against the task text, finds nothing, and rejects it. An unknown risk field is treated as the strictest case, so a guardrail is still added.
+
+To use it inside Claude Code, see "Use it" below.
+
 ## How it works
 
 The engine takes a task profile with nine fields:
@@ -110,7 +136,7 @@ The rule: the tool-assisted model counts as better only if it covers at least 10
 | LLM, long answer (700 words) | 64 of 163 (39.3%) | 529 |
 | LLM with the tool | 76 of 165 (46.1%) | 575 |
 
-Result: the tool-assisted model was 6.8 points above the long baseline. The rule needed 10. Re-grading gave the same grade 96.8% of the time (60 of 62). **The pre-registered reading was not met.** At this sample size no difference was detected. The tool-assisted model also wrote about 9% more words, and the amount per 100 words was nearly the same (0.32 against 0.30). The test is exploratory because the checklists were seen before grading.
+Result: the tool-assisted model was 6.8 points above the long baseline. The rule needed 10. Re-grading gave the same grade 96.8% of the time (60 of 62). **The reading fixed in advance was not met.** At this sample size no difference was detected. The tool-assisted model also wrote about 9% more words, and the amount per 100 words was nearly the same (0.32 against 0.30). The test is exploratory because the checklists were seen before grading.
 
 Full tables, deviations from the plan and raw files are in `evals/guardrails-assisted-run/RESULTS.md`.
 
