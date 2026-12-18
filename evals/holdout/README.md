@@ -11,4 +11,4 @@ each post (the excerpt). `template.csv` is the blinded labelling template made f
 - Posts may be edited or deleted later. If a hash no longer matches, the post changed (or the
   conversion did), and the labels were made on the earlier text.
 
-- The excerpts in `cases.json`, `template.csv` and the label files are short quotes from public n8n community forum posts. They are kept for research and testing, each with a link to the original post. The posts belong to their authors. If an author wants an excerpt removed, open an issue and it will be removed.
+- The excerpts in `cases.json`, `template.csv` and the label files are short quotes or paraphrases of public n8n community forum posts. Where an excerpt is a paraphrase, the file says so. They are kept for research and testing, each with a link to the original post. The posts belong to their authors. If an author wants an excerpt removed, open an issue and it will be removed.
