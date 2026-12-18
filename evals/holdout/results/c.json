@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "date": "2026-12-17T12:34:20.120Z",
+    "runs_per_case": 3,
+    "frozen_json_sha256": "a837618f39a0b5289fb22030ad0feb6b416f20ce1796a4c66f763cf1aadd9e0e"
+  },
+  "results": [
+    {
+      "caseId": "h01",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task consists of deterministic rules, structured menu options, database operations, and state-based routing that can be fully handled by standard flow logic without an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 378,
+            "output": 41,
+            "thinking": 320
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task follows a deterministic menu-driven interaction to route choices, update Google Sheets, and pause automation without needing an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 378,
+            "output": 34,
+            "thinking": 271
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task follows a predefined, rule-based menu flow for Google Sheets operations and human transfer without requiring any natural language processing or dynamic tool selection.",
+          "retries": 0,
+          "tokens": {
+            "input": 378,
+            "output": 37,
+            "thinking": 352
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h02",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed set of steps (fetch email, upload files to OneDrive), using an LLM solely for the bounded task of classifying the email context into claims, admin, or renewal.",
+          "retries": 0,
+          "tokens": {
+            "input": 267,
+            "output": 54,
+            "thinking": 297
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed set of steps (reading emails and saving files to OneDrive), using an LLM only for the bounded classification task of categorizing the email type and identifying the client.",
+          "retries": 0,
+          "tokens": {
+            "input": 267,
+            "output": 53,
+            "thinking": 279
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed pipeline of fetching emails and saving files to OneDrive, requiring an LLM only for the bounded task of classifying the email into claims, admin, or renewal categories.",
+          "retries": 0,
+          "tokens": {
+            "input": 267,
+            "output": 51,
+            "thinking": 368
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h03",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task consists of a deterministic sequence of automated pipeline steps (ML processing, API scheduling, notifications) where LLMs perform bounded content generation tasks like drafting ad prompts and captions.",
+          "retries": 0,
+          "tokens": {
+            "input": 1101,
+            "output": 50,
+            "thinking": 497
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed, deterministic sequence of steps (Cron trigger, ML prediction, image generation, posting, notifications) where LLMs are only used for bounded tasks like drafting ad prompts and caption options.",
+          "retries": 0,
+          "tokens": {
+            "input": 1101,
+            "output": 55,
+            "thinking": 318
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The architecture follows a fixed, deterministic sequence of pipeline steps (ML execution, ad generation, approval wait, posting) with LLMs used for bounded tasks like prompt and caption generation.",
+          "retries": 0,
+          "tokens": {
+            "input": 1101,
+            "output": 51,
+            "thinking": 376
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h04",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The video generation process follows a fixed sequence of steps (scriptwriting, voiceover, image/video generation, audio stitching), where an LLM is only needed for the bounded task of drafting the script and prompts.",
+          "retries": 0,
+          "tokens": {
+            "input": 229,
+            "output": 58,
+            "thinking": 392
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Video creation follows a fixed, sequential pipeline (scripting, asset generation, voiceover, final rendering) where the LLM is only needed for bounded tasks like writing the story and generating image prompts.",
+          "retries": 0,
+          "tokens": {
+            "input": 229,
+            "output": 55,
+            "thinking": 408
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The video generation process follows a fixed pipeline (scripting, voiceover, image/video generation, and stitching) where LLMs perform bounded tasks like story writing and visual prompt drafting.",
+          "retries": 0,
+          "tokens": {
+            "input": 229,
+            "output": 52,
+            "thinking": 445
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h05",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The pipeline relies on a fixed sequence of audio processing and conversion tools, using an LLM only for bounded tasks like musical interpretation and text transcription.",
+          "retries": 0,
+          "tokens": {
+            "input": 729,
+            "output": 44,
+            "thinking": 871
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The pipeline follows a fixed sequence of audio processing and MIR tools, using an LLM for bounded tasks like musical interpretation and structural analysis.",
+          "retries": 0,
+          "tokens": {
+            "input": 729,
+            "output": 42,
+            "thinking": 497
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed pipeline of specialized audio processing and notation tools, with an LLM handling bounded tasks like musical interpretation or lyric formatting.",
+          "retries": 0,
+          "tokens": {
+            "input": 729,
+            "output": 43,
+            "thinking": 559
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h06",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires an AI agent that dynamically queries a database using tools while maintaining conversation memory across multi-turn user interactions.",
+          "retries": 0,
+          "tokens": {
+            "input": 459,
+            "output": 34,
+            "thinking": 258
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires an interactive chatbot that dynamically chooses tools (like database lookup) and maintains conversation state across multi-turn user interactions.",
+          "retries": 0,
+          "tokens": {
+            "input": 459,
+            "output": 36,
+            "thinking": 437
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires an AI agent with chat memory that dynamically selects tools (database queries) and actions based on multi-turn user conversation.",
+          "retries": 0,
+          "tokens": {
+            "input": 459,
+            "output": 37,
+            "thinking": 329
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h07",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "The system involves distinct responsibilities—interactive user chat, automated background email extraction, and customer support drafting with Shopify tools—that require separate execution triggers, contexts, and tool permissions.",
+          "retries": 0,
+          "tokens": {
+            "input": 326,
+            "output": 46,
+            "thinking": 1129
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "The system requires separate agents to isolate distinct contexts and permissions for background email drafting, automated Google Sheets data extraction, Shopify API lookups, and real-time user conversation.",
+          "retries": 0,
+          "tokens": {
+            "input": 326,
+            "output": 44,
+            "thinking": 904
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "The assistant spans distinct roles—real-time conversational chat, background email parsing to Sheets, and Shopify-integrated email drafting—requiring separate contexts, triggers, and tool permissions.",
+          "retries": 0,
+          "tokens": {
+            "input": 326,
+            "output": 46,
+            "thinking": 876
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h08",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Construction project management uses predefined workflows and tool integrations, with LLMs handling specific bounded tasks like summarizing daily logs and drafting progress reports.",
+          "retries": 0,
+          "tokens": {
+            "input": 391,
+            "output": 41,
+            "thinking": 1957
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Construction project management relies on structured, event-driven workflows where LLMs are best used for bounded tasks like extracting data from unstructured daily reports and drafting weekly updates.",
+          "retries": 0,
+          "tokens": {
+            "input": 391,
+            "output": 47,
+            "thinking": 769
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The core process follows fixed trigger-and-action steps across tools, using an LLM for bounded tasks like extracting action items from site notes and drafting report summaries.",
+          "retries": 0,
+          "tokens": {
+            "input": 391,
+            "output": 48,
+            "thinking": 696
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h09",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The core requirements—scheduling, booking validation, notification triggers, and access control—rely entirely on deterministic business logic and database operations best implemented with fixed workflows.",
+          "retries": 0,
+          "tokens": {
+            "input": 289,
+            "output": 40,
+            "thinking": 369
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task requires deterministic transactional operations like booking management, schedule checking, and role-based access control, which are best implemented using fixed logic workflows without an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 289,
+            "output": 41,
+            "thinking": 359
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The core requirements—schedule management, double-booking checks, role-based access, and notifications—are deterministic business logic and database CRUD operations best handled by fixed workflow steps without an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 289,
+            "output": 47,
+            "thinking": 474
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "h10",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The automation follows a deterministic process (read sheet, search store, add to cart), using an LLM for the bounded task of matching sheet items to search results.",
+          "retries": 0,
+          "tokens": {
+            "input": 290,
+            "output": 48,
+            "thinking": 1205
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed set of steps (read spreadsheet, search store, add to cart), but an LLM step is needed to match product names and brands to search results.",
+          "retries": 0,
+          "tokens": {
+            "input": 290,
+            "output": 51,
+            "thinking": 609
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The automation follows a fixed sequence of steps (reading Google Sheets, searching, and adding to cart), with an LLM step used for matching product names and brands to the best search results.",
+          "retries": 0,
+          "tokens": {
+            "input": 290,
+            "output": 53,
+            "thinking": 1197
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "r01",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed sequence of steps, using an LLM only to extract relevant user details from unstructured access request emails.",
+          "retries": 0,
+          "tokens": {
+            "input": 217,
+            "output": 40,
+            "thinking": 995
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The process follows a predictable, deterministic sequence of steps (receive email, submit form/API request, generate link, send email) that requires no dynamic decision-making or LLM generation.",
+          "retries": 0,
+          "tokens": {
+            "input": 217,
+            "output": 46,
+            "thinking": 501
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a predefined sequence of actions, using an LLM solely for the bounded task of extracting user details from incoming email requests.",
+          "retries": 0,
+          "tokens": {
+            "input": 217,
+            "output": 42,
+            "thinking": 914
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "r02",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task follows a fixed, scheduled sequence of deterministic steps (checking match times, fetching images, posting, and tracking state to prevent duplicates) without requiring an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 215,
+            "output": 42,
+            "thinking": 539
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The process relies on predictable triggers and fixed steps (checking schedules, posting to APIs, and tracking state) without requiring dynamic decision-making or an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 215,
+            "output": 40,
+            "thinking": 616
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "This is a deterministic, time-and-event-triggered task requiring fixed API calls and state tracking without needing LLM decision-making or text generation.",
+          "retries": 0,
+          "tokens": {
+            "input": 215,
+            "output": 39,
+            "thinking": 442
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "r03",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The daily fetching and filtering steps are fixed, while an LLM is uniquely needed for the bounded task of evaluating tender text against company criteria.",
+          "retries": 0,
+          "tokens": {
+            "input": 198,
+            "output": 43,
+            "thinking": 355
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed daily pipeline of fetching published tenders and notifying the team, with a bounded LLM step to analyze unstructured tender details and classify their relevance to the company.",
+          "retries": 0,
+          "tokens": {
+            "input": 198,
+            "output": 50,
+            "thinking": 331
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The pipeline follows fixed routine steps (fetching tenders and sending notifications), with an LLM performing the bounded job of evaluating tender text against the company's criteria.",
+          "retries": 0,
+          "tokens": {
+            "input": 198,
+            "output": 47,
+            "thinking": 463
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "r04",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "A single agent can dynamically select tools to check schedules and prices or escalate complex inquiries to a nurse based on the incoming message.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 35,
+            "thinking": 433
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The model needs to dynamically interpret varied incoming customer messages, call tools to check schedules and prices, and decide when to escalate complex issues to a nurse.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 40,
+            "thinking": 733
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "A single agent can dynamically inspect open-ended incoming messages, call tools to check schedules and prices, and decide when to answer or escalate to a nurse.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 41,
+            "thinking": 582
+          }
+        }
+      ]
+    },
+    {
+      "caseId": "r05",
+      "runs": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Finding potential sponsors requires dynamic web research and tool choice at runtime, followed by drafting personalized outreach.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 29,
+            "thinking": 592
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Finding suitable sponsor companies requires dynamic web searching and research steps at run time before drafting customized emails for human review.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 32,
+            "thinking": 799
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Finding suitable sponsor companies requires dynamic web search and tool selection at runtime, followed by drafting tailored outreach emails for human review.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 34,
+            "thinking": 568
+          }
+        }
+      ]
+    }
+  ]
+}

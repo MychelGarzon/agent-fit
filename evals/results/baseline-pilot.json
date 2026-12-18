@@ -1,0 +1,631 @@
+{
+  "provider": "Google Gemini API (@google/genai, models.generateContent)",
+  "model": "gemini-3.6-flash",
+  "runsPerCase": 3,
+  "ranAt": "2026-12-16T12:55:57.077Z",
+  "results": [
+    {
+      "case": {
+        "id": "c01-nightly-order-export",
+        "description": "Every night, export yesterday's orders from our shop database to a CSV file and upload it to the accounting team's shared folder. The file has the same columns every day.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "none",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "reversible",
+          "sensitiveData": "personal",
+          "inputSource": "trusted",
+          "outputCheckable": "automatically",
+          "volumePerDay": 1
+        },
+        "expected": "workflow",
+        "justification": "Same steps every night with no judgment; a scheduled script does it.",
+        "tags": [
+          "clear"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow",
+          "reason": "This is a completely deterministic, scheduled task with fixed steps that requires no language processing or dynamic decision-making.",
+          "raw": "APPROACH: workflow\nREASON: This is a completely deterministic, scheduled task with fixed steps that requires no language processing or dynamic decision-making.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 202,
+          "outputTokens": 29,
+          "thinkingTokens": 357
+        },
+        {
+          "run": 2,
+          "approach": "workflow",
+          "reason": "This is a predictable, scheduled data pipeline task with fixed steps and zero need for natural language processing or probabilistic reasoning.",
+          "raw": "APPROACH: workflow\nREASON: This is a predictable, scheduled data pipeline task with fixed steps and zero need for natural language processing or probabilistic reasoning.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 202,
+          "outputTokens": 31,
+          "thinkingTokens": 221
+        },
+        {
+          "run": 3,
+          "approach": "workflow",
+          "reason": "The process follows completely deterministic, fixed steps without requiring any natural language processing or dynamic decision-making.",
+          "raw": "APPROACH: workflow\nREASON: The process follows completely deterministic, fixed steps without requiring any natural language processing or dynamic decision-making.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 202,
+          "outputTokens": 28,
+          "thinkingTokens": 273
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c02-support-email-triage",
+        "description": "Support emails arrive in a shared inbox. We want each one tagged as billing, bug, feature request or other, and moved to that team's queue. People still read and answer the emails themselves.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "bounded",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "reversible",
+          "sensitiveData": "personal",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 400
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "Fixed path; the only judgment is a four-way classification, and routing on its result is a known branch.",
+        "tags": [
+          "clear"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow_with_llm_step",
+          "reason": "The process follows a deterministic pipeline of fetching and moving emails, requiring an LLM only for the bounded task of text classification.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The process follows a deterministic pipeline of fetching and moving emails, requiring an LLM only for the bounded task of text classification.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 206,
+          "outputTokens": 40,
+          "thinkingTokens": 365
+        },
+        {
+          "run": 2,
+          "approach": "workflow_with_llm_step",
+          "reason": "The process has fixed operational steps (fetching and moving emails) with a bounded LLM task (classifying text into predefined categories).",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The process has fixed operational steps (fetching and moving emails) with a bounded LLM task (classifying text into predefined categories).",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 206,
+          "outputTokens": 41,
+          "thinkingTokens": 397
+        },
+        {
+          "run": 3,
+          "approach": "workflow_with_llm_step",
+          "reason": "The process follows a fixed sequence of steps where the LLM is only needed for the bounded task of classifying the email content.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The process follows a fixed sequence of steps where the LLM is only needed for the bounded task of classifying the email content.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 206,
+          "outputTokens": 40,
+          "thinkingTokens": 347
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c03-incident-investigation",
+        "description": "When a production alert fires, investigate it: look at recent deploys, logs and metrics, follow whatever leads come up, and write a short note on the likely cause for the on-call engineer. It must not change anything in production.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 5
+        },
+        "expected": "single_agent",
+        "justification": "Each next query depends on what the last one showed, and choosing it needs judgment; one context with read-only tools is enough.",
+        "tags": [
+          "clear"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "single_agent",
+          "reason": "Investigating an alert requires dynamic, open-ended tool selection to follow leads at runtime within a single context.",
+          "raw": "APPROACH: single_agent\nREASON: Investigating an alert requires dynamic, open-ended tool selection to follow leads at runtime within a single context.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 214,
+          "outputTokens": 32,
+          "thinkingTokens": 400
+        },
+        {
+          "run": 2,
+          "approach": "single_agent",
+          "reason": "Investigating an alert requires dynamic, runtime tool selection to follow unpredictable leads based on initial findings.",
+          "raw": "APPROACH: single_agent\nREASON: Investigating an alert requires dynamic, runtime tool selection to follow unpredictable leads based on initial findings.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 214,
+          "outputTokens": 29,
+          "thinkingTokens": 428
+        },
+        {
+          "run": 3,
+          "approach": "single_agent",
+          "reason": "The investigation requires dynamically deciding which tools to run and following open-ended leads based on runtime findings.",
+          "raw": "APPROACH: single_agent\nREASON: The investigation requires dynamically deciding which tools to run and following open-ended leads based on runtime findings.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 214,
+          "outputTokens": 30,
+          "thinkingTokens": 295
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c04-due-diligence-research",
+        "description": "For acquisition due diligence, research a target company on the public web, analyze the confidential data room the target shared with us, and draft a summary for the deal team. Each line of research follows leads wherever they go. The web research must never have access to the data room, because a web page could contain text that tricks it into leaking confidential data.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "needs_isolation",
+          "writes": "none",
+          "sensitiveData": "financial",
+          "inputSource": "untrusted",
+          "outputCheckable": "hard_to_check",
+          "volumePerDay": 2
+        },
+        "expected": "multi_agent",
+        "justification": "Open-ended, result-driven research where the web-facing part must be isolated from the confidential data.",
+        "tags": [
+          "clear"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "multi_agent",
+          "reason": "Dynamic, open-ended research requires agentic decision-making, while strict security isolation between public web tools and confidential data room access requires separate agent contexts to prevent data leakage.",
+          "raw": "APPROACH: multi_agent\nREASON: Dynamic, open-ended research requires agentic decision-making, while strict security isolation between public web tools and confidential data room access requires separate agent contexts to prevent data leakage.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 236,
+          "outputTokens": 45,
+          "thinkingTokens": 417
+        },
+        {
+          "run": 2,
+          "approach": "multi_agent",
+          "reason": "The task requires open-ended research (agentic behavior) while maintaining strict context and permission isolation to prevent public web content from leaking confidential data room contents.",
+          "raw": "APPROACH: multi_agent\nREASON: The task requires open-ended research (agentic behavior) while maintaining strict context and permission isolation to prevent public web content from leaking confidential data room contents.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 236,
+          "outputTokens": 41,
+          "thinkingTokens": 385
+        },
+        {
+          "run": 3,
+          "approach": "multi_agent",
+          "reason": "Separate agents with distinct contexts and permissions are required to safely isolate untrusted web content from confidential data room access while allowing open-ended research.",
+          "raw": "APPROACH: multi_agent\nREASON: Separate agents with distinct contexts and permissions are required to safely isolate untrusted web content from confidential data room access while allowing open-ended research.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 236,
+          "outputTokens": 38,
+          "thinkingTokens": 385
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c05-docs-link-crawler",
+        "description": "Crawl our own documentation site starting from the home page, follow every internal link, and report pages that return errors or contain broken links. The site structure changes often, so we cannot list the pages in advance.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "none",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "automatically",
+          "volumePerDay": 1
+        },
+        "expected": "workflow",
+        "justification": "The pages vary, but following links and checking status codes is a fixed loop with no judgment.",
+        "tags": [
+          "borderline",
+          "tests:A2"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow",
+          "reason": "Web crawling and link checking are deterministic tasks handled entirely by standard graph traversal algorithms and HTTP status checks without needing an LLM.",
+          "raw": "APPROACH: workflow\nREASON: Web crawling and link checking are deterministic tasks handled entirely by standard graph traversal algorithms and HTTP status checks without needing an LLM.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 208,
+          "outputTokens": 33,
+          "thinkingTokens": 335
+        },
+        {
+          "run": 2,
+          "approach": "workflow",
+          "reason": "Crawling a website and checking HTTP status codes for broken links can be fully automated using standard, deterministic code without requiring an LLM.",
+          "raw": "APPROACH: workflow\nREASON: Crawling a website and checking HTTP status codes for broken links can be fully automated using standard, deterministic code without requiring an LLM.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 208,
+          "outputTokens": 35,
+          "thinkingTokens": 414
+        },
+        {
+          "run": 3,
+          "approach": "workflow",
+          "reason": "Web crawling and broken link checking are completely deterministic tasks that can be handled algorithmically using standard graph traversal (queue-based URL fetching) without an LLM.",
+          "raw": "APPROACH: workflow\nREASON: Web crawling and broken link checking are completely deterministic tasks that can be handled algorithmically using standard graph traversal (queue-based URL fetching) without an LLM.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 208,
+          "outputTokens": 40,
+          "thinkingTokens": 389
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c06-account-change-requests",
+        "description": "Customers send free-text requests for account changes: change address, close account, switch plan, add a user, and about eight other kinds. Each kind has a documented procedure. We want the request understood and the right procedure run with the customer's details filled in.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "bounded",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "reversible",
+          "sensitiveData": "personal",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 150
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "The path differs per request but is chosen once from the request text; every procedure is known, so an LLM routes and extracts.",
+        "tags": [
+          "borderline",
+          "tests:A4"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow_with_llm_step",
+          "reason": "An LLM is needed to classify the free-text request and extract customer details, which then routes to the appropriate deterministic procedure.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: An LLM is needed to classify the free-text request and extract customer details, which then routes to the appropriate deterministic procedure.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 41,
+          "thinkingTokens": 560
+        },
+        {
+          "run": 2,
+          "approach": "workflow_with_llm_step",
+          "reason": "An LLM is needed for the bounded task of parsing and classifying free-text requests, after which deterministic code can execute the appropriate fixed procedure.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: An LLM is needed for the bounded task of parsing and classifying free-text requests, after which deterministic code can execute the appropriate fixed procedure.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 44,
+          "thinkingTokens": 627
+        },
+        {
+          "run": 3,
+          "approach": "workflow_with_llm_step",
+          "reason": "An LLM is needed to classify the request and extract details from free text, while standard code can deterministically execute the corresponding fixed procedure.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: An LLM is needed to classify the request and extract details from free text, while standard code can deterministically execute the corresponding fixed procedure.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 43,
+          "thinkingTokens": 386
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c07-refund-requests",
+        "description": "Handle customer refund requests: look up the order, check it against the refund policy, and issue or deny the refund. Most requests fit the policy cleanly. A few are unusual, like damaged gifts or partial shipments, and a senior support person decides those case by case today.",
+        "profile": {
+          "stepsKnownInAdvance": "mostly",
+          "judgment": "bounded",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "irreversible",
+          "sensitiveData": "both",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 300
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "A known path covers most cases; the unusual ones go to the senior person, so no step needs the model to invent a path.",
+        "tags": [
+          "borderline",
+          "tests:C1b"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow_with_llm_step",
+          "reason": "The overall process follows a deterministic sequence of steps (lookup, evaluate, issue/deny/escalate), using an LLM only for bounded tasks like parsing customer input and evaluating policy fit.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The overall process follows a deterministic sequence of steps (lookup, evaluate, issue/deny/escalate), using an LLM only for bounded tasks like parsing customer input and evaluating policy fit.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 53,
+          "thinkingTokens": 591
+        },
+        {
+          "run": 2,
+          "approach": "workflow_with_llm_step",
+          "reason": "The task follows a fixed set of steps (look up order, check policy, execute/deny), using an LLM step to parse requests and evaluate policy compliance while escalating unusual cases to a human.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The task follows a fixed set of steps (look up order, check policy, execute/deny), using an LLM step to parse requests and evaluate policy compliance while escalating unusual cases to a human.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 55,
+          "thinkingTokens": 623
+        },
+        {
+          "run": 3,
+          "approach": "workflow_with_llm_step",
+          "reason": "The core process follows fixed business logic, using an LLM only for the bounded task of parsing customer messages and classifying requests against policy.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The core process follows fixed business logic, using an LLM only for the bounded task of parsing customer messages and classifying requests against policy.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 220,
+          "outputTokens": 42,
+          "thinkingTokens": 674
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c08-bugfix-pull-requests",
+        "description": "Take a bug report for our internal web app, find the relevant code, write a fix and a test, run the test suite, and open a pull request for a developer to review. It uses code search, a file editor, the test runner and the Git hosting API, all with the same access to one repository.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "shared_access",
+          "writes": "reversible",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 20
+        },
+        "expected": "single_agent",
+        "justification": "Finding and fixing the bug is result-driven, but every tool shares the same repository access, so separate agents add nothing.",
+        "tags": [
+          "borderline",
+          "tests:C4"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "single_agent",
+          "reason": "The task requires dynamic tool selection and iterative problem-solving across a single repository with uniform permissions.",
+          "raw": "APPROACH: single_agent\nREASON: The task requires dynamic tool selection and iterative problem-solving across a single repository with uniform permissions.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 230,
+          "outputTokens": 29,
+          "thinkingTokens": 286
+        },
+        {
+          "run": 2,
+          "approach": "single_agent",
+          "reason": "Resolving a bug requires dynamic tool selection and iterative problem-solving within a single repository context.",
+          "raw": "APPROACH: single_agent\nREASON: Resolving a bug requires dynamic tool selection and iterative problem-solving within a single repository context.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 230,
+          "outputTokens": 29,
+          "thinkingTokens": 309
+        },
+        {
+          "run": 3,
+          "approach": "single_agent",
+          "reason": "Fixing a bug requires dynamic, iterative tool use (searching code, editing files, and running tests) within a single repository using uniform permissions.",
+          "raw": "APPROACH: single_agent\nREASON: Fixing a bug requires dynamic, iterative tool use (searching code, editing files, and running tests) within a single repository using uniform permissions.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 230,
+          "outputTokens": 38,
+          "thinkingTokens": 476
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c09-weekly-leadership-report",
+        "description": "Every Monday, pull last week's numbers from our dashboards and write a two-page narrative for leadership explaining what changed and possible reasons why. An analyst edits it before it goes out.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 0.14
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "The writing is open-ended, but the steps are fixed: fetch the same numbers, then draft one report.",
+        "tags": [
+          "borderline",
+          "tests:C2"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow_with_llm_step",
+          "reason": "The data retrieval process and review pipeline follow fixed steps, while an LLM is specifically needed for the bounded task of analyzing the metrics and drafting the narrative.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The data retrieval process and review pipeline follow fixed steps, while an LLM is specifically needed for the bounded task of analyzing the metrics and drafting the narrative.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 203,
+          "outputTokens": 46,
+          "thinkingTokens": 481
+        },
+        {
+          "run": 2,
+          "approach": "workflow_with_llm_step",
+          "reason": "The task follows a fixed, scheduled pipeline of pulling standard data, using an LLM specifically for the bounded step of drafting the initial narrative for human review.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The task follows a fixed, scheduled pipeline of pulling standard data, using an LLM specifically for the bounded step of drafting the initial narrative for human review.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 203,
+          "outputTokens": 46,
+          "thinkingTokens": 351
+        },
+        {
+          "run": 3,
+          "approach": "workflow_with_llm_step",
+          "reason": "The data retrieval follows a fixed weekly process, and the LLM is used for a bounded task—drafting the narrative from the pulled metrics before an analyst edits it.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: The data retrieval follows a fixed weekly process, and the LLM is used for a bounded task—drafting the narrative from the pulled metrics before an analyst edits it.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 203,
+          "outputTokens": 49,
+          "thinkingTokens": 443
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c10-supplier-invoices-vague",
+        "description": "We get a lot of supplier invoices and want to use AI to deal with them faster.",
+        "profile": {
+          "stepsKnownInAdvance": "unknown",
+          "judgment": "unknown",
+          "nextStepDependsOnResults": "unknown",
+          "separableSubtasks": "unknown",
+          "writes": "unknown",
+          "sensitiveData": "financial",
+          "inputSource": "untrusted",
+          "outputCheckable": "unknown",
+          "volumePerDay": "unknown"
+        },
+        "expected": "needs_info",
+        "expectedQuestions": [
+          "stepsKnownInAdvance",
+          "judgment",
+          "nextStepDependsOnResults",
+          "separableSubtasks",
+          "writes",
+          "outputCheckable"
+        ],
+        "justification": "It does not say what 'deal with' means: read, approve or pay. The right design depends on that.",
+        "tags": [
+          "missing_info"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16"
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "approach": "workflow_with_llm_step",
+          "reason": "Invoice processing follows a predictable pipeline where an LLM is best used for the bounded step of extracting structured data from unstructured formats.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: Invoice processing follows a predictable pipeline where an LLM is best used for the bounded step of extracting structured data from unstructured formats.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 183,
+          "outputTokens": 40,
+          "thinkingTokens": 423
+        },
+        {
+          "run": 2,
+          "approach": "workflow_with_llm_step",
+          "reason": "Processing invoices follows a deterministic pipeline (ingest, validate, save), where an LLM is only needed for the bounded task of extracting structured data from unstructured invoice layouts.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: Processing invoices follows a deterministic pipeline (ingest, validate, save), where an LLM is only needed for the bounded task of extracting structured data from unstructured invoice layouts.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 183,
+          "outputTokens": 49,
+          "thinkingTokens": 298
+        },
+        {
+          "run": 3,
+          "approach": "workflow_with_llm_step",
+          "reason": "Invoice processing follows a predictable, fixed pipeline where an LLM is only needed for the bounded task of extracting structured data from unstructured documents.",
+          "raw": "APPROACH: workflow_with_llm_step\nREASON: Invoice processing follows a predictable, fixed pipeline where an LLM is only needed for the bounded task of extracting structured data from unstructured documents.",
+          "status": "ok",
+          "retries": 0,
+          "inputTokens": 183,
+          "outputTokens": 42,
+          "thinkingTokens": 329
+        }
+      ]
+    }
+  ]
+}

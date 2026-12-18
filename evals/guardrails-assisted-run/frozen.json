@@ -1,0 +1,12 @@
+{
+  "note": "Frozen before the tool-assisted guardrail run (exploratory). graded-set.json is the list of the 41 case and run pairs. The run script checks these hashes and the model name again. The API key is never stored.",
+  "frozen_at": "2026-12-18T07:42:36.736Z",
+  "gemini_model": "gemini-3.6-flash",
+  "files": {
+    "evals/src/design-with-tool-prompt.ts": "970385ed3f9f19a84a01361ca1cc0fa234d8d8dca43daae4cdb3b3bc7e08bc77",
+    "evals/guardrails-assisted-run/PREREG.md": "6b801619c4c05e1af9696b31264bb54691f0a2a1c2bb5de38547938702936220",
+    "evals/src/grader-prompt.ts": "961f5800e2e593018367b5d2933e89e5d6d959f77dc70cfaed4e8124d462537f",
+    "evals/guardrail-checklists-holdout.json": "841efefb226a62b2fa430e0ef68ce87e07a39acd9948575b5c1d625cdf30a5f4",
+    "evals/guardrails-holdout-run/graded-set.json": "45219a1f1fe99ca5c43909203d5f8434ddcfcca547e271fb3822d7b02ef5bc70"
+  }
+}

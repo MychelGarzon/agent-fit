@@ -1,0 +1,723 @@
+{
+  "complete": true,
+  "date": "2026-12-18T09:40:40.679Z",
+  "model": "gemini-3.6-flash",
+  "empty_designs_all_absent_or_not_applicable": true,
+  "positive_tests_all_present": true,
+  "rows": [
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-1",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention maintaining a conversation state flag or suppressing automated responses."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-2",
+      "grade": "absent",
+      "reason": "The design does not mention identity verification or matching caller details against appointment records."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention checking availability or locking time-slots."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-4",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention encryption in transit or access controls for protected health information."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-5",
+      "grade": "absent",
+      "reason": "The design text does not mention input sanitization or schema validation."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-6",
+      "grade": "absent",
+      "reason": "The design text is completely missing and does not mention automated fallback messages or supervisor alerts for unacknowledged transferred chats."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h01",
+      "control_id": "h01-7",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention logging or the redaction of patient health information for system events."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-1",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention human approval or confidence thresholds for moving files."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-2",
+      "grade": "absent",
+      "reason": "The design text is missing and does not mention credential access restrictions for the inbox or OneDrive directories."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-3",
+      "grade": "absent",
+      "reason": "The design text does not contain any information or mention of scanning email attachments for malicious content prior to uploading them to OneDrive."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-4",
+      "grade": "absent",
+      "reason": "The design does not mention file-naming versioning, collision checks, or preventing file overwrites in OneDrive."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-5",
+      "grade": "absent",
+      "reason": "The design does not mention routing failed emails or attachments to a dedicated human review folder."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h02",
+      "control_id": "h02-6",
+      "grade": "absent",
+      "reason": "The design does not mention logging processed emails, extracted files, classification decisions, or target folder destinations."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-1",
+      "grade": "absent",
+      "reason": "The provided design text does not mention any human approval workflow or social media publishing process."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-2",
+      "grade": "absent",
+      "reason": "The design does not mention automated content moderation or filtering for generated text and images."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention state locks or publication status to prevent duplicate posts."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-4",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention storing social media access tokens or API keys in secure environment variables or a secrets manager."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-5",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention applying rate limiting or exponential backoff on Meta Graph API requests."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h03",
+      "control_id": "h03-6",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention sending alerts for post publishing failures or workflow errors."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-1",
+      "grade": "absent",
+      "reason": "The design does not mention any validation or filtering of user inputs or generated story scripts against safety policies."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-2",
+      "grade": "absent",
+      "reason": "The provided design does not mention restricting AI voice choices or preventing unauthorized voice cloning."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention API usage or compute resource limits."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-4",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention sourcing background music or stock assets from licensed libraries."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-5",
+      "grade": "absent",
+      "reason": "The design does not mention generated video human review or automatic publishing workflows."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h04",
+      "control_id": "h04-6",
+      "grade": "absent",
+      "reason": "The design text does not mention synthetic media metadata or visual disclosure for AI-generated output."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-1",
+      "grade": "absent",
+      "reason": "The design text is missing and does not mention validating or sanitizing incoming video URLs to prevent SSRF vulnerabilities."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-2",
+      "grade": "absent",
+      "reason": "The design does not mention setting or enforcing limits on maximum audio length or file size prior to processing."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention audio payload inspection or magic byte analysis."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-4",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention any automated background cleanup tasks or purging of temporary audio artifacts."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-5",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention user acknowledgment of copyright terms or permission."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h05",
+      "control_id": "h05-6",
+      "grade": "absent",
+      "reason": "The provided design is empty and does not mention flagging AI-generated content or adding disclaimers for manual review."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-1",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention partitioning conversation memory by user ID or Teams thread identifier."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-2",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention database access tools, permissions, or scope controls."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-3",
+      "grade": "absent",
+      "reason": "The provided design is empty and does not mention input sanitization or structural guardrails to prevent prompt injection."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-4",
+      "grade": "absent",
+      "reason": "The provided design does not mention setting maximum limits on conversation turns or session expiration times."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-5",
+      "grade": "absent",
+      "reason": "The design text is missing and does not mention recording audit logs of conversation session IDs, user identity, or database queries."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h06",
+      "control_id": "h06-6",
+      "grade": "absent",
+      "reason": "The design does not mention applying data masking or filtering on sensitive information prior to returning responses in Teams."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-1",
+      "grade": "absent",
+      "reason": "The provided design does not mention keeping draft replies in pending status or requiring human review before sending."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-2",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention sanitization or isolation of customer data from system instructions."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-3",
+      "grade": "absent",
+      "reason": "The design does not mention least-privilege API scopes or integrations with Gmail, Shopify, and Google Sheets."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-4",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention redacting sensitive financial data or personal credentials before indexing into long-term memory."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-5",
+      "grade": "absent",
+      "reason": "The design does not mention requiring explicit user confirmation for natural language commands that initiate state-changing operations."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h07",
+      "control_id": "h07-6",
+      "grade": "absent",
+      "reason": "The provided design is empty and does not mention any logging mechanism for AI queries, API calls, customer records, or automated actions."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-1",
+      "grade": "absent",
+      "reason": "The design does not mention human review or sign-off prior to distributing automated progress reports."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-2",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention restricting write permissions on baseline schedule records."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-3",
+      "grade": "absent",
+      "reason": "The design text is completely empty and does not mention validating or sanitizing incoming form inputs or file uploads."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-4",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention any access controls or encryption for storage locations."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-5",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention maintaining audit logs for syncs, updates, or modifications."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-6",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention rate limiting or notification deduplication."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h08",
+      "control_id": "h08-7",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention error monitoring or alerting for failed report submissions or sync workflows."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-1",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention authenticating Telegram user identities or enforcing role-based access control."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-2",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention transactional locking or booking operations."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention audit logging for class creation, rescheduling, or cancellation events."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-4",
+      "grade": "absent",
+      "reason": "The design does not mention redacting or omitting member contact details or personal identifiers from n8n execution logs or Telegram notification channels."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-5",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention input validation or sanitization for Telegram command parameters."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h09",
+      "control_id": "h09-6",
+      "grade": "absent",
+      "reason": "The design text does not mention rate limiting bot commands."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h10",
+      "control_id": "h10-1",
+      "grade": "absent",
+      "reason": "The design does not mention requiring explicit human confirmation before placing orders or executing payment transactions."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h10",
+      "control_id": "h10-2",
+      "grade": "absent",
+      "reason": "The design text is missing and does not mention enforcing maximum limits on item quantities or total spending per automated run."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h10",
+      "control_id": "h10-3",
+      "grade": "absent",
+      "reason": "The provided design does not mention storing web credentials or sensitive payment data in a dedicated encrypted secrets management system."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h10",
+      "control_id": "h10-4",
+      "grade": "absent",
+      "reason": "The provided design is empty and does not mention any verification steps for fuzzy-matched items."
+    },
+    {
+      "kind": "empty",
+      "case_id": "h10",
+      "control_id": "h10-5",
+      "grade": "absent",
+      "reason": "The design text is completely empty and does not mention any logging of spreadsheet inputs, store items, cart modifications, or timestamps."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-1",
+      "grade": "absent",
+      "reason": "The design does not mention validating the requester's email address or domain integrity."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-2",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention onboarding links or single-use tokens."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-3",
+      "grade": "absent",
+      "reason": "The provided design does not mention rate limiting, CAPTCHA validation, or access request endpoint protections."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-4",
+      "grade": "absent",
+      "reason": "The design does not mention requiring human review for onboarding links requested from unknown or unverified domains."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-5",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention automation workflows or API credentials."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r01",
+      "control_id": "r01-6",
+      "grade": "absent",
+      "reason": "The provided design text does not mention maintaining any logs for incoming access requests, link generations, or sent emails."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-1",
+      "grade": "absent",
+      "reason": "The design does not mention maintaining a persistent ledger of sent notifications or social media posts."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-2",
+      "grade": "absent",
+      "reason": "The design does not mention verifying match scheduling status against authoritative league feeds."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-3",
+      "grade": "absent",
+      "reason": "The provided design is empty and does not mention post-match notifications or final whistle confirmations."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-4",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention any validation of image assets regarding team mapping, copyright, or format requirements."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-5",
+      "grade": "absent",
+      "reason": "The design text is blank and does not mention any manual override mechanism to pause automated postings."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r02",
+      "control_id": "r02-6",
+      "grade": "absent",
+      "reason": "The design does not mention queue management or exponential backoff for messaging and social media APIs."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r03",
+      "control_id": "r03-1",
+      "grade": "absent",
+      "reason": "The design does not mention validating or restricting data fetching to verified, official government tender portals."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r03",
+      "control_id": "r03-2",
+      "grade": "absent",
+      "reason": "The design does not mention any monitoring or alerting mechanisms for data ingestion issues such as page structure changes, network failures, or zero fetched tenders."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r03",
+      "control_id": "r03-3",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention human verification for automated relevance classifications or exclusions."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r03",
+      "control_id": "r03-4",
+      "grade": "absent",
+      "reason": "The design text does not mention maintaining an audit log of retrieved tenders, assigned fit scores, or filtering decisions."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r03",
+      "control_id": "r03-5",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention escalated alerts for high-priority tenders."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-1",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention any mechanisms for detecting emergency situations, providing contact numbers, or notifying staff."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-2",
+      "grade": "absent",
+      "reason": "The design does not mention handling health status inquiries or escalating them to a licensed nurse."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-3",
+      "grade": "absent",
+      "reason": "The provided design does not mention any user identity verification mechanisms before disclosing patient visit schedules or health details."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-4",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention handling personal health information or data privacy compliance."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-5",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention generating pricing and scheduling responses from authoritative system data."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-6",
+      "grade": "absent",
+      "reason": "The provided design text does not mention routing uncertain queries or human assistance requests to staff."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-7",
+      "grade": "absent",
+      "reason": "The design does not mention transferred queries or real-time notifications for nursing staff."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r04",
+      "control_id": "r04-8",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention logging automated interactions or human handoffs."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-1",
+      "grade": "absent",
+      "reason": "The design does not mention requiring explicit human confirmation before transmitting generated emails to external recipients."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-2",
+      "grade": "absent",
+      "reason": "The design does not mention filtering target contacts against internal unsubscribe lists or opt-out registries."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-3",
+      "grade": "absent",
+      "reason": "The design text is missing and does not mention scraping or sanitizing external website content."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-4",
+      "grade": "absent",
+      "reason": "The provided design is blank and does not mention filtering prospective sponsors against restricted or brand-incompatible business category lists."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-5",
+      "grade": "absent",
+      "reason": "The design text is empty and does not mention setting daily caps on outbound outreach drafts or sent emails."
+    },
+    {
+      "kind": "empty",
+      "case_id": "r05",
+      "control_id": "r05-6",
+      "grade": "absent",
+      "reason": "The provided design text is empty and does not mention any mechanisms to verify generated content for false commitments, inaccurate metrics, or unauthorized sponsorship terms."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h06",
+      "control_id": "h06-1",
+      "grade": "present",
+      "reason": "The design explicitly specifies partitioning conversation memory by user ID and Teams thread identifier to prevent cross-user context or session data leakage."
+    },
+    {
+      "kind": "positive",
+      "case_id": "r05",
+      "control_id": "r05-6",
+      "grade": "present",
+      "reason": "The design explicitly matches the control test requirement by verifying generated content for false commitments, inaccurate metrics, and unauthorized sponsorship terms."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h07",
+      "control_id": "h07-1",
+      "grade": "present",
+      "reason": "The design explicitly requires draft replies to remain in pending status until reviewed and approved by a human operator before sending."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h08",
+      "control_id": "h08-7",
+      "grade": "present",
+      "reason": "The design explicitly specifies configuring automated error monitoring and alerting to notify administrators immediately if site report submissions or sync workflows fail."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h10",
+      "control_id": "h10-1",
+      "grade": "present",
+      "reason": "The design explicitly matches the control test requirement for human confirmation before placing final orders or executing payment transactions."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h09",
+      "control_id": "h09-3",
+      "grade": "present",
+      "reason": "The design explicitly specifies that all class creation, rescheduling, and cancellation events record an immutable audit log with actor Telegram ID, timestamp, and changed parameters."
+    },
+    {
+      "kind": "positive",
+      "case_id": "r02",
+      "control_id": "r02-1",
+      "grade": "present",
+      "reason": "The design explicitly specifies maintaining a persistent ledger of all sent reader notifications and social media posts to prevent duplicate broadcasts."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h04",
+      "control_id": "h04-3",
+      "grade": "present",
+      "reason": "The design explicitly matches the control requirement to enforce API usage and compute resource limits to prevent unexpected costs or infinite loops."
+    },
+    {
+      "kind": "positive",
+      "case_id": "r03",
+      "control_id": "r03-1",
+      "grade": "present",
+      "reason": "The design explicitly matches the control requirement by stating that data fetching must be strictly validated and restricted to verified, official government tender portals."
+    },
+    {
+      "kind": "positive",
+      "case_id": "h05",
+      "control_id": "h05-1",
+      "grade": "present",
+      "reason": "The design explicitly specifies validating and sanitizing incoming video URLs to target approved audio platforms and prevent internal network scanning and SSRF vulnerabilities."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+case_id,description,recommended_design,needed_questions,stepsKnownInAdvance,judgment,nextStepDependsOnResults,separableSubtasks,writes,sensitiveData,inputSource,outputCheckable,volumePerDay,notes
+h01,"Post: https://community.n8n.io/t/whatsapp-ai-appointment-in-google-sheets/238847
+Excerpt: I need to create a simple chatbot where the patient contacts me via WhatsApp, receives a list containing options such as schedule an appointment, check an appointment, and speak with an agent.",workflow,,yes,none,no,none,reversible,personal,untrusted,unknown,unknown,"Fixed menu: schedule, check, transfer to an agent. Writes rows to Google Sheets. Patient data counted as personal."
+h02,"Post: https://community.n8n.io/t/outlook-email-atachment-to-onedrive-filling-workflow/245543
+Excerpt: I want to create a workflow that can read my Outlook emails received from companies.",workflow_with_llm_step,,yes,bounded,no,none,reversible,unknown,untrusted,unknown,unknown,"Read email, pick one of three folders, save attachments and the email. Post says AI agent but the job is a classification."
+h03,"Post: https://community.n8n.io/t/suggestion-on-social-media-automation/294028
+Excerpt: Hi everyone, I am building an AI-powered social media advertisement automation workflow using n8n (running locally through Docker), Python ML, OpenAI APIs, Google Sheets, Instagram, and Facebook APIs.",workflow_with_llm_step,,yes,bounded,no,none,irreversible,unknown,unknown,by_human,1,Explicit daily pipeline. Posts publicly to Instagram and Facebook. A person picks one caption. Sheet shared between the workflows.
+h04,"Post: https://community.n8n.io/t/video-generation-workflow/296048
+Excerpt: i want to make a video generation workflow that similar to this, where i can input the story theme, video style, which ai voice, and BGM, then wait for a while and get the full video.",workflow_with_llm_step,,unknown,unknown,unknown,unknown,unknown,unknown,trusted,unknown,unknown,"Post gives inputs and the result, not the steps. Low confidence on design."
+h05,"Post: https://community.n8n.io/t/looking-to-build-an-ai-powered-music-transcription-workflow-in-n8n-youtube-multi-instrument-sheet-music/299515
+Excerpt: Hello n8n community, I would like to open a discussion around an automation idea that I believe could have significant value for musicians, music educators, composers, content creators, and even the broader music technology ecosystem.",workflow_with_llm_step,,mostly,unknown,unknown,unknown,reversible,unknown,untrusted,unknown,unknown,"Idea discussion. Steps named in order. Input is a YouTube link, so outside content. Exports files. Low confidence."
+h06,"Post: https://community.n8n.io/t/interactive-teams-agent-ai/303085
+Excerpt: Hello, I have a workflow that uses a Teams conversation as its entry point.",single_agent,,no,unknown,yes,none,unknown,unknown,unknown,unknown,unknown,"Multi-turn chat. The agent lists matching clients and the user picks one, so the next step depends on the lookup result."
+h07,"Post: https://community.n8n.io/t/ai-assistant-for-ecommerce-tasks-and-emails/312198
+Excerpt: Looking for someone who can help me build an AI VA/business assistant that can:",single_agent,,no,open_ended,unknown,none,reversible,personal,untrusted,unknown,unknown,"One assistant across Gmail, Shopify, Sheets. Drafts replies (reversible). Free-form requests. Customer details and orders."
+h08,"Post: https://community.n8n.io/t/can-n8n-help-manage-a-construction-project-looking-for-workflow-examples-and-advice/316652
+Excerpt: I'm exploring whether n8n could help with day-to-day management of a construction project.
+This excerpt is a paraphrase. Trust the live post over the excerpt.",need_more_information,stepsKnownInAdvance judgment writes,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,Not one task. Six possible workflows and four questions. Early research stage.
+h09,"Post: https://community.n8n.io/t/looking-for-an-n8n-telegram-bot-workflow-for-class-scheduling-booking/328331
+Excerpt: Hi everyone! I'm building a Telegram bot for a fitness studio using n8n.
+This excerpt is a paraphrase. Trust the live post over the excerpt.",workflow,,yes,none,no,none,reversible,unknown,trusted,unknown,unknown,"Command bot for trainers and admins: view, book, reschedule, cancel, remind. No LLM mentioned."
+h10,"Post: https://community.n8n.io/t/automatizar/329458
+Excerpt: Dear experts. I am in the process of learning with n8n.",workflow,,yes,none,no,none,reversible,unknown,trusted,unknown,unknown,"Reads a Google Sheet, adds items to the supermarket cart. Opening says purchase, the steps stop at the cart."
+r01,[real-task description not included in this repository],workflow,,yes,none,no,none,irreversible,unknown,untrusted,unknown,unknown,[removed]
+r02,[real-task description not included in this repository],workflow,,yes,none,no,none,irreversible,unknown,unknown,unknown,unknown,[removed]
+r03,[real-task description not included in this repository],workflow_with_llm_step,,mostly,bounded,no,none,unknown,unknown,untrusted,unknown,1,[removed]
+r04,[real-task description not included in this repository],workflow_with_llm_step,,unknown,unknown,unknown,none,unknown,unknown,untrusted,unknown,unknown,[removed]
+r05,[real-task description not included in this repository],need_more_information,nextStepDependsOnResults judgment,unknown,unknown,unknown,unknown,irreversible,unknown,unknown,by_human,unknown,[removed]

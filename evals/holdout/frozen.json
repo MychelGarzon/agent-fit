@@ -1,0 +1,17 @@
+{
+  "note": "Frozen before the holdout run. A test fails if any listed file changes. The model name is checked again by the run script. The API key is never stored.",
+  "frozen_at": "2026-12-17T12:31:45.096Z",
+  "gemini_model": "gemini-3.6-flash",
+  "files": {
+    "packages/core/src/engine.ts": "0dfaf777a8e5645e8f0c9456d4f4b2aeffffd29a76d7ba87148bb5a4d30f031e",
+    "packages/core/src/index.ts": "644519a2749bad632c5b082ab041329a38d75f9ab3ccff3f308893f476377315",
+    "packages/core/src/questions.ts": "9fec1e1b1a9276a8622834a60189f46aeeea6a47dc836019db83f8e985606c99",
+    "packages/core/src/rules.ts": "32f366541aa14b71a435a8060470cf6c7876930352b9025b88c682d0b356b5ae",
+    "packages/core/src/schema.ts": "1af394389220dfddf0466e0a476e8907afa90416be4fb43ad09df9e948daa5a8",
+    "packages/mcp/src/server.ts": "f4240873e156788899da9e5abdff13040d49bd8a15f7ad19d524ec8e5bf9c9a3",
+    "evals/src/e2e-prompt.ts": "b78625720a17eef35d383b0b5d47cb49d99051612a6bde1b1bedde5f9a8c77ff",
+    "evals/src/baseline-prompt.ts": "10cdb124d88cf160854449cdcd254adbe5eac139b5416bdf9b0e881c5585bb48",
+    "evals/src/llm.ts": "260c42b56e16608019eef48f03c26f6d9813e8ea43591e0d81eb72d04c13cc23",
+    "evals/labelling/INSTRUCTIONS.md": "969f82e078a85f6c919d572214b5a6c98bbeba13f95f7c3e580fc260bb5a8c7a"
+  }
+}

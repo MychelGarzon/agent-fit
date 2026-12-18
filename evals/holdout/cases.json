@@ -1,0 +1,105 @@
+{
+  "note": "Read only the original post at the URL, not the replies. Excerpt is only the opening of the post. Posts are from community.n8n.io, category Help me Build my Workflow.",
+  "cases": [
+    {
+      "id": "h01",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/whatsapp-ai-appointment-in-google-sheets/238847",
+      "source_date": "2025-12-20",
+      "date_confirmed": false,
+      "excerpt": "I need to create a simple chatbot where the patient contacts me via WhatsApp, receives a list containing options such as schedule an appointment, check an appointment, and speak with an agent.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h02",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/outlook-email-atachment-to-onedrive-filling-workflow/245543",
+      "source_date": "2026-01-05",
+      "date_confirmed": true,
+      "excerpt": "I want to create a workflow that can read my Outlook emails received from companies.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h03",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/suggestion-on-social-media-automation/294028",
+      "source_date": "2026-05-04",
+      "date_confirmed": false,
+      "excerpt": "Hi everyone, I am building an AI-powered social media advertisement automation workflow using n8n (running locally through Docker), Python ML, OpenAI APIs, Google Sheets, Instagram, and Facebook APIs.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h04",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/video-generation-workflow/296048",
+      "source_date": "2026-05-18",
+      "date_confirmed": true,
+      "excerpt": "i want to make a video generation workflow that similar to this, where i can input the story theme, video style, which ai voice, and BGM, then wait for a while and get the full video.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h05",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/looking-to-build-an-ai-powered-music-transcription-workflow-in-n8n-youtube-multi-instrument-sheet-music/299515",
+      "source_date": "2026-06-15",
+      "date_confirmed": true,
+      "excerpt": "Hello n8n community, I would like to open a discussion around an automation idea that I believe could have significant value for musicians, music educators, composers, content creators, and even the broader music technology ecosystem.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h06",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/interactive-teams-agent-ai/303085",
+      "source_date": "2026-07-13",
+      "date_confirmed": true,
+      "excerpt": "Hello, I have a workflow that uses a Teams conversation as its entry point.",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h07",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/ai-assistant-for-ecommerce-tasks-and-emails/312198",
+      "source_date": "2026-09-09",
+      "date_confirmed": true,
+      "excerpt": "Looking for someone who can help me build an AI VA/business assistant that can:",
+      "paraphrased": false,
+      "label_source": "pending"
+    },
+    {
+      "id": "h08",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/can-n8n-help-manage-a-construction-project-looking-for-workflow-examples-and-advice/316652",
+      "source_date": "2026-09-26",
+      "date_confirmed": true,
+      "excerpt": "I'm exploring whether n8n could help with day-to-day management of a construction project.",
+      "paraphrased": true,
+      "label_source": "pending"
+    },
+    {
+      "id": "h09",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/looking-for-an-n8n-telegram-bot-workflow-for-class-scheduling-booking/328331",
+      "source_date": "2026-11-12",
+      "date_confirmed": true,
+      "excerpt": "Hi everyone! I'm building a Telegram bot for a fitness studio using n8n.",
+      "paraphrased": true,
+      "label_source": "pending"
+    },
+    {
+      "id": "h10",
+      "source": "n8n community forum",
+      "source_url": "https://community.n8n.io/t/automatizar/329458",
+      "source_date": "2026-11-18",
+      "date_confirmed": true,
+      "excerpt": "Dear experts. I am in the process of learning with n8n.",
+      "paraphrased": false,
+      "label_source": "pending"
+    }
+  ]
+}

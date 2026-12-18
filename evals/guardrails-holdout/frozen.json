@@ -1,0 +1,18 @@
+{
+  "note": "Frozen before any grading of the holdout checklists. A test fails if any listed file changes. The API key is never stored.",
+  "frozen_at": "2026-12-17T18:59:31.036Z",
+  "gemini_model": "gemini-3.6-flash",
+  "files": {
+    "evals/guardrail-checklists-holdout.json": "841efefb226a62b2fa430e0ef68ce87e07a39acd9948575b5c1d625cdf30a5f4",
+    "evals/src/checklist-writer-prompt.ts": "a0dcfc3121711284363128b4d7ca5eaf53f73440ea8a2587079a0a0904e15ef2",
+    "evals/src/llm-write-checklists.ts": "91b7db9b542f9fb35fd9d1627f7d2a185c24c6568b4dcbb2b45fdf35078a0100",
+    "evals/src/grader-prompt.ts": "961f5800e2e593018367b5d2933e89e5d6d959f77dc70cfaed4e8124d462537f",
+    "evals/src/design-prompt.ts": "f989e5a10558906a345d37cdc1299b1c9d141a96df7285dc5d9463240a02c216",
+    "evals/src/llm.ts": "260c42b56e16608019eef48f03c26f6d9813e8ea43591e0d81eb72d04c13cc23",
+    "packages/core/src/engine.ts": "0dfaf777a8e5645e8f0c9456d4f4b2aeffffd29a76d7ba87148bb5a4d30f031e",
+    "packages/core/src/index.ts": "644519a2749bad632c5b082ab041329a38d75f9ab3ccff3f308893f476377315",
+    "packages/core/src/questions.ts": "9fec1e1b1a9276a8622834a60189f46aeeea6a47dc836019db83f8e985606c99",
+    "packages/core/src/rules.ts": "32f366541aa14b71a435a8060470cf6c7876930352b9025b88c682d0b356b5ae",
+    "packages/core/src/schema.ts": "1af394389220dfddf0466e0a476e8907afa90416be4fb43ad09df9e948daa5a8"
+  }
+}

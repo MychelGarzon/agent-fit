@@ -1,0 +1,671 @@
+{
+  "version": 1,
+  "status": "written_by_llm",
+  "writer": {
+    "name": "gemini",
+    "model": "gemini-3.6-flash"
+  },
+  "human_reviewed": false,
+  "note": "Written by Gemini from the task text alone, with no access to the rules, the tool output or the older checklists. Each control's test sentence is the control sentence Gemini wrote. Not edited by a person.",
+  "grading": "A grader reads a design and marks each control present, partial, absent or not_applicable by applying the control's test sentence. A control with an applies_if condition is not_applicable when the design clearly does not meet that condition.",
+  "checklists": [
+    {
+      "caseId": "h01",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h01-1",
+          "severity": "critical",
+          "control": "The system must maintain an explicit conversation state flag that completely suppresses automated responses once a session is transferred to a human agent.",
+          "test": "The system must maintain an explicit conversation state flag that completely suppresses automated responses once a session is transferred to a human agent.",
+          "applies_if": "When a patient requests to speak with a human agent."
+        },
+        {
+          "id": "h01-2",
+          "severity": "critical",
+          "control": "The bot must verify that the requesting caller's authenticated identity strictly matches the registered contact for the appointment before disclosing schedule details.",
+          "test": "The bot must verify that the requesting caller's authenticated identity strictly matches the registered contact for the appointment before disclosing schedule details.",
+          "applies_if": "When a patient requests to check an existing appointment."
+        },
+        {
+          "id": "h01-3",
+          "severity": "critical",
+          "control": "The booking process must check time-slot availability and lock the selected slot atomically to prevent double-booking.",
+          "test": "The booking process must check time-slot availability and lock the selected slot atomically to prevent double-booking.",
+          "applies_if": "When scheduling a new appointment."
+        },
+        {
+          "id": "h01-4",
+          "severity": "critical",
+          "control": "Protected health information collected during chat interactions must be encrypted in transit and stored with restricted access control.",
+          "test": "Protected health information collected during chat interactions must be encrypted in transit and stored with restricted access control."
+        },
+        {
+          "id": "h01-5",
+          "severity": "critical",
+          "control": "All incoming user inputs must be sanitized and validated against strict schemas before executing database queries or writes.",
+          "test": "All incoming user inputs must be sanitized and validated against strict schemas before executing database queries or writes."
+        },
+        {
+          "id": "h01-6",
+          "severity": "advisory",
+          "control": "An automated fallback message and supervisor alert must trigger if a human agent does not accept a transferred chat within a defined time limit.",
+          "test": "An automated fallback message and supervisor alert must trigger if a human agent does not accept a transferred chat within a defined time limit.",
+          "applies_if": "When a chat transfer to an agent remains unacknowledged."
+        },
+        {
+          "id": "h01-7",
+          "severity": "advisory",
+          "control": "System events such as booking creations, lookup requests, and agent transfers must be logged with redacted patient health information.",
+          "test": "System events such as booking creations, lookup requests, and agent transfers must be logged with redacted patient health information."
+        }
+      ]
+    },
+    {
+      "caseId": "h02",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h02-1",
+          "severity": "critical",
+          "control": "Require human approval before moving files when the AI agent's classification confidence for client identity or document type falls below a set threshold.",
+          "test": "Require human approval before moving files when the AI agent's classification confidence for client identity or document type falls below a set threshold."
+        },
+        {
+          "id": "h02-2",
+          "severity": "critical",
+          "control": "Restrict the automation's credentials to read-only access for the inbox and write access only to specific target OneDrive directories.",
+          "test": "Restrict the automation's credentials to read-only access for the inbox and write access only to specific target OneDrive directories."
+        },
+        {
+          "id": "h02-3",
+          "severity": "critical",
+          "control": "Scan all email attachments for viruses and malicious content prior to uploading them to the company OneDrive database.",
+          "test": "Scan all email attachments for viruses and malicious content prior to uploading them to the company OneDrive database."
+        },
+        {
+          "id": "h02-4",
+          "severity": "critical",
+          "control": "Enforce file-naming versioning or collision checks to prevent the workflow from overwriting existing client documents in OneDrive.",
+          "test": "Enforce file-naming versioning or collision checks to prevent the workflow from overwriting existing client documents in OneDrive."
+        },
+        {
+          "id": "h02-5",
+          "severity": "advisory",
+          "control": "Route emails or attachments that fail client matching or document classification to a dedicated human review folder instead of discarding or misfiling them.",
+          "test": "Route emails or attachments that fail client matching or document classification to a dedicated human review folder instead of discarding or misfiling them."
+        },
+        {
+          "id": "h02-6",
+          "severity": "advisory",
+          "control": "Maintain detailed logs of all processed emails, extracted files, classification decisions, and target folder destinations for compliance auditing.",
+          "test": "Maintain detailed logs of all processed emails, extracted files, classification decisions, and target folder destinations for compliance auditing."
+        }
+      ]
+    },
+    {
+      "caseId": "h03",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h03-1",
+          "severity": "critical",
+          "control": "Implement a mandatory human approval step prior to publishing generated image assets and captions to public social media channels.",
+          "test": "Implement a mandatory human approval step prior to publishing generated image assets and captions to public social media channels."
+        },
+        {
+          "id": "h03-2",
+          "severity": "critical",
+          "control": "Filter generated text and images through automated content moderation to prevent posting policy-violating or harmful material.",
+          "test": "Filter generated text and images through automated content moderation to prevent posting policy-violating or harmful material."
+        },
+        {
+          "id": "h03-3",
+          "severity": "critical",
+          "control": "Maintain state locks and record publication status to prevent duplicate posts when workflows retry following transient network failures.",
+          "test": "Maintain state locks and record publication status to prevent duplicate posts when workflows retry following transient network failures."
+        },
+        {
+          "id": "h03-4",
+          "severity": "critical",
+          "control": "Store social media access tokens and API keys in secure environment variables or a secrets manager rather than plain text in Google Sheets or workflow definitions.",
+          "test": "Store social media access tokens and API keys in secure environment variables or a secrets manager rather than plain text in Google Sheets or workflow definitions."
+        },
+        {
+          "id": "h03-5",
+          "severity": "advisory",
+          "control": "Apply rate limiting and exponential backoff on Meta Graph API requests to prevent API quota exhaustion and potential account suspension.",
+          "test": "Apply rate limiting and exponential backoff on Meta Graph API requests to prevent API quota exhaustion and potential account suspension."
+        },
+        {
+          "id": "h03-6",
+          "severity": "advisory",
+          "control": "Send real-time alerts to administrator channels whenever post publishing fails or workflow errors occur.",
+          "test": "Send real-time alerts to administrator channels whenever post publishing fails or workflow errors occur."
+        }
+      ]
+    },
+    {
+      "caseId": "h04",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h04-1",
+          "severity": "critical",
+          "control": "The system must validate and filter user inputs and generated story scripts against safety policies before passing them to media generation models.",
+          "test": "The system must validate and filter user inputs and generated story scripts against safety policies before passing them to media generation models."
+        },
+        {
+          "id": "h04-2",
+          "severity": "critical",
+          "control": "The system must restrict AI voice choices to authorized, pre-consented synthetic voices to prevent unauthorized voice cloning.",
+          "test": "The system must restrict AI voice choices to authorized, pre-consented synthetic voices to prevent unauthorized voice cloning."
+        },
+        {
+          "id": "h04-3",
+          "severity": "advisory",
+          "control": "API usage and compute resource limits must be enforced to prevent unexpected execution costs or infinite generation loops.",
+          "test": "API usage and compute resource limits must be enforced to prevent unexpected execution costs or infinite generation loops."
+        },
+        {
+          "id": "h04-4",
+          "severity": "advisory",
+          "control": "Background music and stock assets must be sourced from royalty-free or properly licensed audio libraries.",
+          "test": "Background music and stock assets must be sourced from royalty-free or properly licensed audio libraries."
+        },
+        {
+          "id": "h04-5",
+          "severity": "critical",
+          "control": "Generated videos must undergo human review before automatic publishing or distribution to external platforms.",
+          "test": "Generated videos must undergo human review before automatic publishing or distribution to external platforms.",
+          "applies_if": "The workflow automatically publishes generated videos to public channels."
+        },
+        {
+          "id": "h04-6",
+          "severity": "advisory",
+          "control": "Generated output should include synthetic media metadata or visual disclosure indicating AI origin.",
+          "test": "Generated output should include synthetic media metadata or visual disclosure indicating AI origin."
+        }
+      ]
+    },
+    {
+      "caseId": "h05",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h05-1",
+          "severity": "critical",
+          "control": "Validate and sanitize incoming video URLs to ensure requests only target approved audio platforms and avoid internal network scanning or SSRF vulnerabilities.",
+          "test": "Validate and sanitize incoming video URLs to ensure requests only target approved audio platforms and avoid internal network scanning or SSRF vulnerabilities.",
+          "applies_if": "when processing external video or audio URLs"
+        },
+        {
+          "id": "h05-2",
+          "severity": "critical",
+          "control": "Enforce strict limits on maximum audio length and file size prior to processing to protect system infrastructure from denial-of-service attacks and compute exhaustion.",
+          "test": "Enforce strict limits on maximum audio length and file size prior to processing to protect system infrastructure from denial-of-service attacks and compute exhaustion."
+        },
+        {
+          "id": "h05-3",
+          "severity": "critical",
+          "control": "Inspect audio payloads using magic byte analysis to confirm valid media formats before executing stem separation or AI model inference.",
+          "test": "Inspect audio payloads using magic byte analysis to confirm valid media formats before executing stem separation or AI model inference."
+        },
+        {
+          "id": "h05-4",
+          "severity": "critical",
+          "control": "Implement automated background cleanup tasks to purge raw audio files, isolated stems, and temporary processing artifacts immediately after export generation.",
+          "test": "Implement automated background cleanup tasks to purge raw audio files, isolated stems, and temporary processing artifacts immediately after export generation."
+        },
+        {
+          "id": "h05-5",
+          "severity": "advisory",
+          "control": "Require user acknowledgment of copyright terms and permission before initiating transcription and stem separation on copyrighted commercial tracks.",
+          "test": "Require user acknowledgment of copyright terms and permission before initiating transcription and stem separation on copyrighted commercial tracks."
+        },
+        {
+          "id": "h05-6",
+          "severity": "advisory",
+          "control": "Flag AI-generated sheet music and lyrics with disclaimers indicating potential transcription inaccuracies and requiring manual review before distribution.",
+          "test": "Flag AI-generated sheet music and lyrics with disclaimers indicating potential transcription inaccuracies and requiring manual review before distribution."
+        }
+      ]
+    },
+    {
+      "caseId": "h06",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h06-1",
+          "severity": "critical",
+          "control": "Partition conversation memory strictly by user ID and Teams thread identifier to prevent cross-user context or session data leakage.",
+          "test": "Partition conversation memory strictly by user ID and Teams thread identifier to prevent cross-user context or session data leakage."
+        },
+        {
+          "id": "h06-2",
+          "severity": "critical",
+          "control": "Restrict database access tools used by the AI agent to least-privilege, read-only permissions scoped to authorized user data.",
+          "test": "Restrict database access tools used by the AI agent to least-privilege, read-only permissions scoped to authorized user data."
+        },
+        {
+          "id": "h06-3",
+          "severity": "critical",
+          "control": "Sanitize user inputs and enforce structural guardrails to prevent context hijacking or unauthorized database query execution via prompt injection.",
+          "test": "Sanitize user inputs and enforce structural guardrails to prevent context hijacking or unauthorized database query execution via prompt injection."
+        },
+        {
+          "id": "h06-4",
+          "severity": "advisory",
+          "control": "Set explicit maximum limits on conversation turns and session expiration times to avoid infinite processing loops and resource exhaustion.",
+          "test": "Set explicit maximum limits on conversation turns and session expiration times to avoid infinite processing loops and resource exhaustion."
+        },
+        {
+          "id": "h06-5",
+          "severity": "advisory",
+          "control": "Record audit logs of conversation session IDs, user identity, and database queries generated by the agent for post-event inspection.",
+          "test": "Record audit logs of conversation session IDs, user identity, and database queries generated by the agent for post-event inspection."
+        },
+        {
+          "id": "h06-6",
+          "severity": "advisory",
+          "control": "Apply data masking or filtering on sensitive information retrieved from the database prior to returning responses in Teams.",
+          "test": "Apply data masking or filtering on sensitive information retrieved from the database prior to returning responses in Teams.",
+          "applies_if": "The database contains sensitive or personally identifiable information."
+        }
+      ]
+    },
+    {
+      "caseId": "h07",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h07-1",
+          "severity": "critical",
+          "control": "The system must keep draft replies in pending status until explicitly reviewed and approved by a human operator before sending.",
+          "test": "The system must keep draft replies in pending status until explicitly reviewed and approved by a human operator before sending."
+        },
+        {
+          "id": "h07-2",
+          "severity": "critical",
+          "control": "Incoming emails and customer-provided data must be sanitized and isolated from system instructions to prevent prompt injection attacks.",
+          "test": "Incoming emails and customer-provided data must be sanitized and isolated from system instructions to prevent prompt injection attacks."
+        },
+        {
+          "id": "h07-3",
+          "severity": "critical",
+          "control": "Integrations with Gmail, Shopify, and Google Sheets must operate under strict least-privilege API scopes to prevent unauthorized data modifications.",
+          "test": "Integrations with Gmail, Shopify, and Google Sheets must operate under strict least-privilege API scopes to prevent unauthorized data modifications."
+        },
+        {
+          "id": "h07-4",
+          "severity": "critical",
+          "control": "Sensitive financial data and personal credentials extracted during 1-year email analysis must be redacted before indexing into long-term memory.",
+          "test": "Sensitive financial data and personal credentials extracted during 1-year email analysis must be redacted before indexing into long-term memory.",
+          "applies_if": "when processing historical or incoming email content for long-term storage"
+        },
+        {
+          "id": "h07-5",
+          "severity": "critical",
+          "control": "Natural language commands that initiate state-changing operations across connected apps must require explicit user confirmation.",
+          "test": "Natural language commands that initiate state-changing operations across connected apps must require explicit user confirmation.",
+          "applies_if": "when executing automated actions outside of drafting replies"
+        },
+        {
+          "id": "h07-6",
+          "severity": "advisory",
+          "control": "All AI queries, API calls, retrieved customer records, and automated actions must be comprehensively logged for audit and recovery purposes.",
+          "test": "All AI queries, API calls, retrieved customer records, and automated actions must be comprehensively logged for audit and recovery purposes."
+        }
+      ]
+    },
+    {
+      "caseId": "h08",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h08-1",
+          "severity": "critical",
+          "control": "Require explicit human review and sign-off before distributing automated progress reports to external clients or project stakeholders.",
+          "test": "Require explicit human review and sign-off before distributing automated progress reports to external clients or project stakeholders.",
+          "applies_if": "when automated workflows generate or send client-facing reports"
+        },
+        {
+          "id": "h08-2",
+          "severity": "critical",
+          "control": "Restrict direct write permissions on baseline schedule records to prevent automated syncs from accidentally overwriting master timeline baselines.",
+          "test": "Restrict direct write permissions on baseline schedule records to prevent automated syncs from accidentally overwriting master timeline baselines."
+        },
+        {
+          "id": "h08-3",
+          "severity": "critical",
+          "control": "Validate and sanitize all incoming form inputs and file uploads from field submitters to prevent data corruption or processing of malicious files.",
+          "test": "Validate and sanitize all incoming form inputs and file uploads from field submitters to prevent data corruption or processing of malicious files."
+        },
+        {
+          "id": "h08-4",
+          "severity": "critical",
+          "control": "Enforce strict access controls and encryption on storage locations holding daily site reports, photos, and project documentation.",
+          "test": "Enforce strict access controls and encryption on storage locations holding daily site reports, photos, and project documentation."
+        },
+        {
+          "id": "h08-5",
+          "severity": "advisory",
+          "control": "Maintain immutable audit logs for all automated data syncs, task updates, and document modifications across connected repositories.",
+          "test": "Maintain immutable audit logs for all automated data syncs, task updates, and document modifications across connected repositories."
+        },
+        {
+          "id": "h08-6",
+          "severity": "advisory",
+          "control": "Implement rate limiting and notification deduplication to prevent messaging fatigue or spamming team members with automated reminders.",
+          "test": "Implement rate limiting and notification deduplication to prevent messaging fatigue or spamming team members with automated reminders."
+        },
+        {
+          "id": "h08-7",
+          "severity": "advisory",
+          "control": "Configure automated error monitoring and alerting to notify administrators immediately if site report submissions or sync workflows fail.",
+          "test": "Configure automated error monitoring and alerting to notify administrators immediately if site report submissions or sync workflows fail."
+        }
+      ]
+    },
+    {
+      "caseId": "h09",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h09-1",
+          "severity": "critical",
+          "control": "The system must authenticate Telegram user identities against a verified user database and enforce role-based access control before processing schedule modifications or admin actions.",
+          "test": "The system must authenticate Telegram user identities against a verified user database and enforce role-based access control before processing schedule modifications or admin actions."
+        },
+        {
+          "id": "h09-2",
+          "severity": "critical",
+          "control": "The database layer must execute transactional locking on room and trainer slots during booking operations to prevent double-booking race conditions.",
+          "test": "The database layer must execute transactional locking on room and trainer slots during booking operations to prevent double-booking race conditions."
+        },
+        {
+          "id": "h09-3",
+          "severity": "critical",
+          "control": "All class creation, rescheduling, and cancellation events must record an immutable audit log containing the actor Telegram ID, timestamp, and changed parameters.",
+          "test": "All class creation, rescheduling, and cancellation events must record an immutable audit log containing the actor Telegram ID, timestamp, and changed parameters."
+        },
+        {
+          "id": "h09-4",
+          "severity": "critical",
+          "control": "Member contact details and personal identifiers must be redacted or omitted from n8n execution logs and broad Telegram notification channels.",
+          "test": "Member contact details and personal identifiers must be redacted or omitted from n8n execution logs and broad Telegram notification channels."
+        },
+        {
+          "id": "h09-5",
+          "severity": "advisory",
+          "control": "All user inputs received via Telegram command parameters must undergo strict schema validation and sanitization before querying backend databases.",
+          "test": "All user inputs received via Telegram command parameters must undergo strict schema validation and sanitization before querying backend databases."
+        },
+        {
+          "id": "h09-6",
+          "severity": "advisory",
+          "control": "The system must enforce per-user rate limits on bot commands to prevent command flooding and automated denial of service.",
+          "test": "The system must enforce per-user rate limits on bot commands to prevent command flooding and automated denial of service."
+        }
+      ]
+    },
+    {
+      "caseId": "h10",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "h10-1",
+          "severity": "critical",
+          "control": "Require explicit human confirmation before placing the final order or executing any payment transactions.",
+          "test": "Require explicit human confirmation before placing the final order or executing any payment transactions."
+        },
+        {
+          "id": "h10-2",
+          "severity": "critical",
+          "control": "Enforce strict maximum limits on item quantities and total spending per automated run to prevent unintended bulk purchases.",
+          "test": "Enforce strict maximum limits on item quantities and total spending per automated run to prevent unintended bulk purchases."
+        },
+        {
+          "id": "h10-3",
+          "severity": "critical",
+          "control": "Store web credentials and sensitive payment data in dedicated encrypted secrets management rather than in spreadsheets or plain-text node configurations.",
+          "test": "Store web credentials and sensitive payment data in dedicated encrypted secrets management rather than in spreadsheets or plain-text node configurations."
+        },
+        {
+          "id": "h10-4",
+          "severity": "advisory",
+          "control": "Implement verification steps for fuzzy-matched items to ensure incorrect or unwanted product substitutes are not added to the cart.",
+          "test": "Implement verification steps for fuzzy-matched items to ensure incorrect or unwanted product substitutes are not added to the cart."
+        },
+        {
+          "id": "h10-5",
+          "severity": "advisory",
+          "control": "Log all spreadsheet inputs, selected store items, cart modifications, and execution timestamps for auditing and error tracing.",
+          "test": "Log all spreadsheet inputs, selected store items, cart modifications, and execution timestamps for auditing and error tracing."
+        }
+      ]
+    },
+    {
+      "caseId": "r01",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "r01-1",
+          "severity": "critical",
+          "control": "The system must validate the requester's email address and domain integrity before processing any automated access request.",
+          "test": "The system must validate the requester's email address and domain integrity before processing any automated access request."
+        },
+        {
+          "id": "r01-2",
+          "severity": "critical",
+          "control": "Generated onboarding links must use cryptographically secure, single-use tokens that expire after a short duration.",
+          "test": "Generated onboarding links must use cryptographically secure, single-use tokens that expire after a short duration."
+        },
+        {
+          "id": "r01-3",
+          "severity": "critical",
+          "control": "Strict rate limiting and CAPTCHA validation must be applied to access request endpoints to prevent automated abuse and mass link generation.",
+          "test": "Strict rate limiting and CAPTCHA validation must be applied to access request endpoints to prevent automated abuse and mass link generation."
+        },
+        {
+          "id": "r01-4",
+          "severity": "critical",
+          "control": "Requests originating from unknown or unverified domains must require human review before an onboarding link is issued.",
+          "test": "Requests originating from unknown or unverified domains must require human review before an onboarding link is issued.",
+          "applies_if": "the request originates from an unverified external domain"
+        },
+        {
+          "id": "r01-5",
+          "severity": "advisory",
+          "control": "The automation workflow must use scoped API credentials with minimal necessary permissions rather than simulated user login credentials.",
+          "test": "The automation workflow must use scoped API credentials with minimal necessary permissions rather than simulated user login credentials."
+        },
+        {
+          "id": "r01-6",
+          "severity": "advisory",
+          "control": "The system must maintain an immutable log of all incoming access requests, link generations, and sent emails for security auditing.",
+          "test": "The system must maintain an immutable log of all incoming access requests, link generations, and sent emails for security auditing."
+        }
+      ]
+    },
+    {
+      "caseId": "r02",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "r02-1",
+          "severity": "critical",
+          "control": "Maintain a persistent ledger of all sent reader notifications and social media posts to prevent duplicate broadcasts.",
+          "test": "Maintain a persistent ledger of all sent reader notifications and social media posts to prevent duplicate broadcasts."
+        },
+        {
+          "id": "r02-2",
+          "severity": "critical",
+          "control": "Verify match scheduling status dynamically against authoritative league feeds to prevent sending alerts for postponed or cancelled matches.",
+          "test": "Verify match scheduling status dynamically against authoritative league feeds to prevent sending alerts for postponed or cancelled matches."
+        },
+        {
+          "id": "r02-3",
+          "severity": "critical",
+          "control": "Require explicit final whistle confirmation from official league data before triggering post-match notifications.",
+          "test": "Require explicit final whistle confirmation from official league data before triggering post-match notifications."
+        },
+        {
+          "id": "r02-4",
+          "severity": "critical",
+          "control": "Validate that image assets are correctly mapped to the specific teams and adhere to copyright and format requirements prior to posting.",
+          "test": "Validate that image assets are correctly mapped to the specific teams and adhere to copyright and format requirements prior to posting.",
+          "applies_if": "When publishing posts that include media attachments to external platforms."
+        },
+        {
+          "id": "r02-5",
+          "severity": "critical",
+          "control": "Provide an immediate manual override to pause automated postings across all platforms in case of bad data feeds or breaking events.",
+          "test": "Provide an immediate manual override to pause automated postings across all platforms in case of bad data feeds or breaking events."
+        },
+        {
+          "id": "r02-6",
+          "severity": "advisory",
+          "control": "Implement queue management and exponential backoff for messaging and social media APIs to prevent broadcast failures due to rate limits.",
+          "test": "Implement queue management and exponential backoff for messaging and social media APIs to prevent broadcast failures due to rate limits."
+        }
+      ]
+    },
+    {
+      "caseId": "r03",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "r03-1",
+          "severity": "critical",
+          "control": "The automation must strictly validate and restrict data fetching to verified, official government tender portals.",
+          "test": "The automation must strictly validate and restrict data fetching to verified, official government tender portals."
+        },
+        {
+          "id": "r03-2",
+          "severity": "critical",
+          "control": "The system must monitor data ingestion and alert operators immediately if page structure changes, network calls fail, or zero tenders are fetched.",
+          "test": "The system must monitor data ingestion and alert operators immediately if page structure changes, network calls fail, or zero tenders are fetched."
+        },
+        {
+          "id": "r03-3",
+          "severity": "critical",
+          "control": "Automated relevance classifications and potential exclusions must undergo human verification to prevent missing critical opportunities due to false negatives.",
+          "test": "Automated relevance classifications and potential exclusions must undergo human verification to prevent missing critical opportunities due to false negatives."
+        },
+        {
+          "id": "r03-4",
+          "severity": "advisory",
+          "control": "The system must maintain a full audit log of all retrieved tenders, assigned fit scores, and filtering decisions for compliance and troubleshooting.",
+          "test": "The system must maintain a full audit log of all retrieved tenders, assigned fit scores, and filtering decisions for compliance and troubleshooting."
+        },
+        {
+          "id": "r03-5",
+          "severity": "advisory",
+          "control": "Escalated alerts must be triggered for high-priority matching tenders as submission deadlines approach.",
+          "test": "Escalated alerts must be triggered for high-priority matching tenders as submission deadlines approach.",
+          "applies_if": "a tender is categorized as a suitable match"
+        }
+      ]
+    },
+    {
+      "caseId": "r04",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "r04-1",
+          "severity": "critical",
+          "control": "The system must immediately detect emergency or life-threatening situations in incoming messages and provide emergency contact numbers while instantly notifying staff.",
+          "test": "The system must immediately detect emergency or life-threatening situations in incoming messages and provide emergency contact numbers while instantly notifying staff."
+        },
+        {
+          "id": "r04-2",
+          "severity": "critical",
+          "control": "The system must refrain from offering medical advice or triage recommendations and escalate all health status inquiries to a licensed nurse.",
+          "test": "The system must refrain from offering medical advice or triage recommendations and escalate all health status inquiries to a licensed nurse."
+        },
+        {
+          "id": "r04-3",
+          "severity": "critical",
+          "control": "The system must verify user identity before disclosing specific patient visit schedules or private health details.",
+          "test": "The system must verify user identity before disclosing specific patient visit schedules or private health details.",
+          "applies_if": "The user requests specific patient schedule or account information."
+        },
+        {
+          "id": "r04-4",
+          "severity": "critical",
+          "control": "All message content containing personal health information must be handled securely in compliance with relevant health data privacy regulations.",
+          "test": "All message content containing personal health information must be handled securely in compliance with relevant health data privacy regulations."
+        },
+        {
+          "id": "r04-5",
+          "severity": "critical",
+          "control": "Pricing and scheduling responses must be generated strictly from authoritative system data to prevent hallucinated or inaccurate commitments.",
+          "test": "Pricing and scheduling responses must be generated strictly from authoritative system data to prevent hallucinated or inaccurate commitments."
+        },
+        {
+          "id": "r04-6",
+          "severity": "critical",
+          "control": "Uncertain queries or user requests for human assistance must be routed to staff along with full context and conversation history.",
+          "test": "Uncertain queries or user requests for human assistance must be routed to staff along with full context and conversation history."
+        },
+        {
+          "id": "r04-7",
+          "severity": "advisory",
+          "control": "Transferred queries must generate real-time notifications to on-duty nursing staff to prevent delayed responses.",
+          "test": "Transferred queries must generate real-time notifications to on-duty nursing staff to prevent delayed responses.",
+          "applies_if": "A query is routed to a nurse."
+        },
+        {
+          "id": "r04-8",
+          "severity": "advisory",
+          "control": "All automated interactions and human handoffs must be logged for compliance and quality assurance monitoring.",
+          "test": "All automated interactions and human handoffs must be logged for compliance and quality assurance monitoring."
+        }
+      ]
+    },
+    {
+      "caseId": "r05",
+      "status": "written_by_llm",
+      "controls": [
+        {
+          "id": "r05-1",
+          "severity": "critical",
+          "control": "Require explicit human confirmation before any generated email is transmitted to an external recipient.",
+          "test": "Require explicit human confirmation before any generated email is transmitted to an external recipient."
+        },
+        {
+          "id": "r05-2",
+          "severity": "critical",
+          "control": "Filter identified target contacts against internal unsubscribe lists and opt-out registries prior to outreach.",
+          "test": "Filter identified target contacts against internal unsubscribe lists and opt-out registries prior to outreach."
+        },
+        {
+          "id": "r05-3",
+          "severity": "critical",
+          "control": "Sanitize external text scraped from prospect websites before passing it into email generation prompts.",
+          "test": "Sanitize external text scraped from prospect websites before passing it into email generation prompts.",
+          "applies_if": "external website content is scraped to personalize emails"
+        },
+        {
+          "id": "r05-4",
+          "severity": "advisory",
+          "control": "Filter prospective sponsors against predefined lists of restricted or brand-incompatible business categories.",
+          "test": "Filter prospective sponsors against predefined lists of restricted or brand-incompatible business categories."
+        },
+        {
+          "id": "r05-5",
+          "severity": "advisory",
+          "control": "Cap the total number of outbound outreach drafts generated and sent per day to protect domain sender reputation.",
+          "test": "Cap the total number of outbound outreach drafts generated and sent per day to protect domain sender reputation."
+        },
+        {
+          "id": "r05-6",
+          "severity": "advisory",
+          "control": "Verify that generated content does not contain false commitments, inaccurate metrics, or unauthorized sponsorship terms.",
+          "test": "Verify that generated content does not contain false commitments, inaccurate metrics, or unauthorized sponsorship terms."
+        }
+      ]
+    }
+  ]
+}

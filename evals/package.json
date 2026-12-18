@@ -1,0 +1,32 @@
+{
+  "name": "@agent-fit/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "baseline:pilot": "node src/baseline-pilot.ts",
+    "eval:rules": "node src/rules-only.ts",
+    "eval:fetch-holdout": "node src/fetch-holdout.ts",
+    "eval:llm-label": "node src/llm-label.ts",
+    "eval:llm-review": "node src/llm-review-checklists.ts",
+    "eval:holdout-run": "node src/holdout-run.ts",
+    "eval:guardrails-freeze": "node src/guardrails-freeze.ts",
+    "eval:guardrails-run": "node src/guardrails-run.ts",
+    "eval:guardrails-score": "node src/guardrails-score.ts",
+    "eval:holdout-score": "node src/holdout-score.ts",
+    "labels:agreement": "node src/agreement-llm.ts",
+    "labels:kit": "node src/labelling-kit.ts",
+    "labels:score": "node src/score-labels.ts",
+    "eval:llm-checklists": "node src/llm-write-checklists.ts",
+    "eval:guardrails-holdout-freeze": "node src/guardrails-holdout-run-freeze.ts",
+    "eval:guardrails-holdout-run": "node src/guardrails-holdout-run.ts",
+    "eval:guardrails-holdout-score": "node src/guardrails-holdout-score.ts"
+  },
+  "dependencies": {
+    "@agent-fit/core": "workspace:*",
+    "@google/genai": "^3.10.0",
+    "zod": "^4.6.7"
+  }
+}

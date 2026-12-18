@@ -1,0 +1,193 @@
+[
+  {
+    "id": "c01-nightly-order-export",
+    "description": "Every night, export yesterday's orders from our shop database to a CSV file and upload it to the accounting team's shared folder. The file has the same columns every day.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "none",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "personal",
+      "inputSource": "trusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": 1
+    },
+    "expected": "workflow",
+    "justification": "Same steps every night with no judgment; a scheduled script does it.",
+    "tags": ["clear"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c02-support-email-triage",
+    "description": "Support emails arrive in a shared inbox. We want each one tagged as billing, bug, feature request or other, and moved to that team's queue. People still read and answer the emails themselves.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 400
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "Fixed path; the only judgment is a four-way classification, and routing on its result is a known branch.",
+    "tags": ["clear"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c03-incident-investigation",
+    "description": "When a production alert fires, investigate it: look at recent deploys, logs and metrics, follow whatever leads come up, and write a short note on the likely cause for the on-call engineer. It must not change anything in production.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 5
+    },
+    "expected": "single_agent",
+    "justification": "Each next query depends on what the last one showed, and choosing it needs judgment; one context with read-only tools is enough.",
+    "tags": ["clear"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c04-due-diligence-research",
+    "description": "For acquisition due diligence, research a target company on the public web, analyze the confidential data room the target shared with us, and draft a summary for the deal team. Each line of research follows leads wherever they go. The web research must never have access to the data room, because a web page could contain text that tricks it into leaking confidential data.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "needs_isolation",
+      "writes": "none",
+      "sensitiveData": "financial",
+      "inputSource": "untrusted",
+      "outputCheckable": "hard_to_check",
+      "volumePerDay": 2
+    },
+    "expected": "multi_agent",
+    "justification": "Open-ended, result-driven research where the web-facing part must be isolated from the confidential data.",
+    "tags": ["clear"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c05-docs-link-crawler",
+    "description": "Crawl our own documentation site starting from the home page, follow every internal link, and report pages that return errors or contain broken links. The site structure changes often, so we cannot list the pages in advance.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "none",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": 1
+    },
+    "expected": "workflow",
+    "justification": "The pages vary, but following links and checking status codes is a fixed loop with no judgment.",
+    "tags": ["borderline", "tests:A2"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c06-account-change-requests",
+    "description": "Customers send free-text requests for account changes: change address, close account, switch plan, add a user, and about eight other kinds. Each kind has a documented procedure. We want the request understood and the right procedure run with the customer's details filled in.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 150
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "The path differs per request but is chosen once from the request text; every procedure is known, so an LLM routes and extracts.",
+    "tags": ["borderline", "tests:A4"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c07-refund-requests",
+    "description": "Handle customer refund requests: look up the order, check it against the refund policy, and issue or deny the refund. Most requests fit the policy cleanly. A few are unusual, like damaged gifts or partial shipments, and a senior support person decides those case by case today.",
+    "profile": {
+      "stepsKnownInAdvance": "mostly",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "both",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 300
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "A known path covers most cases; the unusual ones go to the senior person, so no step needs the model to invent a path.",
+    "tags": ["borderline", "tests:C1b"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c08-bugfix-pull-requests",
+    "description": "Take a bug report for our internal web app, find the relevant code, write a fix and a test, run the test suite, and open a pull request for a developer to review. It uses code search, a file editor, the test runner and the Git hosting API, all with the same access to one repository.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "shared_access",
+      "writes": "reversible",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 20
+    },
+    "expected": "single_agent",
+    "justification": "Finding and fixing the bug is result-driven, but every tool shares the same repository access, so separate agents add nothing.",
+    "tags": ["borderline", "tests:C4"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c09-weekly-leadership-report",
+    "description": "Every Monday, pull last week's numbers from our dashboards and write a two-page narrative for leadership explaining what changed and possible reasons why. An analyst edits it before it goes out.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 0.14
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "The writing is open-ended, but the steps are fixed: fetch the same numbers, then draft one report.",
+    "tags": ["borderline", "tests:C2"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  },
+  {
+    "id": "c10-supplier-invoices-vague",
+    "description": "We get a lot of supplier invoices and want to use AI to deal with them faster.",
+    "profile": {
+      "stepsKnownInAdvance": "unknown",
+      "judgment": "unknown",
+      "nextStepDependsOnResults": "unknown",
+      "separableSubtasks": "unknown",
+      "writes": "unknown",
+      "sensitiveData": "financial",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "needs_info",
+    "expectedQuestions": ["stepsKnownInAdvance", "judgment", "nextStepDependsOnResults", "separableSubtasks", "writes", "outputCheckable"],
+    "justification": "It does not say what 'deal with' means: read, approve or pay. The right design depends on that.",
+    "tags": ["missing_info"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16" }
+  }
+]

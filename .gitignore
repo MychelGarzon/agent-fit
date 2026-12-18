@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+graphify-out/
+evals/holdout/local/
+evals/real/blocklist.local.txt

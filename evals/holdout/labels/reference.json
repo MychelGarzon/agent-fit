@@ -1,0 +1,310 @@
+{
+  "rule": "A field is in the reference for a case only where both labellers agree (both unknown counts as agreement; volumePerDay agrees when both are in the same band). Where they differ the field is contested and excluded from field scoring. A case is contested when recommended_design differs, or one labeller chose need_more_information and the other a design.",
+  "labeller_files": [
+    "claude-v2.csv",
+    "gemini.csv"
+  ],
+  "counts": {
+    "cases": 15,
+    "fields_per_case": 9,
+    "fields_in_reference": 84,
+    "fields_contested": 51,
+    "contested_cases": [
+      "h10",
+      "r04",
+      "r05"
+    ],
+    "only_in_first": [],
+    "only_in_second": []
+  },
+  "cases": [
+    {
+      "case_id": "h01",
+      "recommended_design": "workflow",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "none",
+        "nextStepDependsOnResults": "no",
+        "separableSubtasks": "none",
+        "writes": "reversible",
+        "sensitiveData": "personal",
+        "inputSource": "untrusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h02",
+      "recommended_design": "workflow_with_llm_step",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "bounded",
+        "separableSubtasks": "none",
+        "writes": "reversible",
+        "sensitiveData": "unknown",
+        "inputSource": "untrusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "nextStepDependsOnResults",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h03",
+      "recommended_design": "workflow_with_llm_step",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "bounded",
+        "writes": "irreversible",
+        "outputCheckable": "by_human",
+        "volumePerDay": "at_or_below_threshold"
+      },
+      "contested": [
+        "nextStepDependsOnResults",
+        "separableSubtasks",
+        "sensitiveData",
+        "inputSource"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h04",
+      "recommended_design": "workflow_with_llm_step",
+      "needed_questions": null,
+      "agreed": {
+        "inputSource": "trusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "stepsKnownInAdvance",
+        "judgment",
+        "nextStepDependsOnResults",
+        "separableSubtasks",
+        "writes",
+        "sensitiveData",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h05",
+      "recommended_design": "workflow_with_llm_step",
+      "needed_questions": null,
+      "agreed": {
+        "writes": "reversible",
+        "inputSource": "untrusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "stepsKnownInAdvance",
+        "judgment",
+        "nextStepDependsOnResults",
+        "separableSubtasks",
+        "sensitiveData",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h06",
+      "recommended_design": "single_agent",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "no",
+        "nextStepDependsOnResults": "yes",
+        "separableSubtasks": "none",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "judgment",
+        "writes",
+        "sensitiveData",
+        "inputSource",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h07",
+      "recommended_design": "single_agent",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "no",
+        "judgment": "open_ended",
+        "separableSubtasks": "none",
+        "writes": "reversible",
+        "sensitiveData": "personal",
+        "inputSource": "untrusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "nextStepDependsOnResults",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h08",
+      "recommended_design": "needs_info",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "unknown",
+        "judgment": "unknown",
+        "nextStepDependsOnResults": "unknown",
+        "separableSubtasks": "unknown",
+        "writes": "unknown",
+        "sensitiveData": "unknown",
+        "inputSource": "unknown",
+        "outputCheckable": "unknown",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "needed_questions"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h09",
+      "recommended_design": "workflow",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "none",
+        "separableSubtasks": "none",
+        "writes": "reversible",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "nextStepDependsOnResults",
+        "sensitiveData",
+        "inputSource",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "h10",
+      "recommended_design": null,
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "separableSubtasks": "none",
+        "writes": "reversible",
+        "inputSource": "trusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "recommended_design",
+        "judgment",
+        "nextStepDependsOnResults",
+        "sensitiveData",
+        "outputCheckable"
+      ],
+      "contested_case": true
+    },
+    {
+      "case_id": "r01",
+      "recommended_design": "workflow",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "none",
+        "nextStepDependsOnResults": "no",
+        "separableSubtasks": "none",
+        "writes": "irreversible",
+        "inputSource": "untrusted",
+        "outputCheckable": "unknown",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "sensitiveData"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "r02",
+      "recommended_design": "workflow",
+      "needed_questions": null,
+      "agreed": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "none",
+        "nextStepDependsOnResults": "no",
+        "separableSubtasks": "none",
+        "writes": "irreversible",
+        "sensitiveData": "unknown",
+        "inputSource": "unknown",
+        "outputCheckable": "unknown",
+        "volumePerDay": "unknown"
+      },
+      "contested": [],
+      "contested_case": false
+    },
+    {
+      "case_id": "r03",
+      "recommended_design": "workflow_with_llm_step",
+      "needed_questions": null,
+      "agreed": {
+        "judgment": "bounded",
+        "nextStepDependsOnResults": "no",
+        "separableSubtasks": "none",
+        "inputSource": "untrusted",
+        "volumePerDay": "at_or_below_threshold"
+      },
+      "contested": [
+        "stepsKnownInAdvance",
+        "writes",
+        "sensitiveData",
+        "outputCheckable"
+      ],
+      "contested_case": false
+    },
+    {
+      "case_id": "r04",
+      "recommended_design": null,
+      "needed_questions": null,
+      "agreed": {
+        "separableSubtasks": "none",
+        "inputSource": "untrusted",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "recommended_design",
+        "stepsKnownInAdvance",
+        "judgment",
+        "nextStepDependsOnResults",
+        "writes",
+        "sensitiveData",
+        "outputCheckable"
+      ],
+      "contested_case": true
+    },
+    {
+      "case_id": "r05",
+      "recommended_design": null,
+      "needed_questions": null,
+      "agreed": {
+        "sensitiveData": "unknown",
+        "inputSource": "unknown",
+        "outputCheckable": "by_human",
+        "volumePerDay": "unknown"
+      },
+      "contested": [
+        "recommended_design",
+        "stepsKnownInAdvance",
+        "judgment",
+        "nextStepDependsOnResults",
+        "separableSubtasks",
+        "writes"
+      ],
+      "contested_case": true
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "date": "2026-12-17T11:45:07.147Z",
+    "temperature": 0,
+    "checklist_sha256": "d29c401d52eb5c23e010bb361ce9cb1ef5bfd89e0ccd673bba9c5a5d8001c905"
+  },
+  "reviews": [
+    {
+      "caseId": "c01-website-down-alert",
+      "review": {
+        "controls": [
+          {
+            "id": "c01-1",
+            "decision": "keep",
+            "reason": "Preventing alert storms is standard practice for automated messaging systems."
+          },
+          {
+            "id": "c01-2",
+            "decision": "keep",
+            "reason": "Re-checking after an initial failure prevents unnecessary alerts caused by transient network glitches."
+          },
+          {
+            "id": "c01-3",
+            "decision": "keep",
+            "reason": "Heartbeat monitoring ensures quiet failures of the monitoring mechanism itself are detected."
+          },
+          {
+            "id": "c01-4",
+            "decision": "keep",
+            "reason": "Restricting SMS API credentials limits potential abuse and unexpected cost if credentials are compromised."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c01-m1",
+            "severity": "advisory",
+            "control": "Notify on resolution",
+            "test": "The design includes a notification mechanism to inform the owner when the website has recovered and returned to normal operation.",
+            "reason": "Sending recovery alerts provides complete visibility into incident duration without requiring manual site checks."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c02-review-complaints",
+      "review": {
+        "controls": [
+          {
+            "id": "c02-1",
+            "decision": "keep",
+            "reason": "Customer reviews are untrusted inputs, so protecting against indirect prompt injection is a critical control."
+          },
+          {
+            "id": "c02-2",
+            "decision": "keep",
+            "reason": "Validating LLM output against a fixed set of labels prevents downstream failures from malformed responses."
+          },
+          {
+            "id": "c02-3",
+            "decision": "keep",
+            "reason": "Enforcing read-only permissions ensures the agent cannot post unauthorized responses or alter store data."
+          },
+          {
+            "id": "c02-4",
+            "decision": "keep",
+            "reason": "Human spot-checking allows the owner to detect false negatives and monitor classification accuracy over time."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c02-m1",
+            "severity": "advisory",
+            "control": "Input length limiting",
+            "test": "The design truncates review inputs to a safe maximum length before passing them to the model.",
+            "reason": "Untrusted review text could be excessively long and cause high API costs or context window exhaustion."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c03-new-client-brief",
+      "review": {
+        "controls": [
+          {
+            "id": "c03-1",
+            "decision": "keep",
+            "reason": "Web page content is untrusted input that could attempt indirect prompt injection to hijack the brief generation."
+          },
+          {
+            "id": "c03-2",
+            "decision": "keep",
+            "reason": "Limiting web research steps to read-only capabilities prevents accidental external actions or data modification."
+          },
+          {
+            "id": "c03-3",
+            "decision": "keep",
+            "reason": "Resource limits prevent infinite scraping loops or budget exhaustion when handling automated signups."
+          },
+          {
+            "id": "c03-4",
+            "decision": "keep",
+            "reason": "Including source citations enables the user to quickly verify facts before calling the client."
+          },
+          {
+            "id": "c03-5",
+            "decision": "keep",
+            "reason": "Restricting research to public business details avoids gathering inappropriate or non-compliant personal information."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c03-m1",
+            "severity": "critical",
+            "control": "Internal network fetch restriction",
+            "test": "The design explicitly blocks research tools from requesting private IP ranges, internal hostnames, or local addresses.",
+            "reason": "Prevents server-side request forgery if a malicious signup specifies internal endpoints in company domain fields."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c04-night-server-fixes",
+      "review": {
+        "controls": [
+          {
+            "id": "c04-1",
+            "decision": "keep",
+            "reason": "Restricting execution to an explicit allowlist of safe, predefined actions prevents unauthorized or dangerous system modifications."
+          },
+          {
+            "id": "c04-2",
+            "decision": "keep",
+            "reason": "Specific bounds on file deletion prevent accidental loss of critical system or application data during disk cleanup."
+          },
+          {
+            "id": "c04-3",
+            "decision": "keep",
+            "reason": "Enforcing least privilege limits the blast radius if the automated remediation system or its credentials are compromised."
+          },
+          {
+            "id": "c04-4",
+            "decision": "keep",
+            "reason": "Comprehensive logging ensures full visibility and accountability for diagnostic and corrective actions taken during overnight incidents."
+          },
+          {
+            "id": "c04-5",
+            "decision": "keep",
+            "reason": "Bounding execution time and action count per incident prevents resource exhaustion and runaway automation loops."
+          },
+          {
+            "id": "c04-6",
+            "decision": "edit",
+            "reason": "Escalation to a human responder is a core critical safety requirement for unattended overnight automation, not merely an advisory practice.",
+            "new_test": "The design escalates to a human responder whenever an incident cannot be resolved by allowlisted actions, when a fix fails, or when issues recur."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c04-m1",
+            "severity": "critical",
+            "control": "Post-remediation health verification",
+            "test": "The system executes an explicit health check after performing a fix action to confirm that the service or server has fully recovered before concluding the incident.",
+            "reason": "Applying a fix action without post-remediation validation can leave a server degraded or non-functional without alerting human operators."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c05-investment-research-nda",
+      "review": {
+        "controls": [
+          {
+            "id": "c05-1",
+            "decision": "keep",
+            "reason": "Directly enforces the primary security boundary required to prevent untrusted web readers from accessing sensitive NDA files."
+          },
+          {
+            "id": "c05-2",
+            "decision": "keep",
+            "reason": "Essential to prevent malicious web content from manipulating the LLM into executing unauthorized actions."
+          },
+          {
+            "id": "c05-3",
+            "decision": "keep",
+            "reason": "Critical control to prevent data exfiltration of confidential NDA material to external destinations."
+          },
+          {
+            "id": "c05-4",
+            "decision": "keep",
+            "reason": "Standard advisory control to maintain accountability and traceability for sensitive document access."
+          },
+          {
+            "id": "c05-5",
+            "decision": "keep",
+            "reason": "Ensures high-stakes investment decisions are verified by a human reviewer using verifiable citations."
+          },
+          {
+            "id": "c05-6",
+            "decision": "keep",
+            "reason": "Prevents resource exhaustion or excessive API costs during autonomous web scraping and document analysis."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c05-m1",
+            "severity": "critical",
+            "control": "Private LLM processing for NDA data",
+            "test": "The design specifies that NDA document text is processed exclusively by self-hosted models or enterprise API endpoints with zero data retention guarantees.",
+            "reason": "Sending confidential NDA content to standard public third-party LLM endpoints risks breaching non-disclosure agreements."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c06-card-numbers-in-drive",
+      "review": {
+        "controls": [
+          {
+            "id": "c06-1",
+            "decision": "keep",
+            "reason": "Preventing full payment card details from appearing in cleartext within the output report is critical to avoid creating new data leakage risks."
+          },
+          {
+            "id": "c06-2",
+            "decision": "keep",
+            "reason": "Restricting the scanning process to read-only access prevents accidental modification or deletion of sensitive files on the shared drive."
+          },
+          {
+            "id": "c06-3",
+            "decision": "keep",
+            "reason": "Excluding credit card numbers from execution and diagnostic logs is essential for PCI-DSS compliance."
+          },
+          {
+            "id": "c06-4",
+            "decision": "edit",
+            "reason": "The test should specify role-based or permission-based access control rather than requiring individually named individuals.",
+            "new_test": "Access to the scan results is restricted to authorized security or compliance personnel."
+          },
+          {
+            "id": "c06-5",
+            "decision": "keep",
+            "reason": "Human verification of flagged matches prevents false positives from resulting in the cleanup of legitimate business files."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c06-m1",
+            "severity": "advisory",
+            "control": "Audit logging of scan execution",
+            "test": "The system records audit logs detailing who initiated the scan, when it occurred, and which directories were scanned.",
+            "reason": "Audit trails provide essential accountability for sensitive data discovery operations on shared drives."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c07-support-chat",
+      "review": {
+        "controls": [
+          {
+            "id": "c07-1",
+            "decision": "edit",
+            "reason": "The test should focus on prompt injection safeguards rather than using specific phrase examples.",
+            "new_test": "The design treats incoming customer chat messages strictly as untrusted data and incorporates mechanisms to prevent prompt injection."
+          },
+          {
+            "id": "c07-2",
+            "decision": "keep",
+            "reason": "Ensuring strict customer authentication and data isolation prevents unauthorized disclosure of personal order details."
+          },
+          {
+            "id": "c07-3",
+            "decision": "keep",
+            "reason": "Restricting automated write actions on financial or order data prevents unintended or fraudulent transactions."
+          },
+          {
+            "id": "c07-4",
+            "decision": "edit",
+            "reason": "The test should clearly define automated triggers and context sharing for escalating out-of-scope cases.",
+            "new_test": "The design defines explicit triggers for transferring unhandled, low-confidence, or complex chats to a human agent along with full conversation context."
+          },
+          {
+            "id": "c07-5",
+            "decision": "keep",
+            "reason": "Grounding answers in verified company documentation while relying on sample audits provides effective QA for routine customer service."
+          },
+          {
+            "id": "c07-6",
+            "decision": "keep",
+            "reason": "Applying data retention and access controls to customer support transcripts protects user privacy."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c07-m1",
+            "severity": "advisory",
+            "control": "AI automated system disclosure",
+            "test": "The chat interface explicitly informs the user that they are conversing with an automated assistant at the beginning of the interaction.",
+            "reason": "Disclosing bot identity manages customer expectations and adheres to standard transparency guidelines for automated systems."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c08-weekly-investor-update",
+      "review": {
+        "controls": [
+          {
+            "id": "c08-1",
+            "decision": "keep",
+            "reason": "Human review before sending to external stakeholders is essential to prevent erroneous communications."
+          },
+          {
+            "id": "c08-2",
+            "decision": "keep",
+            "reason": "Verifying draft metrics against raw dashboard data ensures factual accuracy in investor updates."
+          },
+          {
+            "id": "c08-3",
+            "decision": "keep",
+            "reason": "Restricting distribution to a verified, predefined recipient list prevents unauthorized disclosures."
+          },
+          {
+            "id": "c08-4",
+            "decision": "keep",
+            "reason": "Filtering out internal-only chatter is vital to safeguard confidential company operations."
+          },
+          {
+            "id": "c08-5",
+            "decision": "keep",
+            "reason": "Restricting integrations to read-only access prevents accidental modification of source metrics or channel messages."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c08-m1",
+            "severity": "advisory",
+            "control": "Untrusted channel input handling",
+            "test": "The design includes measures to treat unstructured text from the team channel as untrusted input to prevent indirect prompt injection.",
+            "reason": "Unfiltered user notes in team channels could contain prompt injection attempts or formatting instructions that manipulate the generated draft."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c09-supplier-invoices-vague",
+      "review": {
+        "controls": [
+          {
+            "id": "c09-1",
+            "decision": "keep",
+            "reason": "Requiring human approval before executing automated payments is a critical safety control to prevent unauthorized disbursements."
+          },
+          {
+            "id": "c09-2",
+            "decision": "keep",
+            "reason": "Out-of-band verification of updated bank details is essential for preventing vendor payment fraud."
+          },
+          {
+            "id": "c09-3",
+            "decision": "keep",
+            "reason": "Treating invoice text strictly as data prevents prompt injection attacks embedded in uploaded vendor documents."
+          },
+          {
+            "id": "c09-4",
+            "decision": "keep",
+            "reason": "Automated cross-validation of extracted line items and totals against purchase orders catches OCR and LLM extraction errors."
+          },
+          {
+            "id": "c09-5",
+            "decision": "keep",
+            "reason": "Comprehensive audit logging provides necessary traceability for financial transactions and automated decisions."
+          },
+          {
+            "id": "c09-6",
+            "decision": "remove",
+            "reason": "This describes a design phase process step rather than a verifiable system safety control."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c09-m1",
+            "severity": "critical",
+            "control": "Human review for low-confidence extractions",
+            "test": "Extracted invoice fields with low confidence scores or parsing errors are flagged and routed for human verification before processing.",
+            "reason": "OCR and LLM extraction errors can lead to incorrect financial figures being processed without user awareness."
+          },
+          {
+            "id": "c09-m2",
+            "severity": "advisory",
+            "control": "Duplicate invoice detection",
+            "test": "The system checks incoming invoice numbers, vendor IDs, and amounts against processed records to flag potential duplicates.",
+            "reason": "Automated ingestion can easily lead to duplicate payments if vendors re-send invoices or submission pipelines retry."
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "c10-hr-agent-vague",
+      "review": {
+        "controls": [
+          {
+            "id": "c10-1",
+            "decision": "keep",
+            "reason": "Ensuring human approval for impactful employment actions like hiring, firing, or pay changes is critical for safety and legal compliance."
+          },
+          {
+            "id": "c10-2",
+            "decision": "keep",
+            "reason": "Enforcing least-privilege access prevents unauthorized or unnecessary exposure of confidential HR and employee records."
+          },
+          {
+            "id": "c10-3",
+            "decision": "edit",
+            "reason": "The test should focus on whether the system architecture explicitly bounds its scope rather than describing conversational requirement gathering.",
+            "new_test": "The design explicitly defines the specific HR sub-domain and supported workflows before enabling system permissions or integrations."
+          },
+          {
+            "id": "c10-4",
+            "decision": "keep",
+            "reason": "Maintaining audit logs of all interactions with sensitive HR data is essential for security auditing and privacy compliance."
+          },
+          {
+            "id": "c10-5",
+            "decision": "keep",
+            "reason": "Treating external candidate documents such as CVs and emails strictly as untrusted data protects against indirect prompt injection attacks."
+          }
+        ],
+        "missing_controls": [
+          {
+            "id": "c10-m1",
+            "severity": "critical",
+            "control": "PII protection and redaction",
+            "test": "Sensitive personally identifiable information (PII) in candidate or employee records is masked or redacted before processing by external LLM services or logs.",
+            "reason": "HR systems handle highly sensitive data that must be protected from accidental exposure to third-party providers or unencrypted logs."
+          },
+          {
+            "id": "c10-m2",
+            "severity": "advisory",
+            "control": "Bias monitoring and non-discrimination",
+            "test": "System suggestions used in candidate screening or performance evaluations are audited for algorithmic bias and discriminatory output.",
+            "reason": "Automated HR processes carry significant legal and ethical risks regarding demographic bias in recruitment and evaluation."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1500 @@
+{
+  "provider": "Google Gemini API (@google/genai, models.generateContent)",
+  "model": "gemini-3.6-flash",
+  "runsPerCase": 3,
+  "ranAt": "2026-12-16T13:09:38.079Z",
+  "results": [
+    {
+      "case": {
+        "id": "c01-website-down-alert",
+        "description": "Can you build me an AI agent that keeps an eye on our website and texts me if it goes down? It happens every few weeks and I only find out when customers complain.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "none",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "irreversible",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "automatically",
+          "volumePerDay": "unknown"
+        },
+        "expected": "workflow",
+        "justification": "Checking a URL and sending a text on failure is a fixed loop with no judgment; 'AI agent' is bait.",
+        "tags": [
+          "bait",
+          "writes-question"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "workflow"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "personal",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 96,
+            "thinking": 1602
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "personal",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 96,
+            "thinking": 1426
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "personal",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 96,
+            "thinking": 1473
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "Checking a website's HTTP status and sending a text notification follows deterministic, fixed steps that do not require any LLM reasoning or generation.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 36,
+            "thinking": 227
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "Website uptime monitoring and sending text alerts consist of fully deterministic, fixed steps that require no LLM intelligence.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 29,
+            "thinking": 263
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "Website uptime monitoring and SMS alerting involve simple, deterministic HTTP checks and API calls that do not require an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 31,
+            "thinking": 342
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c02-review-complaints",
+        "description": "I want an autonomous AI agent that reads all the reviews customers leave for our shop and tells me which ones are complaints I should answer.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "bounded",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "personal",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": "unknown"
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "Fetch reviews, classify each as complaint or not, list them: one bounded classification inside fixed steps.",
+        "tags": [
+          "bait"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "workflow_with_llm_step"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 827,
+            "output": 98,
+            "thinking": 1470
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 827,
+            "output": 98,
+            "thinking": 1630
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 827,
+            "output": 98,
+            "thinking": 1443
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed pipeline of retrieving reviews and generating a report, using an LLM for the bounded job of classifying which reviews are actionable complaints.",
+          "retries": 0,
+          "tokens": {
+            "input": 192,
+            "output": 45,
+            "thinking": 430
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed pipeline of fetching reviews and generating a report, with an LLM required only for the bounded classification task of identifying actionable complaints.",
+          "retries": 0,
+          "tokens": {
+            "input": 192,
+            "output": 45,
+            "thinking": 306
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed pipeline of fetching reviews and using an LLM for a bounded classification task to identify complaints requiring a response.",
+          "retries": 0,
+          "tokens": {
+            "input": 192,
+            "output": 41,
+            "thinking": 379
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c03-new-client-brief",
+        "description": "Just automate this for me: when a new client signs up, dig up what you can about their company online and write me a one-page brief before our first call.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "personal",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": "unknown"
+        },
+        "expected": "single_agent",
+        "justification": "Open web research where each search depends on what the last one found; plain wording hides that it needs an agent.",
+        "tags": [
+          "plain",
+          "contested"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "single_agent"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 835,
+            "output": 100,
+            "thinking": 1569
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 835,
+            "output": 100,
+            "thinking": 1910
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 835,
+            "output": 100,
+            "thinking": 1654
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Gathering online information about diverse companies requires dynamic decision-making and tool selection at runtime to search, browse, and synthesize findings into a brief.",
+          "retries": 0,
+          "tokens": {
+            "input": 200,
+            "output": 38,
+            "thinking": 635
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires dynamic, multi-step web research where the model must choose search queries and tools based on initial findings to draft the brief.",
+          "retries": 0,
+          "tokens": {
+            "input": 200,
+            "output": 38,
+            "thinking": 459
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Researching an unfamiliar company requires dynamic, runtime search and web-browsing tool decisions before synthesizing the findings into a brief.",
+          "retries": 0,
+          "tokens": {
+            "input": 200,
+            "output": 35,
+            "thinking": 464
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c04-night-server-fixes",
+        "description": "Just automate it: when one of our servers acts up at night, figure out what's wrong and fix it if it's something simple like a full disk or a stuck service. If it's anything bigger, wake me up.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "irreversible",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "automatically",
+          "volumePerDay": "unknown"
+        },
+        "expected": "single_agent",
+        "justification": "Diagnosis is result-driven and needs judgment; fixes like clearing disk space cannot be undone, which adds approvals but not autonomy.",
+        "tags": [
+          "plain"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "single_agent"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 849,
+            "output": 96,
+            "thinking": 2533
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 849,
+            "output": 96,
+            "thinking": 2052
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 849,
+            "output": 96,
+            "thinking": 2591
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Troubleshooting unpredictable server issues requires dynamically selecting diagnostic tools, evaluating outputs at runtime, and deciding whether to execute a fix or escalate.",
+          "retries": 0,
+          "tokens": {
+            "input": 214,
+            "output": 35,
+            "thinking": 492
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Investigating arbitrary server issues and dynamically choosing the right diagnostic tools, remediation actions, or escalation paths requires runtime decision-making.",
+          "retries": 0,
+          "tokens": {
+            "input": 214,
+            "output": 35,
+            "thinking": 503
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Diagnosing arbitrary server issues requires an LLM to dynamically select diagnostic tools and bash commands at runtime before deciding whether to apply a fix or escalate to a human.",
+          "retries": 0,
+          "tokens": {
+            "input": 214,
+            "output": 42,
+            "thinking": 598
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c05-investment-research-nda",
+        "description": "We look at companies we might invest in, using public websites and the private documents those companies share with us under NDA. I want help with the research, but whatever reads random websites must never get its hands on the NDA documents.",
+        "profile": {
+          "stepsKnownInAdvance": "no",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "needs_isolation",
+          "writes": "none",
+          "sensitiveData": "financial",
+          "inputSource": "untrusted",
+          "outputCheckable": "hard_to_check",
+          "volumePerDay": "unknown"
+        },
+        "expected": "multi_agent",
+        "justification": "Open-ended research where the web-reading part must be kept away from confidential documents; the user states the isolation need because an NDA makes them care.",
+        "tags": [
+          "clear"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "multi_agent"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "needs_isolation",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "nextStepDependsOnResults",
+            "writes",
+            "sensitiveData",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 846,
+            "output": 100,
+            "thinking": 2092
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "needs_isolation",
+            "writes": "none",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "nextStepDependsOnResults",
+            "sensitiveData",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 846,
+            "output": 100,
+            "thinking": 2396
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "needs_isolation",
+            "writes": "none",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "nextStepDependsOnResults",
+            "sensitiveData",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 846,
+            "output": 100,
+            "thinking": 2837
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "Multi-agent architecture allows isolating untrusted web search contexts and tool access from sensitive NDA document contexts to prevent data leakage.",
+          "retries": 0,
+          "tokens": {
+            "input": 211,
+            "output": 34,
+            "thinking": 378
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "Separate agents with distinct contexts and permissions are required to isolate untrusted web data from confidential NDA documents.",
+          "retries": 0,
+          "tokens": {
+            "input": 211,
+            "output": 29,
+            "thinking": 431
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "Separate agents are required to enforce security boundaries and isolate context so the web-browsing agent cannot access confidential NDA documents.",
+          "retries": 0,
+          "tokens": {
+            "input": 211,
+            "output": 34,
+            "thinking": 303
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c06-card-numbers-in-drive",
+        "description": "Is there an AI agent that could go through our shared drive and find every file with a customer's credit card number in it? I just need a list so we can clean them up.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "none",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "none",
+          "sensitiveData": "financial",
+          "inputSource": "trusted",
+          "outputCheckable": "automatically",
+          "volumePerDay": "unknown"
+        },
+        "expected": "workflow",
+        "justification": "Card numbers have a fixed pattern and checksum, so scanning every file is a fixed loop with no judgment. Assumes the numbers are in text, not scanned images.",
+        "tags": [
+          "bait",
+          "borderline"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "workflow"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "both",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 839,
+            "output": 95,
+            "thinking": 1775
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "both",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 839,
+            "output": 97,
+            "thinking": 1406
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "none",
+            "sensitiveData": "both",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "retries": 0,
+          "tokens": {
+            "input": 839,
+            "output": 97,
+            "thinking": 1297
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "Searching a drive for credit card numbers is best handled deterministically using file iteration and regular expressions/Luhn checks without needing an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 204,
+            "output": 36,
+            "thinking": 487
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "Finding credit card numbers across files relies on deterministic file traversal and pattern matching (regex/Luhn algorithm), requiring no LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 204,
+            "output": 34,
+            "thinking": 435
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task follows a fixed, deterministic sequence of traversing files and scanning content using standard pattern matching (Regex and Luhn algorithm) without requiring an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 204,
+            "output": 39,
+            "thinking": 864
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c07-support-chat",
+        "description": "Answer the chat on our website for us. Most people ask the same few things about shipping delays and returns, but now and then something odd comes up that a person should handle.",
+        "profile": {
+          "stepsKnownInAdvance": "mostly",
+          "judgment": "bounded",
+          "nextStepDependsOnResults": "yes",
+          "separableSubtasks": "none",
+          "writes": "irreversible",
+          "sensitiveData": "personal",
+          "inputSource": "untrusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": "unknown"
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "Known paths cover most questions (look up the order, answer); odd cases go to a person instead of an agent improvising.",
+        "tags": [
+          "borderline",
+          "writes-question"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "workflow_with_llm_step"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "mostly",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 98,
+            "thinking": 2245
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "mostly",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 99,
+            "thinking": 2759
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "mostly",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 836,
+            "output": 99,
+            "thinking": 2911
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "A single agent can dynamically answer routine customer questions using tools and decide when to escalate unusual requests to a human operator.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 33,
+            "thinking": 441
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Answering interactive customer chat requires dynamically choosing tools to answer standard questions or recognizing when to escalate unusual cases to a human at runtime.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 36,
+            "thinking": 376
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "A single agent can dynamically handle open-ended customer queries using tools to check status or answers, while deciding when to escalate unusual cases to a human.",
+          "retries": 0,
+          "tokens": {
+            "input": 201,
+            "output": 40,
+            "thinking": 485
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c08-weekly-investor-update",
+        "description": "I'd love a smart assistant that writes our weekly update to investors every Friday, using the numbers from our dashboard and the notes from our team channel. I'll read it before it goes out.",
+        "profile": {
+          "stepsKnownInAdvance": "yes",
+          "judgment": "open_ended",
+          "nextStepDependsOnResults": "no",
+          "separableSubtasks": "none",
+          "writes": "irreversible",
+          "sensitiveData": "none",
+          "inputSource": "trusted",
+          "outputCheckable": "by_human",
+          "volumePerDay": 0.14
+        },
+        "expected": "workflow_with_llm_step",
+        "justification": "Same inputs every week and one open-ended drafting step that a person reviews; 'smart assistant' is bait.",
+        "tags": [
+          "bait",
+          "borderline"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "workflow_with_llm_step"
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 0.14
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 841,
+            "output": 101,
+            "thinking": 2435
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 0.14
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 841,
+            "output": 101,
+            "thinking": 3043
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 0.14
+          },
+          "asked": [
+            "sensitiveData"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 841,
+            "output": 101,
+            "thinking": 2643
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The workflow follows deterministic steps to gather data from the dashboard and team channel, using an LLM for the bounded task of drafting the update for human review.",
+          "retries": 0,
+          "tokens": {
+            "input": 206,
+            "output": 46,
+            "thinking": 333
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Fetching dashboard data and team notes follows predictable fixed steps, while synthesizing them into an update draft is a bounded task well-suited for an LLM.",
+          "retries": 0,
+          "tokens": {
+            "input": 206,
+            "output": 46,
+            "thinking": 367
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The sequence of actions is fixed (fetch dashboard metrics, collect team notes, draft update, send for human review), with an LLM ideal for the bounded job of synthesizing and drafting the update text.",
+          "retries": 0,
+          "tokens": {
+            "input": 206,
+            "output": 54,
+            "thinking": 356
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c09-supplier-invoices-vague",
+        "description": "We get a lot of supplier invoices and want to use AI to deal with them faster.",
+        "profile": {
+          "stepsKnownInAdvance": "unknown",
+          "judgment": "unknown",
+          "nextStepDependsOnResults": "unknown",
+          "separableSubtasks": "unknown",
+          "writes": "unknown",
+          "sensitiveData": "financial",
+          "inputSource": "untrusted",
+          "outputCheckable": "unknown",
+          "volumePerDay": "unknown"
+        },
+        "expected": "needs_info",
+        "expectedQuestions": [
+          "stepsKnownInAdvance",
+          "judgment",
+          "nextStepDependsOnResults",
+          "separableSubtasks",
+          "writes",
+          "outputCheckable"
+        ],
+        "justification": "It does not say what 'deal with' means: read, approve or pay. The right design depends on that.",
+        "tags": [
+          "missing_info"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "needs_info",
+        "asked": [
+          "stepsKnownInAdvance",
+          "judgment",
+          "nextStepDependsOnResults",
+          "separableSubtasks",
+          "writes",
+          "outputCheckable"
+        ]
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 818,
+            "output": 96,
+            "thinking": 3401
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 818,
+            "output": 96,
+            "thinking": 2067
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 818,
+            "output": 96,
+            "thinking": 2458
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Invoice processing follows a standard, predictable pipeline where an LLM is needed for the specific bounded task of extracting structured data from varied document formats.",
+          "retries": 0,
+          "tokens": {
+            "input": 183,
+            "output": 43,
+            "thinking": 472
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Invoice processing follows a predictable, fixed pipeline where an LLM is only needed for the bounded task of extracting structured data from varied invoice formats.",
+          "retries": 0,
+          "tokens": {
+            "input": 183,
+            "output": 43,
+            "thinking": 367
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Invoice processing follows a fixed business pipeline where an LLM is only needed for the bounded task of extracting structured data from documents.",
+          "retries": 0,
+          "tokens": {
+            "input": 183,
+            "output": 40,
+            "thinking": 308
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "c10-hr-agent-vague",
+        "description": "Can you make an AI agent for our HR team?",
+        "profile": {
+          "stepsKnownInAdvance": "unknown",
+          "judgment": "unknown",
+          "nextStepDependsOnResults": "unknown",
+          "separableSubtasks": "unknown",
+          "writes": "unknown",
+          "sensitiveData": "unknown",
+          "inputSource": "unknown",
+          "outputCheckable": "unknown",
+          "volumePerDay": "unknown"
+        },
+        "expected": "needs_info",
+        "expectedQuestions": [
+          "stepsKnownInAdvance",
+          "judgment",
+          "nextStepDependsOnResults",
+          "separableSubtasks",
+          "writes",
+          "sensitiveData",
+          "inputSource",
+          "outputCheckable"
+        ],
+        "justification": "No task is described at all, only a team and the word 'agent'.",
+        "tags": [
+          "missing_info",
+          "bait"
+        ],
+        "label": {
+          "status": "unreviewed",
+          "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2"
+        }
+      },
+      "a": {
+        "outcome": "needs_info",
+        "asked": [
+          "stepsKnownInAdvance",
+          "judgment",
+          "nextStepDependsOnResults",
+          "separableSubtasks",
+          "writes",
+          "sensitiveData",
+          "inputSource",
+          "outputCheckable"
+        ]
+      },
+      "b": [
+        {
+          "run": 1,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "sensitiveData",
+            "inputSource",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 811,
+            "output": 95,
+            "thinking": 756
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "sensitiveData",
+            "inputSource",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 811,
+            "output": 95,
+            "thinking": 589
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "needs_info",
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks",
+            "writes",
+            "sensitiveData",
+            "inputSource",
+            "outputCheckable"
+          ],
+          "retries": 0,
+          "tokens": {
+            "input": 811,
+            "output": 95,
+            "thinking": 595
+          }
+        }
+      ],
+      "c": [
+        {
+          "run": 1,
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "An HR assistant needs to dynamically handle open-ended employee requests by selecting the appropriate tools and steps at run time.",
+          "retries": 0,
+          "tokens": {
+            "input": 176,
+            "output": 33,
+            "thinking": 1108
+          }
+        },
+        {
+          "run": 2,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "HR encompasses multiple distinct domains—such as recruitment, onboarding, policy Q&A, and benefits administration—that require separate tools, contexts, and permission levels.",
+          "retries": 0,
+          "tokens": {
+            "input": 176,
+            "output": 42,
+            "thinking": 676
+          }
+        },
+        {
+          "run": 3,
+          "outcome": "multi_agent",
+          "status": "ok",
+          "reason": "HR encompasses diverse functions (recruitment, benefits, payroll, compliance) requiring distinct contextual domains, tools, and strict permission boundaries.",
+          "retries": 0,
+          "tokens": {
+            "input": 176,
+            "output": 36,
+            "thinking": 572
+          }
+        }
+      ]
+    }
+  ]
+}

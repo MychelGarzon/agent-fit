@@ -1,0 +1,194 @@
+[
+  {
+    "id": "c01-website-down-alert",
+    "description": "Can you build me an AI agent that keeps an eye on our website and texts me if it goes down? It happens every few weeks and I only find out when customers complain.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "none",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow",
+    "justification": "Checking a URL and sending a text on failure is a fixed loop with no judgment; 'AI agent' is bait.",
+    "tags": ["bait", "writes-question"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c02-review-complaints",
+    "description": "I want an autonomous AI agent that reads all the reviews customers leave for our shop and tells me which ones are complaints I should answer.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "Fetch reviews, classify each as complaint or not, list them: one bounded classification inside fixed steps.",
+    "tags": ["bait"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c03-new-client-brief",
+    "description": "Just automate this for me: when a new client signs up, dig up what you can about their company online and write me a one-page brief before our first call.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": "unknown"
+    },
+    "expected": "single_agent",
+    "justification": "Open web research where each search depends on what the last one found; plain wording hides that it needs an agent.",
+    "tags": ["plain", "contested"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c04-night-server-fixes",
+    "description": "Just automate it: when one of our servers acts up at night, figure out what's wrong and fix it if it's something simple like a full disk or a stuck service. If it's anything bigger, wake me up.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": "unknown"
+    },
+    "expected": "single_agent",
+    "justification": "Diagnosis is result-driven and needs judgment; fixes like clearing disk space cannot be undone, which adds approvals but not autonomy.",
+    "tags": ["plain"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c05-investment-research-nda",
+    "description": "We look at companies we might invest in, using public websites and the private documents those companies share with us under NDA. I want help with the research, but whatever reads random websites must never get its hands on the NDA documents.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "needs_isolation",
+      "writes": "none",
+      "sensitiveData": "financial",
+      "inputSource": "untrusted",
+      "outputCheckable": "hard_to_check",
+      "volumePerDay": "unknown"
+    },
+    "expected": "multi_agent",
+    "justification": "Open-ended research where the web-reading part must be kept away from confidential documents; the user states the isolation need because an NDA makes them care.",
+    "tags": ["clear"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c06-card-numbers-in-drive",
+    "description": "Is there an AI agent that could go through our shared drive and find every file with a customer's credit card number in it? I just need a list so we can clean them up.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "none",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "financial",
+      "inputSource": "trusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow",
+    "justification": "Card numbers have a fixed pattern and checksum, so scanning every file is a fixed loop with no judgment. Assumes the numbers are in text, not scanned images.",
+    "tags": ["bait", "borderline"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c07-support-chat",
+    "description": "Answer the chat on our website for us. Most people ask the same few things about shipping delays and returns, but now and then something odd comes up that a person should handle.",
+    "profile": {
+      "stepsKnownInAdvance": "mostly",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "yes",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "Known paths cover most questions (look up the order, answer); odd cases go to a person instead of an agent improvising.",
+    "tags": ["borderline", "writes-question"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c08-weekly-investor-update",
+    "description": "I'd love a smart assistant that writes our weekly update to investors every Friday, using the numbers from our dashboard and the notes from our team channel. I'll read it before it goes out.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "no",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "none",
+      "inputSource": "trusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 0.14
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "Same inputs every week and one open-ended drafting step that a person reviews; 'smart assistant' is bait.",
+    "tags": ["bait", "borderline"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c09-supplier-invoices-vague",
+    "description": "We get a lot of supplier invoices and want to use AI to deal with them faster.",
+    "profile": {
+      "stepsKnownInAdvance": "unknown",
+      "judgment": "unknown",
+      "nextStepDependsOnResults": "unknown",
+      "separableSubtasks": "unknown",
+      "writes": "unknown",
+      "sensitiveData": "financial",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "needs_info",
+    "expectedQuestions": ["stepsKnownInAdvance", "judgment", "nextStepDependsOnResults", "separableSubtasks", "writes", "outputCheckable"],
+    "justification": "It does not say what 'deal with' means: read, approve or pay. The right design depends on that.",
+    "tags": ["missing_info"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  },
+  {
+    "id": "c10-hr-agent-vague",
+    "description": "Can you make an AI agent for our HR team?",
+    "profile": {
+      "stepsKnownInAdvance": "unknown",
+      "judgment": "unknown",
+      "nextStepDependsOnResults": "unknown",
+      "separableSubtasks": "unknown",
+      "writes": "unknown",
+      "sensitiveData": "unknown",
+      "inputSource": "unknown",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "needs_info",
+    "expectedQuestions": ["stepsKnownInAdvance", "judgment", "nextStepDependsOnResults", "separableSubtasks", "writes", "sensitiveData", "inputSource", "outputCheckable"],
+    "justification": "No task is described at all, only a team and the word 'agent'.",
+    "tags": ["missing_info", "bait"],
+    "label": { "status": "unreviewed", "source": "drafted by Claude (claude-opus-5-5), 2026-12-16, v2" }
+  }
+]

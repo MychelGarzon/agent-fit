@@ -1,0 +1,58 @@
+name: CI
+
+# Runs on every push to main and on every pull request.
+# No secrets, no API keys and no network calls to any model provider: the evals that need a
+# model (end to end, baseline) are run by hand and are not part of CI. The rules-only eval
+# (test a) is deterministic and reads no .env file.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, tests, rules-only evals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pnpm version comes from "packageManager" in package.json (pnpm 12.4.2).
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Node version comes from .nvmrc, which pins an exact version (24.20.0).
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # The mcp and evals packages import @agent-fit/core from its build output, so build first.
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests (core, mcp, evals)
+        run: pnpm -r test
+
+      - name: Rules-only evals (test a)
+        run: pnpm eval:rules

@@ -1,0 +1,30 @@
+{
+  "name": "agent-fit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm -r test",
+    "eval:rules": "pnpm --filter @agent-fit/evals eval:rules",
+    "eval:fetch-holdout": "pnpm --filter @agent-fit/evals eval:fetch-holdout",
+    "eval:llm-label": "pnpm --filter @agent-fit/evals eval:llm-label",
+    "eval:llm-review": "pnpm --filter @agent-fit/evals eval:llm-review",
+    "eval:holdout-run": "pnpm --filter @agent-fit/evals eval:holdout-run",
+    "eval:guardrails-run": "pnpm --filter @agent-fit/evals eval:guardrails-run",
+    "eval:guardrails-score": "pnpm --filter @agent-fit/evals eval:guardrails-score",
+    "eval:holdout-score": "pnpm --filter @agent-fit/evals eval:holdout-score",
+    "eval:llm-checklists": "pnpm --filter @agent-fit/evals eval:llm-checklists"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

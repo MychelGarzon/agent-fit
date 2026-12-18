@@ -1,0 +1,4 @@
+{
+  "calls_this_session": 183,
+  "note": "Counts every model call made by the final session of this script, including retries; calls before a crash and rerun are not included."
+}

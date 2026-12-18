@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.6-flash",
+  "date": "2026-12-17T10:14:31.148Z",
+  "temperature": 0,
+  "instructions_sha256": "969f82e078a85f6c919d572214b5a6c98bbeba13f95f7c3e580fc260bb5a8c7a",
+  "rows": 15,
+  "fields_replaced": 0
+}

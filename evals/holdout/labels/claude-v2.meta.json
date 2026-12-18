@@ -1,0 +1,8 @@
+{
+ "labeller": "claude",
+ "version": 2,
+ "date": "2026-12-17",
+ "reason": "v1 was written from fetch-tool summaries of the posts and covered h01 to h10 only. v2 reads the full local post text and covers h01 to h10 and r01 to r05. v1 stays in the repo unchanged. The labeller had seen only aggregate agreement numbers and the contested case id from agreement-llm.md, not per-case values.",
+ "independent_of_tool": false,
+ "human": false
+}
