@@ -141,3 +141,9 @@ or compromised caller. This note is part of both tool descriptions.
 - Text in other languages, beyond lowercasing, NFKC and the letter and digit classes of Unicode.
 - Any MCP client other than the official SDK client, including Claude Code itself.
 - A caller that supplies its own `taskText` (documented above as outside the boundary).
+
+## Possible v0.2: large tool sets
+
+Not built. When a single agent needs a very large tool set, listing every tool in the model's context is expensive. Cloudflare's Code Mode gives the model two tools instead: one to search the API and one to run code that calls it ([post](https://blog.cloudflare.com/code-mode-mcp/)). Cloudflare reports 1.17 million tokens down to about 1,000 for more than 2,500 endpoints.
+
+For agent-fit this would be a new profile field (a rough tool count) and new rules that add "consider Code Mode" as advice. It has a cost: the model writes code, so a sandbox is needed. That does not fit "no LLM in the core", so it stays advice in the output and never enters the engine. Any rule change needs new cases and a new frozen run. The v0.1 results do not change.

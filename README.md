@@ -140,6 +140,12 @@ Result: the tool-assisted model was 6.8 points above the long baseline. The rule
 
 Full tables, deviations from the plan and raw files are in `evals/guardrails-assisted-run/RESULTS.md`.
 
+## Roadmap
+
+- **Code Mode idea (v0.2, not built).** When a single agent has a very large tool set, the answer may be to expose the tools through one search tool and one execute tool, as Cloudflare's Code Mode does ([post](https://blog.cloudflare.com/code-mode-mcp/)). Cloudflare reports 1.17 million tokens down to about 1,000 for more than 2,500 endpoints. It would need a new profile field (a rough tool count) and new rules.
+- **Rule changes come after the v0.1 holdout run.** They will land with new cases and a new frozen run. The v0.1 results stay as they are.
+- **Code Mode has a cost.** The model writes code, so it needs a sandbox. That does not fit the "no LLM in the core" promise. It would be advice in the output, never part of the engine.
+
 ## Repository
 
 | Path | Contents |
