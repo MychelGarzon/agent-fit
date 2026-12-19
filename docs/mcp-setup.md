@@ -19,6 +19,15 @@ claude mcp add agent-fit -- npx -y agent-fit-mcp
 
 Then skip to "4. What the assistant should do". Sections 1 to 3 below are the route from source.
 
+### Install as a Claude Code plugin
+
+```bash
+claude plugin marketplace add MychelGarzon/agent-fit
+claude plugin install agent-fit@agent-fit
+```
+
+The plugin starts the server with npx (pinned to `agent-fit-mcp@0.1.0`). Nothing leaves your machine.
+
 ## From source
 
 ### 1. Build

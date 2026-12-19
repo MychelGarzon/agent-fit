@@ -63,6 +63,15 @@ Requirements: Node 20 or later.
 claude mcp add agent-fit -- npx -y agent-fit-mcp
 ```
 
+### Install as a Claude Code plugin
+
+```bash
+claude plugin marketplace add MychelGarzon/agent-fit
+claude plugin install agent-fit@agent-fit
+```
+
+The plugin starts the server with npx (pinned to `agent-fit-mcp@0.1.0`). Nothing leaves your machine.
+
 ### From source
 
 Requirements: Node 24.20.0 (see `.nvmrc`) and pnpm.
