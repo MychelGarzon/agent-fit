@@ -9,7 +9,8 @@ The user's word "agent" does not decide the design. Before you build anything, f
 task needs: a workflow, a workflow with an LLM step, a single agent or multiple agents. Do not
 answer that from memory.
 
-1. Call `get_questions` (shown as `mcp__agent-fit__get_questions`).
+1. Call `get_questions`. It is the agent-fit MCP tool. Depending on how it was installed, its full
+   name is `mcp__agent-fit__get_questions` or `mcp__plugin_agent-fit_agent-fit__get_questions`.
 2. Fill a field only from what the user actually wrote. If they have not said, use "unknown".
    For a risk field (writes, sensitiveData, outputCheckable, inputSource), give a value only with
    an exact quote from the user's words.
