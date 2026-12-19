@@ -146,6 +146,8 @@ Full tables, deviations from the plan and raw files are in `evals/guardrails-ass
 - **Rule changes come after the v0.1 holdout run.** They will land with new cases and a new frozen run. The v0.1 results stay as they are.
 - **Code Mode has a cost.** The model writes code, so it needs a sandbox. That does not fit the "no LLM in the core" promise. It would be advice in the output, never part of the engine.
 
+Found a task where agent-fit gives the wrong answer? Open an issue with the Wrong answer template. Real failures become the next test cases.
+
 ## Repository
 
 | Path | Contents |
