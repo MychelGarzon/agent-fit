@@ -9,7 +9,19 @@ calls and calls no model.
 | `get_questions` | Returns the questionnaire: one question per field, with short guidance. |
 | `recommend_approach` | Takes the task text and a profile. Returns an approach, or the questions still open. |
 
-## 1. Build
+## Quick install
+
+You need Node 20 or later. Add the published package to Claude Code:
+
+```sh
+claude mcp add agent-fit -- npx -y agent-fit-mcp
+```
+
+Then skip to "4. What the assistant should do". Sections 1 to 3 below are the route from source.
+
+## From source
+
+### 1. Build
 
 You need Node 20 or later (the repo pins 24 in `.nvmrc`) and pnpm.
 
@@ -21,7 +33,7 @@ pnpm build
 This builds `packages/core` first, then `packages/mcp`. The server entry point is
 `packages/mcp/dist/index.js`.
 
-## 2. Try it without Claude Code
+### 2. Try it without Claude Code
 
 ```sh
 node packages/mcp/scripts/try.ts
@@ -70,7 +82,7 @@ The two calls, as tool arguments:
 The `writes` quote is in the text, so it is accepted. The `sensitiveData` quote is not in the
 text, so that field is treated as `unknown` and gets the strictest guardrails.
 
-## 3. Add it to Claude Code
+### 3. Add it to Claude Code
 
 Use an absolute path. Options go before the server name, and `--` separates them from the command:
 
@@ -94,7 +106,7 @@ To remove it:
 claude mcp remove agent-fit
 ```
 
-### Scope
+#### Scope
 
 | Flag | Who can use it | Stored in |
 |---|---|---|

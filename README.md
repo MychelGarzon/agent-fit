@@ -57,6 +57,14 @@ Design rules:
 
 agent-fit ships as an MCP server over stdio, plus a skill that tells an assistant how to use it.
 
+Requirements: Node 20 or later.
+
+```bash
+claude mcp add agent-fit -- npx -y agent-fit-mcp
+```
+
+### From source
+
 Requirements: Node 24.20.0 (see `.nvmrc`) and pnpm.
 
 ```bash
