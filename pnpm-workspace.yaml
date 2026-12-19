@@ -2,6 +2,7 @@ packages:
   - packages/*
   - evals
 allowBuilds:
+  esbuild: false
   protobufjs: false
 minimumReleaseAgeExclude:
   - '@google/genai@3.10.0'
