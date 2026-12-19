@@ -1,5 +1,7 @@
 # agent-fit
 
+[![CI](https://github.com/MychelGarzon/agent-fit/actions/workflows/ci.yml/badge.svg)](https://github.com/MychelGarzon/agent-fit/actions/workflows/ci.yml)
+
 Pick the simplest AI agent approach that works for a task.
 
 You describe a task and answer nine questions. agent-fit returns one of four approaches, simplest first, with the guardrails the task needs. If it does not know enough, it asks for what is missing instead of guessing.
