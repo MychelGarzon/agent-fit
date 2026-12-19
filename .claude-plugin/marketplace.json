@@ -1,0 +1,12 @@
+{
+  "name": "agent-fit",
+  "description": "agent-fit: check what a task needs before building an agent.",
+  "owner":{ "name": "Mychel Garzon" },
+  "plugins": [
+    {
+      "name": "agent-fit",
+      "source": "./",
+      "description": "Runs the agent-fit MCP tools and skill before you build an agent or workflow."
+    }
+  ]
+}

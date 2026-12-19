@@ -1,0 +1,9 @@
+{
+  "name": "agent-fit",
+  "version": "0.1.0",
+  "description": "Checks what a task needs (workflow, LLM step, one agent or several) before you build an agent.",
+  "author": { "name": "Mychel Garzon" },
+  "repository": "https://github.com/MychelGarzon/agent-fit",
+  "license": "MIT",
+  "keywords": ["mcp", "ai-agents", "agent-design", "claude-code"]
+}
