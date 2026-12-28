@@ -187,6 +187,6 @@ Before building any agent or workflow, call the agent-fit tool and follow its re
 ## Troubleshooting
 
 - **Server shows as failed:** run `node packages/mcp/dist/index.js` by hand. It should print
-  `[agent-fit] 0.1.0 ready on stdio` to stderr and then wait. If the file is missing, run `pnpm build`.
+  `[agent-fit] 0.2.0 ready on stdio` (or your version) to stderr and then wait. If the file is missing, run `pnpm build`.
 - **Nothing happens when I run it by hand:** that is normal. It waits for an MCP client on stdin.
 - **Logs:** the server writes to stderr only. stdout carries the protocol, so do not add `console.log`.

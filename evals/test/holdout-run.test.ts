@@ -1,8 +1,12 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { recommend } from "@agent-fit/core";
 import { FROZEN_URL } from "../src/freeze.ts";
-import { checkFrozen, profileFromReference, runA, runB, runC, scrub, type ReferenceFile } from "../src/holdout-run.ts";
+import { SUPERSEDED } from "../src/frozen-archive.ts";
+import { checkFrozen as checkGuardrailsHoldoutFrozen } from "../src/guardrails-holdout-run.ts";
+import { checkFrozen as checkGuardrailsFrozen } from "../src/guardrails-run.ts";
+import { checkFrozen, profileFromReference, runA, runB, runC, scrub, type ReferenceFile, type ResultA, type RunB } from "../src/holdout-run.ts";
 import { loadHoldout } from "../src/holdout.ts";
 import { resultsMarkdown, score, type ScoreInput } from "../src/holdout-score.ts";
 import { REAL_PRESENT, loadReal, realTitle } from "../src/real.ts";
@@ -73,10 +77,14 @@ describe("runB and runC", () => {
 });
 
 describe("checkFrozen", () => {
-  it("passes with the frozen model and stops on any other model", () => {
+  it("refuses to start now that live core is v0.2, and names exactly the superseded files", () => {
     const model = (JSON.parse(readFileSync(FROZEN_URL, "utf8")) as { gemini_model: string }).gemini_model;
-    expect(checkFrozen(model)).toMatch(/^[0-9a-f]{64}$/);
-    expect(() => checkFrozen("some-other-model")).toThrow(/not the frozen model/);
+    expect(() => checkFrozen(model)).toThrow(`Frozen files changed: ${Object.keys(SUPERSEDED).join(", ")}. Stopped.`);
+  });
+
+  it("the guardrail runners refuse too", () => {
+    expect(() => checkGuardrailsFrozen("any-model")).toThrow(/Frozen files changed: .*packages\/core\/src\/rules\.ts/);
+    expect(() => checkGuardrailsHoldoutFrozen("any-model")).toThrow(/Frozen files changed: .*packages\/core\/src\/rules\.ts/);
   });
 });
 
@@ -170,6 +178,14 @@ describe("committed results (checked once they exist)", () => {
         }
       }
     }
+  });
+
+  it("replaying every stored profile with the current rules gives the stored approach", () => {
+    const read = <T,>(f: string) => (JSON.parse(readFileSync(`${dir}results/${f}.json`, "utf8")) as { results: T[] }).results;
+    const a = read<ResultA>("a");
+    const b = read<{ runs: RunB[] }>("b").flatMap((r) => r.runs).filter((r) => r.profile);
+    expect([a.length, b.length]).toEqual([15, 45]);
+    for (const r of [...a, ...b]) expect(recommend(r.profile ?? {}).approach).toBe(r.outcome);
   });
 
   it.skipIf(present.length === 0)("has result entries for exactly the 15 cases", () => {

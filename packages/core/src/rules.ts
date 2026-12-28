@@ -13,7 +13,8 @@
  *
  * INFO rules decide when to ask instead of answer. Only structural fields can block the approach.
  * Unknown risk fields (writes, sensitiveData, outputCheckable, inputSource) are assumed at their
- * strictest value; the guardrails that depend on them are marked provisional. Their logic lives in engine.ts,
+ * strictest value; the guardrails that depend on them are marked provisional. One structural field never
+ * blocks: an unknown toolLoopInOneStep is assumed to be "no", and the result says so (INFO-7). Their logic lives in engine.ts,
  * because it needs to look at every possible answer. Their text lives here.
  *
  * Invariant C5 (tested, not a rule): writes, sensitiveData, inputSource and outputCheckable never change the approach.
@@ -78,6 +79,8 @@ const ANY_SENSITIVE = ["personal", "financial", "both"] as const;
 const SOME_JUDGMENT = ["bounded", "open_ended"] as const;
 
 export const SIMPLEST = "This is already the simplest result.";
+const ONE_CALL_IS_NOT_ENOUGH =
+  "One model call cannot act on what its tools return, and the number of tries is not known in advance.";
 
 export const APPROACH_RULES: readonly ApproachRule[] = [
   {
@@ -103,7 +106,7 @@ export const APPROACH_RULES: readonly ApproachRule[] = [
   {
     id: "A3a",
     kind: "approach",
-    condition: { judgment: ["bounded"], stepsKnownInAdvance: ["yes", "mostly"] },
+    condition: { judgment: ["bounded"], stepsKnownInAdvance: ["yes", "mostly"], toolLoopInOneStep: ["no"] },
     approach: "workflow_with_llm_step",
     reason:
       "The path is fixed and a step needs a bounded judgment (classify, extract or draft) that code cannot do well.",
@@ -113,7 +116,7 @@ export const APPROACH_RULES: readonly ApproachRule[] = [
   {
     id: "A3b",
     kind: "approach",
-    condition: { judgment: ["open_ended"], stepsKnownInAdvance: ["yes", "mostly"] },
+    condition: { judgment: ["open_ended"], stepsKnownInAdvance: ["yes", "mostly"], toolLoopInOneStep: ["no"] },
     approach: "workflow_with_llm_step",
     reason:
       "The path is fixed. The open-ended work stays inside one step, where its output can be checked or reviewed.",
@@ -121,9 +124,25 @@ export const APPROACH_RULES: readonly ApproachRule[] = [
     whyNotMoreComplex: "The steps are known in advance, so the model does not need to choose them.",
   },
   {
+    id: "A3c",
+    kind: "approach",
+    condition: { judgment: SOME_JUDGMENT, stepsKnownInAdvance: ["yes", "mostly"], toolLoopInOneStep: ["yes"] },
+    approach: "workflow_with_agent_step",
+    reason:
+      "The path is fixed, but one step has to call tools, read the results and try again, so only that step is an agent.",
+    whyNotSimpler: ONE_CALL_IS_NOT_ENOUGH,
+    whyNotMoreComplex:
+      "The steps around the loop are known, so code runs them. The model chooses only what happens inside its one step.",
+  },
+  {
     id: "A4",
     kind: "approach",
-    condition: { judgment: SOME_JUDGMENT, stepsKnownInAdvance: ["no"], nextStepDependsOnResults: ["no"] },
+    condition: {
+      judgment: SOME_JUDGMENT,
+      stepsKnownInAdvance: ["no"],
+      nextStepDependsOnResults: ["no"],
+      toolLoopInOneStep: ["no"],
+    },
     approach: "workflow_with_llm_step",
     reason: "The path can be chosen from the input alone, so one LLM step can route each task into a fixed branch.",
     assumption:
@@ -131,6 +150,24 @@ export const APPROACH_RULES: readonly ApproachRule[] = [
     whyNotSimpler: "Choosing the branch needs judgment that fixed code cannot provide.",
     whyNotMoreComplex:
       "The next step does not depend on earlier results, so the model only needs to choose once, at the start.",
+  },
+  {
+    id: "A4b",
+    kind: "approach",
+    condition: {
+      judgment: SOME_JUDGMENT,
+      stepsKnownInAdvance: ["no"],
+      nextStepDependsOnResults: ["no"],
+      toolLoopInOneStep: ["yes"],
+    },
+    approach: "workflow_with_agent_step",
+    reason:
+      "The path can be chosen from the input alone, and one step on it has to call tools, read the results and try again.",
+    assumption:
+      "Every branch can be listed in advance. If tasks keep arriving that no branch covers, revisit this choice.",
+    whyNotSimpler: ONE_CALL_IS_NOT_ENOUGH,
+    whyNotMoreComplex:
+      "The branch is chosen once, at the start. After that the model chooses only what happens inside its one step.",
   },
   {
     id: "A5",
@@ -170,7 +207,12 @@ export const CONFLICT_RULES: readonly ConflictRule[] = [
   {
     id: "C1a",
     kind: "conflict",
-    condition: { stepsKnownInAdvance: ["yes"], nextStepDependsOnResults: ["yes"] },
+    // The approach key keeps this away from workflow_with_agent_step, where a model chooses the calls inside one step.
+    condition: {
+      stepsKnownInAdvance: ["yes"],
+      nextStepDependsOnResults: ["yes"],
+      approach: ["workflow", "workflow_with_llm_step"],
+    },
     reason:
       "The next step depends on results, but the branches are known, so they are written in code. Branching alone is not a reason for an agent.",
   },
@@ -189,13 +231,20 @@ export const CONFLICT_RULES: readonly ConflictRule[] = [
   {
     id: "C2",
     kind: "conflict",
-    condition: { judgment: ["open_ended"], stepsKnownInAdvance: ["yes", "mostly"] },
+    condition: {
+      judgment: ["open_ended"],
+      stepsKnownInAdvance: ["yes", "mostly"],
+      approach: ["workflow_with_llm_step"],
+    },
     reason: "Open-ended judgment is not a reason to let the model choose the steps. It stays inside one step.",
   },
   {
     id: "C3",
     kind: "conflict",
-    condition: { separableSubtasks: ["needs_isolation"], approach: ["workflow", "workflow_with_llm_step"] },
+    condition: {
+      separableSubtasks: ["needs_isolation"],
+      approach: ["workflow", "workflow_with_llm_step", "workflow_with_agent_step"],
+    },
     reason:
       "Some subtasks need isolation, but the steps are fixed, so isolation comes from scoping each step, not from separate agents.",
     adds: {
@@ -207,6 +256,13 @@ export const CONFLICT_RULES: readonly ConflictRule[] = [
     kind: "conflict",
     condition: { separableSubtasks: ["shared_access"], approach: ["single_agent"] },
     reason: "The subtasks share access. Different tools alone do not justify separate agents.",
+  },
+  {
+    id: "C6",
+    kind: "conflict",
+    condition: { toolLoopInOneStep: ["yes"], approach: ["single_agent", "multi_agent"] },
+    reason:
+      "One step needs a tool loop, but the steps around it are not known either, so there is no fixed path to hold it. If the steps around the loop can be listed, answer stepsKnownInAdvance for those steps only and ask again.",
   },
 ];
 
@@ -402,6 +458,18 @@ export const GUARDRAIL_RULES: readonly GuardrailRule[] = [
       ],
     },
   },
+  {
+    id: "G17",
+    kind: "guardrail",
+    condition: { approach: ["workflow_with_agent_step"] },
+    reason: "Only one step is an agent, so its freedom must end where that step ends.",
+    adds: {
+      guardrails: [
+        "Give the agent step a fixed input and a fixed output format. Code decides when the loop is done and checks the final output before the next step runs. Failed tries inside the loop count towards its limit, not as failed outputs.",
+        "Let the fixed steps do the writes. Give the agent step a write tool only if the loop cannot work without it.",
+      ],
+    },
+  },
   // v0.2 guardrails. They only add text. They never change the approach (invariant C5).
   {
     id: "G13",
@@ -482,6 +550,7 @@ export const INFO_RULES = {
   "INFO-4": "volumePerDay is unknown. Volume-based relaxations were not applied, so the stricter approvals stand.",
   "INFO-5": "inputSource is unknown and an LLM is used. Guardrails assume the input is untrusted and are provisional until the question is answered.",
   "INFO-6": "A field is unknown, but every possible answer leads to the same approach, so it was not asked.",
+  "INFO-7": "toolLoopInOneStep is unknown. The approach assumes that no step needs a tool loop. A yes would change it.",
 } as const;
 export type InfoRuleId = keyof typeof INFO_RULES;
 
@@ -497,6 +566,20 @@ export const APPROACH_DEFAULTS: Record<Approach, Required<Pick<Adds, "failurePat
       "If the model output does not match the expected format, retry once, then send the task to a human queue.",
     ],
     metrics: ["Success rate.", "Latency per task.", "Cost per task.", "Share of model outputs in the wrong format."],
+  },
+  workflow_with_agent_step: {
+    failurePaths: [
+      "Retry a failed step with backoff, then move the task to a dead-letter queue and alert someone.",
+      "If the agent step ends without a valid result, the workflow stops there and sends the task to a human queue. Later steps never run on a partial result.",
+    ],
+    metrics: [
+      "Success rate.",
+      "Latency per task.",
+      "Cost per task.",
+      "Tool error rate.",
+      "Tool calls per agent step.",
+      "Share of agent steps that end without a valid result.",
+    ],
   },
   single_agent: {
     failurePaths: ["If a tool call fails, the agent may retry it once. Repeated failures stop the run."],

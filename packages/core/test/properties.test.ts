@@ -29,8 +29,8 @@ const risk = grid({
 const rest = grid({ outputCheckable: FIELD_VALUES.outputCheckable, volumePerDay: [UNKNOWN, 10, 1000] });
 
 describe("exhaustive properties", () => {
-  it("exactly one approach rule matches every complete structural profile (54 combinations)", () => {
-    expect(structural).toHaveLength(54);
+  it("exactly one approach rule matches every complete structural profile (108 combinations)", () => {
+    expect(structural).toHaveLength(108);
     for (const s of structural) expect(() => approachRuleFor({ ...BASE, ...s } as TaskProfile)).not.toThrow();
   });
 
@@ -39,7 +39,7 @@ describe("exhaustive properties", () => {
     expect([...reached].sort()).toEqual([...APPROACHES].sort());
   });
 
-  it("every complete profile gives a schema-valid decision (11,664 profiles)", () => {
+  it("every complete profile gives a schema-valid decision (23,328 profiles)", () => {
     let n = 0;
     for (const s of structural)
       for (const k of risk)
@@ -49,7 +49,7 @@ describe("exhaustive properties", () => {
           RecommendationSchema.parse(r);
           n++;
         }
-    expect(n).toBe(11664);
+    expect(n).toBe(23328);
   });
 
   it("C5: writes, sensitiveData and inputSource never change the approach", () => {
@@ -66,23 +66,49 @@ describe("exhaustive properties", () => {
     }
   });
 
-  it("never guesses: a decision with unknown fields matches every way of filling them in", () => {
+  // The one exception: an unknown toolLoopInOneStep is assumed to be "no" and the output says so. The next test covers it.
+  it("never guesses: a decision with unknown fields matches every way of filling them in, except toolLoopInOneStep", () => {
     const withUnknown = grid(
       Object.fromEntries(STRUCTURAL_FIELDS.map((f) => [f, [...FIELD_VALUES[f], UNKNOWN]])),
     );
-    expect(withUnknown).toHaveLength(4 * 4 * 3 * 4);
+    expect(withUnknown).toHaveLength(4 * 4 * 3 * 3 * 4);
     let decided = 0;
     for (const partial of withUnknown) {
       const r = recommend({ ...BASE, ...partial } as TaskProfile);
       if (r.approach === "needs_info") continue;
       decided++;
-      const unknownFields = STRUCTURAL_FIELDS.filter((f) => partial[f] === UNKNOWN);
+      const unknownFields = STRUCTURAL_FIELDS.filter((f) => f !== "toolLoopInOneStep" && partial[f] === UNKNOWN);
       const fills = grid(Object.fromEntries(unknownFields.map((f) => [f, FIELD_VALUES[f]])));
       for (const fill of fills) {
         expect(recommend({ ...BASE, ...partial, ...fill } as TaskProfile).approach).toBe(r.approach);
       }
     }
     expect(decided).toBeGreaterThan(54);
+  });
+
+  it("an unknown toolLoopInOneStep keeps the answer of no, never blocks, and names what yes would give", () => {
+    const others = STRUCTURAL_FIELDS.filter((f) => f !== "toolLoopInOneStep");
+    let shown = 0;
+    for (const partial of grid(Object.fromEntries(others.map((f) => [f, [...FIELD_VALUES[f], UNKNOWN]])))) {
+      const p = { ...BASE, ...partial } as TaskProfile;
+      const unknown = recommend({ ...p, toolLoopInOneStep: UNKNOWN });
+      const no = recommend({ ...p, toolLoopInOneStep: "no" });
+      const yes = recommend({ ...p, toolLoopInOneStep: "yes" });
+      expect(unknown.approach).toBe(no.approach);
+      if (unknown.approach === "needs_info") {
+        expect(unknown).toEqual(no);
+        continue;
+      }
+      const q = unknown.openQuestions.find((x) => x.field === "toolLoopInOneStep");
+      if (yes.approach === no.approach) expect(q).toBeUndefined();
+      else {
+        shown++;
+        expect(q?.assumed).toBe("no");
+        expect(q?.couldChangeApproachTo).toBe(yes.approach);
+        expect(unknown.assumptions).toContain("No step needs a tool loop.");
+      }
+    }
+    expect(shown).toBeGreaterThan(0);
   });
 
   it("asks only questions that matter: answering one asked field with two different values gives two different results somewhere", () => {

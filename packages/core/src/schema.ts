@@ -9,6 +9,7 @@ export const FIELD_VALUES = {
   stepsKnownInAdvance: ["yes", "mostly", "no"],
   judgment: ["none", "bounded", "open_ended"],
   nextStepDependsOnResults: ["yes", "no"],
+  toolLoopInOneStep: ["no", "yes"],
   separableSubtasks: ["none", "shared_access", "needs_isolation"],
   writes: ["none", "reversible", "irreversible"],
   sensitiveData: ["none", "personal", "financial", "both"],
@@ -24,6 +25,7 @@ export const STRUCTURAL_FIELDS = [
   "stepsKnownInAdvance",
   "judgment",
   "nextStepDependsOnResults",
+  "toolLoopInOneStep",
   "separableSubtasks",
 ] as const satisfies readonly EnumField[];
 export type StructuralField = (typeof STRUCTURAL_FIELDS)[number];
@@ -44,6 +46,7 @@ export const TaskProfileSchema = z.strictObject({
   stepsKnownInAdvance: enumOrUnknown(FIELD_VALUES.stepsKnownInAdvance),
   judgment: enumOrUnknown(FIELD_VALUES.judgment),
   nextStepDependsOnResults: enumOrUnknown(FIELD_VALUES.nextStepDependsOnResults),
+  toolLoopInOneStep: enumOrUnknown(FIELD_VALUES.toolLoopInOneStep),
   separableSubtasks: enumOrUnknown(FIELD_VALUES.separableSubtasks),
   writes: enumOrUnknown(FIELD_VALUES.writes),
   sensitiveData: enumOrUnknown(FIELD_VALUES.sensitiveData),
@@ -57,19 +60,36 @@ export type TaskProfile = z.output<typeof TaskProfileSchema>;
 /** What callers may pass in: missing fields count as "unknown". */
 export type TaskProfileInput = z.input<typeof TaskProfileSchema>;
 
-export const APPROACHES = ["workflow", "workflow_with_llm_step", "single_agent", "multi_agent"] as const;
+export const APPROACHES = [
+  "workflow",
+  "workflow_with_llm_step",
+  "workflow_with_agent_step",
+  "single_agent",
+  "multi_agent",
+] as const;
 export type Approach = (typeof APPROACHES)[number];
 
 /** One-line definitions, simplest first. The eval baseline prompt uses these exact words. */
 export const APPROACH_DEFINITIONS: Record<Approach, string> = {
   workflow: "fixed steps, no LLM",
   workflow_with_llm_step: "fixed steps, with an LLM for a bounded job (classify, extract, draft)",
+  workflow_with_agent_step:
+    "fixed steps, where one step is a bounded agent: a model that calls tools in a loop until a check passes or a limit is hit",
   single_agent: "the model chooses the steps and tools at run time",
   multi_agent: "separate agents with separate contexts or permissions",
 };
 
-export const LLM_APPROACHES =["workflow_with_llm_step", "single_agent", "multi_agent"] as const satisfies readonly Approach[];
-export const AGENT_APPROACHES = ["single_agent", "multi_agent"] as const satisfies readonly Approach[];
+export const LLM_APPROACHES = [
+  "workflow_with_llm_step",
+  "workflow_with_agent_step",
+  "single_agent",
+  "multi_agent",
+] as const satisfies readonly Approach[];
+export const AGENT_APPROACHES = [
+  "workflow_with_agent_step",
+  "single_agent",
+  "multi_agent",
+] as const satisfies readonly Approach[];
 
 export const usesLlm = (a: Approach): boolean => (LLM_APPROACHES as readonly Approach[]).includes(a);
 
@@ -96,10 +116,12 @@ const OpenQuestionSchema = z.object({
   question: z.string(),
   guidance: z.string(),
   options: z.array(z.string()),
-  /** The strictest value, assumed until the question is answered. */
+  /** Assumed until the question is answered: the strictest value, or "no" for toolLoopInOneStep. */
   assumed: z.string(),
-  /** Items in this result that some answer to this question would remove. */
-  wouldRemove: z.array(z.string()).min(1),
+  /** Items in this result that some answer to this question would remove. Empty for toolLoopInOneStep. */
+  wouldRemove: z.array(z.string()),
+  /** Set when an answer would change the approach itself. Only toolLoopInOneStep does this. */
+  couldChangeApproachTo: z.enum(APPROACHES).optional(),
   /** Rules that some answer would stop from firing. */
   rules: z.array(z.string()),
 });
@@ -122,7 +144,7 @@ export const RecommendationSchema = z.discriminatedUnion("approach", [
     metrics: z.array(z.string()).min(1),
     /** Items that exist only because an unknown risk field was assumed at its strictest value. */
     provisional: z.array(z.string()),
-    /** Questions that would relax provisional items, each with what it could remove. */
+    /** Questions that would relax provisional items, or (toolLoopInOneStep) change the approach. */
     openQuestions: z.array(OpenQuestionSchema),
     assumptions: z.array(z.string()),
     notChecked: z.array(NotCheckedSchema),

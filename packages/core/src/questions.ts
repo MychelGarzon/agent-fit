@@ -39,6 +39,14 @@ export const QUESTIONNAIRE: readonly FieldGuide[] = [
     options: FIELD_VALUES.nextStepDependsOnResults,
   },
   {
+    field: "toolLoopInOneStep",
+    question:
+      "Does one step have to use tools, look at the result and try again, while the steps around it stay fixed?",
+    guidance:
+      "yes: inside one step the model must call tools, read what came back and choose the next call, and you cannot say in advance how many calls it takes (search until the record is found, edit and rerun until the tests pass). The steps before and after it can still be listed. If yes, answer stepsKnownInAdvance for those outer steps only. no: one model call is enough, as for most classify, extract and draft jobs, even if a badly formatted answer is retried once. Also no if there is no model step, or if the whole task is unpredictable and not only one step.",
+    options: FIELD_VALUES.toolLoopInOneStep,
+  },
+  {
     field: "separableSubtasks",
     question: "Does the task split into subtasks that must be kept apart?",
     guidance:

@@ -144,7 +144,9 @@ describe("recommend_approach: asking instead of guessing", () => {
   it("unknown risk fields never block: the approach comes back with provisional guardrails and open questions", () => {
     const { rec } = decided(base());
     expect(rec.approach).toBe("workflow_with_llm_step");
-    expect(rec.openQuestions.map((q) => q.field).sort()).toEqual(["inputSource", "outputCheckable", "sensitiveData", "writes"]);
+    expect(rec.openQuestions.map((q) => q.field).sort()).toEqual(["inputSource", "outputCheckable", "sensitiveData", "toolLoopInOneStep", "writes"]);
+    const { rec: noLoop } = decided(base({ toolLoopInOneStep: "no" }));
+    expect(noLoop.openQuestions.map((q) => q.field).sort()).toEqual(["inputSource", "outputCheckable", "sensitiveData", "writes"]);
   });
 
   it("passes reviewThresholdPerDay through to the rules", () => {
@@ -188,12 +190,13 @@ describe("input schema", () => {
 
 describe("get_questions", () => {
   const q = getQuestions();
-  it("returns all 9 fields in order, valid against its schema", () => {
+  it("returns all 10 fields in order, valid against its schema", () => {
     QuestionsOutputSchema.parse(q);
     expect(q.questions.map((x) => x.field)).toEqual([
       "stepsKnownInAdvance",
       "judgment",
       "nextStepDependsOnResults",
+      "toolLoopInOneStep",
       "separableSubtasks",
       "writes",
       "sensitiveData",

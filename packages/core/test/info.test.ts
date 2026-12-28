@@ -116,6 +116,41 @@ describe("INFO rules: ask instead of guess", () => {
   });
 });
 
+describe("INFO-7: an unknown tool loop does not block", () => {
+  // A v0.1 profile: the field is not there at all.
+  const v01: TaskProfileInput = profile(LLM_STEP);
+  delete v01.toolLoopInOneStep;
+
+  it("keeps the approach, states the assumption and lists the question", () => {
+    const r = decide({ ...v01, toolLoopInOneStep: "unknown" });
+    expect(r.approach).toBe("workflow_with_llm_step");
+    expect(r.assumptions).toEqual(["No step needs a tool loop."]);
+    expect(r.reasons.map((x) => x.id)).toContain("INFO-7");
+    expect(r.openQuestions).toEqual([
+      expect.objectContaining({ field: "toolLoopInOneStep", options: ["no", "yes"], assumed: "no", wouldRemove: [], rules: [], couldChangeApproachTo: "workflow_with_agent_step" }),
+    ]);
+    expect(r.provisional).toEqual([]);
+  });
+
+  it("treats a missing field and an explicit unknown the same", () => {
+    expect(recommend(v01)).toEqual(recommend({ ...v01, toolLoopInOneStep: "unknown" }));
+  });
+
+  it("adds nothing when a yes would not change the approach, or when the answer is known", () => {
+    for (const p of [BASE, profile(AGENT)]) {
+      const r = decide({ ...p, toolLoopInOneStep: "unknown" });
+      expect(r.openQuestions).toEqual([]);
+      expect(r.reasons.map((x) => x.id)).not.toContain("INFO-7");
+    }
+    expect(decide(profile(LLM_STEP)).openQuestions).toEqual([]);
+  });
+
+  it("is listed after the risk questions, which keep their order", () => {
+    const r = decide({ ...v01, writes: "unknown", inputSource: "unknown" });
+    expect(r.openQuestions.map((q) => q.field)).toEqual(["writes", "inputSource", "toolLoopInOneStep"]);
+  });
+});
+
 describe("input validation", () => {
   it("rejects unknown keys so typos fail loudly", () => {
     expect(() => recommend({ ...BASE, stepsKnown: "yes" } as never)).toThrow();

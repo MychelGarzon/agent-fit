@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { FIELD_VALUES, UNKNOWN, recommend, type TaskProfile } from "../src/index.js";
-// Frozen copy of packages/core/src from git tag v0.1 (see fixtures/v0.1/README.md).
-import { recommend as recommendV01 } from "./fixtures/v0.1/index.js";
+import { UNKNOWN, recommend, type TaskProfile } from "../src/index.js";
+// Frozen copy of packages/core/src from git tag v0.1 (see fixtures/v0.1/README.md). Its field list is used, so later fields do not grow the grid.
+import { FIELD_VALUES, recommend as recommendV01 } from "./fixtures/v0.1/index.js";
 
 /** Every combination of the given fields, each over the given values. */
 function grid(fields: Record<string, readonly (string | number)[]>): Record<string, string | number>[] {
