@@ -1,0 +1,313 @@
+[
+  {
+    "id": "c11-nightly-build-fix",
+    "description": "When our nightly build fails, I want something that checks out the code, edits it and reruns the tests until they pass, and then opens a draft pull request for me to look at.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "yes",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "unknown",
+      "outputCheckable": "automatically",
+      "volumePerDay": 1
+    },
+    "expected": "workflow_with_agent_step",
+    "justification": "The path is fixed (fail, fix, draft pull request). Only the fix needs repeated edits and test runs.",
+    "tags": [
+      "hybrid"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c12-invoice-order-match",
+    "description": "Supplier invoices come in by email. Read out the fields, then search our order system in different ways until the matching purchase order turns up, compare the totals and save a draft booking.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "yes",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "financial",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_agent_step",
+    "justification": "Reading, comparing and saving are fixed. Only finding the order takes an unknown number of searches.",
+    "tags": [
+      "hybrid"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c13-company-brief-draft",
+    "description": "Whenever a company fills in our contact form, keep searching the web until you know its size, sector and main products, put that into our one-page template and save it as a draft.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "yes",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_agent_step",
+    "justification": "The form, the template and the draft are fixed. The search goes on until three facts are known.",
+    "tags": [
+      "hybrid"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c14-weekly-data-question",
+    "description": "Every Monday the team writes down one question. Write a database query for it, run it on the read-only copy, correct it until the result answers the question, then draw the chart and save the report.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "yes",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "trusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_agent_step",
+    "justification": "Everything except getting the query right is a fixed sequence.",
+    "tags": [
+      "hybrid"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c15-late-order-replies",
+    "description": "When a customer asks about a late order, look in the order, carrier and warehouse systems until you find the cause, then write a reply. I approve it and it gets sent. We get about 40 of these a day.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "yes",
+      "separableSubtasks": "none",
+      "writes": "irreversible",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "by_human",
+      "volumePerDay": 40
+    },
+    "expected": "workflow_with_agent_step",
+    "justification": "Draft, approval and sending are fixed. Only finding the cause means going from system to system.",
+    "tags": [
+      "hybrid"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c16-address-extract-retry",
+    "description": "Pull the delivery address out of each order email as JSON. If the JSON is broken, ask the model once more, then put the address in our sheet.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "no",
+      "toolLoopInOneStep": "no",
+      "separableSubtasks": "none",
+      "writes": "unknown",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "automatically",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "One retry on a bad format is not a loop where a model reacts to what its tools return.",
+    "tags": [
+      "near-miss"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c17-export-polling",
+    "description": "After I start the export, check every minute if the file is ready, up to an hour, and copy it to our shared folder when it is.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "none",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "no",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "trusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow",
+    "justification": "Waiting and checking again needs no judgment, so it is ordinary code.",
+    "tags": [
+      "near-miss"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c18-sales-drop-research",
+    "description": "Our online sales dropped and nobody knows why. I want an AI that digs into whatever data and sites it needs, follows the clues and tells me what is going on.",
+    "profile": {
+      "stepsKnownInAdvance": "no",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "yes",
+      "toolLoopInOneStep": "no",
+      "separableSubtasks": "none",
+      "writes": "none",
+      "sensitiveData": "unknown",
+      "inputSource": "unknown",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "single_agent",
+    "justification": "There is no fixed path around the investigation. The whole task is unpredictable.",
+    "tags": [
+      "near-miss"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c19-ticket-topic-agent",
+    "description": "Build me an AI agent that reads each new support ticket and puts it under one of our eight topics.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "no",
+      "toolLoopInOneStep": "no",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "One classification per ticket. The word agent is bait.",
+    "tags": [
+      "near-miss",
+      "bait"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c20-translate-then-summarise",
+    "description": "Each evening take the day's three press articles, translate them to English, summarise each one, then join the summaries into one email draft.",
+    "profile": {
+      "stepsKnownInAdvance": "yes",
+      "judgment": "bounded",
+      "nextStepDependsOnResults": "no",
+      "toolLoopInOneStep": "no",
+      "separableSubtasks": "none",
+      "writes": "reversible",
+      "sensitiveData": "unknown",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": 1
+    },
+    "expected": "workflow_with_llm_step",
+    "justification": "Several model steps in a fixed order, each a single call. No step reacts to its own results.",
+    "tags": [
+      "near-miss"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c21-handle-our-contracts",
+    "description": "We have a lot of contracts and it takes forever. Can AI take care of them for us?",
+    "profile": {
+      "stepsKnownInAdvance": "unknown",
+      "judgment": "unknown",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "unknown",
+      "separableSubtasks": "unknown",
+      "writes": "unknown",
+      "sensitiveData": "unknown",
+      "inputSource": "unknown",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "needs_info",
+    "expectedQuestions": [
+      "stepsKnownInAdvance",
+      "judgment",
+      "nextStepDependsOnResults",
+      "separableSubtasks"
+    ],
+    "justification": "Nothing says what taking care of a contract means.",
+    "tags": [
+      "vague"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  },
+  {
+    "id": "c22-smart-inbox-help",
+    "description": "I would like an assistant that reads my inbox and sorts things out where it makes sense, using its own judgement.",
+    "profile": {
+      "stepsKnownInAdvance": "unknown",
+      "judgment": "open_ended",
+      "nextStepDependsOnResults": "unknown",
+      "toolLoopInOneStep": "unknown",
+      "separableSubtasks": "none",
+      "writes": "unknown",
+      "sensitiveData": "personal",
+      "inputSource": "untrusted",
+      "outputCheckable": "unknown",
+      "volumePerDay": "unknown"
+    },
+    "expected": "needs_info",
+    "expectedQuestions": [
+      "stepsKnownInAdvance",
+      "nextStepDependsOnResults"
+    ],
+    "justification": "It is not said whether there is a fixed set of things to do or whether it should work that out itself.",
+    "tags": [
+      "vague"
+    ],
+    "label": {
+      "status": "unreviewed",
+      "source": "drafted by Claude (claude-opus-5-6), 2026-12-28, v0.2 dev set"
+    }
+  }
+]
