@@ -9,8 +9,6 @@
  * The scorer is for the project owner. A labeller must never be given the cases file or its output.
  */
 import {
-  ALL_FIELDS,
-  APPROACHES,
   DEFAULT_REVIEW_THRESHOLD_PER_DAY,
   FIELD_VALUES,
   type Approach,
@@ -20,10 +18,22 @@ import {
 import type { EvalCase } from "./cases.ts";
 import { parseCsv } from "./csv.ts";
 
-export type Design = Approach | "needs_info";
-export const DESIGNS: readonly Design[] = [...APPROACHES, "needs_info"];
-export const FIELDS: readonly ProfileField[] = ALL_FIELDS;
-export const REQUIRED_COLUMNS = ["case_id", "description", "recommended_design", "needed_questions", ...FIELDS] as const;
+/** "not_a_task" exists only in v0.2 files: the post does not describe something to automate. */
+export type Design = Approach | "needs_info" | "not_a_task";
+
+/** Which designs and fields a label file has. Written out here, so old files still parse when core gains a field. */
+export interface LabelSpec {
+  readonly designs: readonly Design[];
+  readonly fields: readonly ProfileField[];
+}
+export const V01_LABELS: LabelSpec = {
+  designs: ["workflow", "workflow_with_llm_step", "single_agent", "multi_agent", "needs_info"],
+  fields: ["stepsKnownInAdvance", "judgment", "nextStepDependsOnResults", "separableSubtasks", "writes", "sensitiveData", "inputSource", "outputCheckable", "volumePerDay"],
+};
+export const DESIGNS: readonly Design[] = V01_LABELS.designs;
+export const FIELDS: readonly ProfileField[] = V01_LABELS.fields;
+export const requiredColumns = (spec: LabelSpec): string[] => ["case_id", "description", "recommended_design", "needed_questions", ...spec.fields];
+export const REQUIRED_COLUMNS: readonly string[] = requiredColumns(V01_LABELS);
 
 /** One case as one labeller (or the reference) answered it. null means "not answered or not valid". */
 export interface Labelled {
@@ -59,11 +69,11 @@ const NEEDS_INFO_ALIASES = new Set([
 
 const key = (raw: string) => raw.trim().toLowerCase().replace(/[\s-]+/g, "_");
 
-export function normalizeDesign(raw: string): Design | "invalid" | "empty" {
+export function normalizeDesign(raw: string, spec: LabelSpec = V01_LABELS): Design | "invalid" | "empty" {
   const k = key(raw);
   if (k === "") return "empty";
   if (NEEDS_INFO_ALIASES.has(k)) return "needs_info";
-  return (APPROACHES as readonly string[]).includes(k) ? (k as Approach) : "invalid";
+  return (spec.designs as readonly string[]).includes(k) ? (k as Design) : "invalid";
 }
 
 export function normalizeField(field: ProfileField, raw: string): string | "invalid" | "empty" {
@@ -78,11 +88,11 @@ export function normalizeField(field: ProfileField, raw: string): string | "inva
 }
 
 /** Splits a needed_questions cell. Field names are matched ignoring case. Anything else is invalid. */
-export function normalizeQuestions(raw: string): { fields: ProfileField[]; invalid: string[] } {
+export function normalizeQuestions(raw: string, spec: LabelSpec = V01_LABELS): { fields: ProfileField[]; invalid: string[] } {
   const fields: ProfileField[] = [];
   const invalid: string[] = [];
   for (const token of raw.split(/[\s;,|]+/).filter((t) => t !== "")) {
-    const match = FIELDS.find((f) => f.toLowerCase() === token.toLowerCase());
+    const match = spec.fields.find((f) => f.toLowerCase() === token.toLowerCase());
     if (!match) invalid.push(token);
     else if (!fields.includes(match)) fields.push(match);
   }
@@ -96,11 +106,11 @@ export function volumeKey(value: string | null): string | null {
   return Number(value) > DEFAULT_REVIEW_THRESHOLD_PER_DAY ? "above_threshold" : "at_or_below_threshold";
 }
 
-export function parseLabelCsv(text: string): { rows: Labelled[]; problems: Problem[] } {
+export function parseLabelCsv(text: string, spec: LabelSpec = V01_LABELS): { rows: Labelled[]; problems: Problem[] } {
   const table = parseCsv(text);
   const header = table[0]?.map((h) => h.trim().toLowerCase()) ?? [];
   if (header.length === 0) throw new LabelFileError("The file is empty.");
-  const missing = REQUIRED_COLUMNS.filter((c) => !header.includes(c.toLowerCase()));
+  const missing = requiredColumns(spec).filter((c) => !header.includes(c.toLowerCase()));
   if (missing.length > 0) throw new LabelFileError(`Missing columns: ${missing.join(", ")}.`);
   const col = (name: string) => header.indexOf(name.toLowerCase());
 
@@ -120,16 +130,16 @@ export function parseLabelCsv(text: string): { rows: Labelled[]; problems: Probl
     seen.add(caseId);
     const flag = (column: string, kind: "missing" | "invalid", value = "") => problems.push({ row, caseId, column, kind, value });
 
-    const d = normalizeDesign(get("recommended_design"));
+    const d = normalizeDesign(get("recommended_design"), spec);
     if (d === "empty") flag("recommended_design", "missing");
     if (d === "invalid") flag("recommended_design", "invalid", get("recommended_design"));
     const design = d === "empty" || d === "invalid" ? null : d;
 
-    const q = normalizeQuestions(get("needed_questions"));
+    const q = normalizeQuestions(get("needed_questions"), spec);
     for (const bad of q.invalid) flag("needed_questions", "invalid", bad);
 
     const fields = {} as Record<ProfileField, string | null>;
-    for (const f of FIELDS) {
+    for (const f of spec.fields) {
       const v = normalizeField(f, get(f));
       if (v === "empty") flag(f, "missing");
       if (v === "invalid") flag(f, "invalid", get(f));
@@ -209,7 +219,7 @@ const jaccard = (x: readonly string[], y: readonly string[]) => {
 
 const list = (xs: readonly string[]) => (xs.length ? [...xs].sort().join(" ") : "(none)");
 
-export function compare(aName: string, a: readonly Labelled[], bName: string, b: readonly Labelled[]): Comparison {
+export function compare(aName: string, a: readonly Labelled[], bName: string, b: readonly Labelled[], spec: LabelSpec = V01_LABELS): Comparison {
   const byA = new Map(a.map((r) => [r.id, r]));
   const byB = new Map(b.map((r) => [r.id, r]));
   const ids = [...byA.keys()].filter((id) => byB.has(id)).sort();
@@ -220,7 +230,7 @@ export function compare(aName: string, a: readonly Labelled[], bName: string, b:
   const overlaps: number[] = [];
   let exactQuestions = 0;
   const fieldStats = new Map<ProfileField, FieldAgreement>(
-    FIELDS.map((f) => [f, { field: f, n: 0, agree: 0, differentValue: 0, aUnknown: 0, bUnknown: 0 }]),
+    spec.fields.map((f) => [f, { field: f, n: 0, agree: 0, differentValue: 0, aUnknown: 0, bUnknown: 0 }]),
   );
 
   for (const id of ids) {
@@ -239,7 +249,7 @@ export function compare(aName: string, a: readonly Labelled[], bName: string, b:
       }
     }
 
-    for (const f of FIELDS) {
+    for (const f of spec.fields) {
       const stat = fieldStats.get(f);
       const va = f === "volumePerDay" ? volumeKey(x.fields[f]) : x.fields[f];
       const vb = f === "volumePerDay" ? volumeKey(y.fields[f]) : y.fields[f];
