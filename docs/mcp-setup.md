@@ -26,7 +26,7 @@ claude plugin marketplace add MychelGarzon/agent-fit
 claude plugin install agent-fit@agent-fit
 ```
 
-The plugin starts the server with npx (pinned to `agent-fit-mcp@0.2.0`). Nothing leaves your machine.
+The plugin starts the server with npx (pinned to `agent-fit-mcp@0.2.1`). Nothing leaves your machine.
 
 ## From source
 

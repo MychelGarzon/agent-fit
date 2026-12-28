@@ -72,7 +72,7 @@ All changes are in `CHANGELOG.md`.
 
 ## Added in 0.2.1: two guardrail changes, not tested on a holdout
 
-G18 is in npm package 0.2.1. The plugin still pins `agent-fit-mcp@0.2.0` until the pin is moved to 0.2.1 after publishing, so plugin users do not get G18 yet. The skill change ships with the plugin. Neither has been tested on a holdout.
+G18 is in npm package 0.2.1. Plugin 0.2.2 pins `agent-fit-mcp@0.2.1`, so plugin users get G18. The skill change (the guardrail report) ships with the plugin. Neither has been tested on a holdout.
 
 - **Faked sender (rule G18, issue #6).** Some designs use the sender address of an email, or a name or account number in the input, to choose whose records they read. Anyone can fake that. G18 says to verify it in code before any record is read: a DMARC pass for email (SPF or DKIM passed and aligned with the sender's domain), otherwise another check such as a signed token or a verified-contact match, or a person who confirms the identity. If it cannot be verified, nothing is read and the task goes to a human. There is no new question. G18 fires whenever the input comes from outsiders and the task handles personal or financial data, in any approach, and each line starts with "If" or "Where", so it does not apply where no claimed identity picks the records. That is broader than needed. It was tried on two dev cases with unreviewed labels by the same author as the rule (`evals/cases-guardrails-dev.json`). That cannot show it is right.
 - **Guardrail report (skill, issue #7).** After building from a recommendation, the skill lists every guardrail, human approval and failure path as done, partly done or not done, with the n8n node or the file and function that enforces it. A prompt instruction alone counts as partly done. Only text tests cover it.
@@ -95,7 +95,7 @@ claude plugin marketplace add MychelGarzon/agent-fit
 claude plugin install agent-fit@agent-fit
 ```
 
-The plugin starts the server with npx (pinned to `agent-fit-mcp@0.2.0`). Nothing leaves your machine. This README describes 0.2.0. Version 0.1.0 has nine questions and four approaches, without the experimental one.
+The plugin starts the server with npx (pinned to `agent-fit-mcp@0.2.1`). Nothing leaves your machine. This README describes 0.2.1. Version 0.1.0 has nine questions and four approaches, without the experimental one.
 
 ### From source
 

@@ -24,9 +24,18 @@ Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have t
 - The approach never changes (invariant C5). Approvals do not change.
 - The claim in 0.2.0 that `toolLoopInOneStep: "no"` gives the same output as 0.1.0 now holds byte for byte only where G18 cannot fire: `inputSource` is `trusted` or `sensitiveData` is `none` (64,512 of the 138,240 profiles). Elsewhere the lists are the 0.1.0 lists plus G18's three lines, and the reasons, open questions and `notChecked` can differ. `pnpm test:compat` checks both.
 
+## Plugin 0.2.2 (2026-12-28)
+
+The plugin version is separate from the npm package. The server, rules, prompts and questions are unchanged.
+
+### Changed
+
+- `.mcp.json` now pins `agent-fit-mcp@0.2.1` (was 0.2.0), so plugin users get guardrail G18.
+- The skill's guardrail report (issue #7) is now part of a released plugin version. It lists every guardrail, approval and failure path as done, partly done or not done after a build. It has only text tests.
+
 ## Plugin 0.2.1 (2026-12-28)
 
-Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged. (The guardrail report from issue #7 was added to the skill after this entry and has no plugin version bump yet.)
+Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged. (The guardrail report from issue #7 was added to the skill after this entry and ships in plugin 0.2.2.)
 
 ### Added
 
