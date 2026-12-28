@@ -2,7 +2,7 @@
 
 Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have the same version number and are bundled into it.
 
-## 0.2.0 (experimental, not yet on npm)
+## 0.2.0 (2026-12-28, experimental)
 
 ### Experimental
 
@@ -31,7 +31,12 @@ Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have t
 
 ### Not changed
 
-- The Claude Code plugin still starts 0.1.0, and the skill text is the same. Both change separately, after 0.2.0 is on npm.
+- Nothing in the rules, prompts or question wording changed after the 0.2.0 release.
+
+### Plugin
+
+- The Claude Code plugin (`.mcp.json`, plugin version) now starts `agent-fit-mcp@0.2.0`.
+- The skill tells the user when the recommendation is the experimental `workflow_with_agent_step`.
 
 ## 0.1.0 (2026-12-19)
 

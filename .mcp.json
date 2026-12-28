@@ -2,7 +2,7 @@
   "mcpServers": {
     "agent-fit": {
       "command": "npx",
-      "args": ["-y", "agent-fit-mcp@0.1.0"]
+      "args": ["-y", "agent-fit-mcp@0.2.0"]
     }
   }
 }
