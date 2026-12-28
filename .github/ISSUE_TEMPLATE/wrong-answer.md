@@ -15,7 +15,8 @@ Which approach did it recommend?
 ## What you expected and why
 Which approach fits better, and what makes you think so?
 
-## The nine profile values (if you have them)
+## The ten profile values (if you have them)
+- 
 - 
 - 
 - 

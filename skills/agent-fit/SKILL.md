@@ -18,7 +18,8 @@ answer that from memory.
 4. If the result is `needs_info`, or it has `openQuestions`, ask the user those questions. Do not
    answer them for the user. Call again with the answers.
 5. Show the user the recommendation, and each accepted risk value with its quote, so they can
-   correct it.
+   correct it. If the approach is `workflow_with_agent_step`, say that it is experimental and has
+   not been tested on a holdout, so the user checks it before building on it.
 6. Do not start building until the user has seen the recommendation. Then build what it
    recommends, or explain the mismatch and ask before building something else.
 
