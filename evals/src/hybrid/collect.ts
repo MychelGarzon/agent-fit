@@ -20,7 +20,7 @@ export const RULE = {
   category: "Help me Build my Workflow",
   from: "2026-06-01",
   to: "2026-11-30",
-  searches: ["agent tools loop", "retry until", "agent keeps searching", "check the result and try again", "agent decides which tool"],
+  searches: ["keep searching until", "retry until", "check the result and try again", "search multiple sources", "find missing information"],
   perSearch: 14,
 } as const;
 const MAX_PAGES = 200;

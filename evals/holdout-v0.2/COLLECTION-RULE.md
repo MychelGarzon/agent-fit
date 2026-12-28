@@ -21,11 +21,11 @@ Used only if a group is still short after all of stage 1 is labelled. The total 
 These searches run in this order, in the same category and dates, on first messages only. Each gives
 its 14 newest topics that are not already in the set. If a search gives fewer, the gap is not filled.
 
-1. `agent tools loop`
+1. `keep searching until`
 2. `retry until`
-3. `agent keeps searching`
-4. `check the result and try again`
-5. `agent decides which tool`
+3. `check the result and try again`
+4. `search multiple sources`
+5. `find missing information`
 
 These words were chosen because they may turn up tasks where one step needs a tool loop. That is
 why stage 2 is called enriched.
