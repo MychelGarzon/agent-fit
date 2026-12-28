@@ -27,3 +27,15 @@ agent or multiple agents. Do not answer that from memory.
    `workflow_with_agent_step`, build the outer steps in code and keep the agent inside its one step.
 
 If the agent-fit tools are not connected, say so and ask the user before you build.
+
+## If the user builds in n8n
+
+Use this only when the user says they build in n8n. It does not change the recommendation. Get the
+recommendation first, then map it to nodes:
+
+- `workflow`: normal nodes only, no AI nodes.
+- `workflow_with_llm_step`: normal nodes, and for the one LLM step a Text Classifier, Information
+  Extractor or Basic LLM Chain node, whichever fits that step.
+- `workflow_with_agent_step`: normal nodes, with one AI Agent node for that step only.
+- `single_agent`: one AI Agent node with only the tools it needs.
+- `multi_agent`: one AI Agent node that calls the sub-agents through AI Agent Tool nodes.

@@ -2,6 +2,14 @@
 
 Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have the same version number and are bundled into it.
 
+## Plugin 0.2.1 (2026-12-28)
+
+Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged.
+
+### Added
+
+- The skill has a short section for people who build in n8n. It maps each approach to n8n nodes and does not change the recommendation.
+
 ## 0.2.0 (2026-12-28, experimental)
 
 ### Experimental
