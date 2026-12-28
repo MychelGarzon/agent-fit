@@ -538,6 +538,27 @@ export const GUARDRAIL_RULES: readonly GuardrailRule[] = [
       metrics: ["Time from a failure to its alert."],
     },
   },
+  // Issue #6. Added after the v0.2.0 release and not tested on a holdout. It only adds text (invariant C5).
+  // The engine cannot see whether a claimed identity picks the records, so every line says "if" and the
+  // rule fires on what the profile can show: untrusted input together with sensitive data, in any approach.
+  {
+    id: "G18",
+    kind: "guardrail",
+    condition: { inputSource: ["untrusted"], sensitiveData: ANY_SENSITIVE },
+    reason:
+      "A sender address or another identity claimed in untrusted input can be faked, so it must not decide whose records are used without a check.",
+    adds: {
+      guardrails: [
+        "If a sender address, name or account number in the input decides whose records are read, changed or returned, treat it as a claim, not as proof: it can be faked. Verify it in code before any record is read. For email, require a DMARC pass, which means SPF or DKIM passed and is aligned with the sender's domain. If there is no DMARC result, use another check, such as a signed token or a match with a verified contact, or have a person confirm the identity.",
+      ],
+      failurePaths: [
+        "If a sender address or claimed identity decides which records are used and it cannot be verified, read no records, return nothing from them and send the task to a human queue.",
+      ],
+      metrics: [
+        "Where a sender address or claimed identity decides which records are used: share of tasks where it could not be verified.",
+      ],
+    },
+  },
 ];
 
 export const RULES: readonly Rule[] = [...APPROACH_RULES, ...CONFLICT_RULES, ...GUARDRAIL_RULES];

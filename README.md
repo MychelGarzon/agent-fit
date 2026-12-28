@@ -65,10 +65,18 @@ Version 0.2.0 adds the approach `workflow_with_agent_step` and the question that
 - **What has been done:** the rules and the questions were tried on 12 development cases with draft labels. They come from the same author as the rules, so they cannot show that it works.
 - **What has not been done:** no human has checked those labels, and there is no holdout result. The holdout plan and its pass bar are in `evals/holdout-v0.2/`.
 - **What may change:** the approach, the question and its wording may change or be removed after the holdout run.
-- **How to avoid it:** answer `toolLoopInOneStep` with `no`. You then get the same recommendation as in 0.1.0. A test checks this over all 138,240 combinations of the 0.1.0 answers, with three example values for the daily volume.
+- **How to avoid it:** answer `toolLoopInOneStep` with `no`. You then get the same recommendation as in 0.1.0. A test checks this over all 138,240 combinations of the 0.1.0 answers, with three example values for the daily volume. In this repository it now holds byte for byte only where the unreleased rule G18 cannot fire (see "Unreleased" below). Elsewhere G18 adds its three lines.
 - **If you leave the question out:** the approach is the same as in 0.1.0. Every `workflow_with_llm_step` result gets one extra reason, one assumption and one open question.
 
 All changes are in `CHANGELOG.md`.
+
+## Unreleased: two guardrail changes, not tested on a holdout
+
+Neither is released yet: G18 needs a new npm release, and the skill change needs a plugin release. Neither has been tested on a holdout.
+
+- **Faked sender (rule G18, issue #6).** Some designs use the sender address of an email, or a name or account number in the input, to choose whose records they read. Anyone can fake that. G18 says to verify it in code before any record is read: a DMARC pass for email (SPF or DKIM passed and aligned with the sender's domain), otherwise another check such as a signed token or a verified-contact match, or a person who confirms the identity. If it cannot be verified, nothing is read and the task goes to a human. There is no new question. G18 fires whenever the input comes from outsiders and the task handles personal or financial data, in any approach, and each line starts with "If" or "Where", so it does not apply where no claimed identity picks the records. That is broader than needed. It was tried on two dev cases with unreviewed labels by the same author as the rule (`evals/cases-guardrails-dev.json`). That cannot show it is right.
+- **Guardrail report (skill, issue #7).** After building from a recommendation, the skill lists every guardrail, human approval and failure path as done, partly done or not done, with the n8n node or the file and function that enforces it. A prompt instruction alone counts as partly done. Only text tests cover it.
+
 
 ## Use it
 
@@ -108,7 +116,7 @@ The server has two read-only tools:
 
 For the four risk fields, a value must come with evidence: an exact quote from the task text. The server checks that the quote is really there. This stops an assistant from inventing facts about your task.
 
-The skill in `skills/agent-fit/SKILL.md` tells the assistant to fill fields only from your own words, ask you about anything missing, and show the recommendation before it builds anything.
+The skill in `skills/agent-fit/SKILL.md` tells the assistant to fill fields only from your own words, ask you about anything missing, and show the recommendation before it builds anything. After the build, it reports each guardrail as done, partly done or not done, with what enforces it (unreleased, see above).
 
 ## Results
 

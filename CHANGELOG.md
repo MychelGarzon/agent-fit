@@ -2,6 +2,28 @@
 
 Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have the same version number and are bundled into it.
 
+## Unreleased
+
+Not on npm yet. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, so plugin users get G18 only after a release. The plugin version stays 0.2.1.
+
+**Status:** neither change has been tested on a holdout. G18 was tried only on two dev cases (`evals/cases-guardrails-dev.json`) written and labelled by the same author as the rule, with labels no human has reviewed. The v0.2 holdout scores the approach, not guardrails, so it will not test G18 either. The guardrail report in the skill has only text tests: no build has been run and checked against it.
+
+### Added
+
+- Guardrail rule G18 (issue #6). A sender address, name or account number in the input can be faked. When one decides whose records are read, changed or returned, the result now says to verify it in code before any record is read: for email a DMARC pass (SPF or DKIM passed and aligned with the sender's domain), otherwise another check such as a signed token or a verified-contact match, or a person who confirms the identity. If it cannot be verified, no records are read and the task goes to a human queue. It adds one guardrail, one failure path and one metric, and no human approval.
+- The skill reports the guardrails after a build (issue #7). Every item of `guardrails`, `humanApproval` and `failurePaths` is listed as done, partly done or not done, with the n8n node or the file and function that enforces it. A prompt instruction alone is partly done. An item with nothing enforcing it is never done. Metrics are not reported.
+
+### How G18 is triggered
+
+- No new profile field or question. The engine cannot see whether a claimed identity picks the records, so G18 fires on what the profile shows: `inputSource: untrusted` together with personal or financial data, in every approach, including plain workflows. Each of its lines starts with "If" or "Where", so it does not apply to builds where no claimed identity picks the records.
+- It is broader than the case it is for. It also fires, for example, on a scraper that reads web pages with personal data.
+- When `inputSource` or `sensitiveData` is unknown, G18 is provisional and listed in the open question, like the other risk rules.
+
+### Compatibility
+
+- The approach never changes (invariant C5). Approvals do not change.
+- The claim in 0.2.0 that `toolLoopInOneStep: "no"` gives the same output as 0.1.0 now holds byte for byte only where G18 cannot fire: `inputSource` is `trusted` or `sensitiveData` is `none` (64,512 of the 138,240 profiles). Elsewhere the lists are the 0.1.0 lists plus G18's three lines, and the reasons, open questions and `notChecked` can differ. `pnpm test:compat` checks both.
+
 ## Plugin 0.2.1 (2026-12-28)
 
 Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged.
