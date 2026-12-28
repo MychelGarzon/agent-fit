@@ -3,7 +3,8 @@
 A fresh holdout for `workflow_with_agent_step`. It is separate from `evals/holdout/`, which stays as the
 record of v0.1.
 
-Status: no post collected, nothing labelled, nothing frozen, no model run.
+Status, 2026-12-28: stage 1 is collected, but `posts.json` and `hashes.json` are not published yet. Nothing is
+labelled, nothing is frozen, and no model has run on these posts.
 
 | File | What it is |
 |---|---|
