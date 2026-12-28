@@ -9,6 +9,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "test": "pnpm -r test",
+    "test:compat": "pnpm --filter @agent-fit/core exec vitest run test/v010-compat.test.ts test/v02-compat.test.ts",
     "eval:rules": "pnpm --filter @agent-fit/evals eval:rules",
     "eval:fetch-holdout": "pnpm --filter @agent-fit/evals eval:fetch-holdout",
     "eval:llm-label": "pnpm --filter @agent-fit/evals eval:llm-label",
