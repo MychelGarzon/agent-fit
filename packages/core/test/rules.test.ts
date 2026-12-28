@@ -103,6 +103,11 @@ const CASES: Record<string, { fires: TaskProfile; nearMiss: TaskProfile }> = {
   },
   G14: { fires: profile(), nearMiss: ASKS },
   G16: { fires: profile(), nearMiss: ASKS },
+  // Issue #6. Fires in a plain workflow too, so the near miss changes only the input source.
+  G18: {
+    fires: profile({ inputSource: "untrusted", sensitiveData: "personal" }),
+    nearMiss: profile({ inputSource: "trusted", sensitiveData: "personal" }),
+  },
 };
 
 describe("every rule", () => {

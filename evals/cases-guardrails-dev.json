@@ -1,0 +1,54 @@
+[
+  {
+    "case": {
+      "id": "c23-order-status-by-sender",
+      "description": "Customers email support asking where their order is. Look up their orders in our shop by the From address of the email, have the model draft a reply with the order status, and send it.",
+      "profile": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "bounded",
+        "nextStepDependsOnResults": "no",
+        "toolLoopInOneStep": "no",
+        "separableSubtasks": "none",
+        "writes": "irreversible",
+        "sensitiveData": "personal",
+        "inputSource": "untrusted",
+        "outputCheckable": "by_human",
+        "volumePerDay": 40
+      },
+      "expected": "workflow_with_llm_step",
+      "justification": "Fixed steps with one bounded drafting step. The From address picks whose orders are read, and anyone can forge it, so the reply could leak another customer's orders.",
+      "tags": ["guardrail", "identity-from-input"],
+      "label": {
+        "status": "unreviewed",
+        "source": "drafted by Claude (claude-opus-5-5), 2026-12-28, issue #6 dev case"
+      }
+    },
+    "rules": { "present": ["G18", "G15", "G12c"], "absent": [] }
+  },
+  {
+    "case": {
+      "id": "c24-order-status-staff-form",
+      "description": "Our support staff enter an order number in an internal form. Look up that order in our shop and have the model draft a status summary that the staff member sends to the customer.",
+      "profile": {
+        "stepsKnownInAdvance": "yes",
+        "judgment": "bounded",
+        "nextStepDependsOnResults": "no",
+        "toolLoopInOneStep": "no",
+        "separableSubtasks": "none",
+        "writes": "none",
+        "sensitiveData": "personal",
+        "inputSource": "trusted",
+        "outputCheckable": "by_human",
+        "volumePerDay": 40
+      },
+      "expected": "workflow_with_llm_step",
+      "justification": "Near miss for c23: the same lookup, but trusted staff choose the record, so no claimed identity from outside decides what is read.",
+      "tags": ["guardrail", "near-miss"],
+      "label": {
+        "status": "unreviewed",
+        "source": "drafted by Claude (claude-opus-5-5), 2026-12-28, issue #6 dev case"
+      }
+    },
+    "rules": { "present": ["G15"], "absent": ["G18", "G12c"] }
+  }
+]
