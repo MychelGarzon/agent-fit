@@ -2,9 +2,9 @@
 
 Versions of the npm package `agent-fit-mcp`. The rules in `packages/core` have the same version number and are bundled into it.
 
-## Unreleased
+## 0.2.1 (2026-12-28)
 
-Not on npm yet. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, so plugin users get G18 only after a release. The plugin version stays 0.2.1.
+`.mcp.json` still pins `agent-fit-mcp@0.2.0` in this release commit, so plugin users get G18 only after the pin is moved to 0.2.1 once it is on npm. The plugin version is separate and stays 0.2.1.
 
 **Status:** neither change has been tested on a holdout. G18 was tried only on two dev cases (`evals/cases-guardrails-dev.json`) written and labelled by the same author as the rule, with labels no human has reviewed. The v0.2 holdout scores the approach, not guardrails, so it will not test G18 either. The guardrail report in the skill has only text tests: no build has been run and checked against it.
 
@@ -26,7 +26,7 @@ Not on npm yet. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, so plugin users ge
 
 ## Plugin 0.2.1 (2026-12-28)
 
-Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged.
+Skill text only. The plugin version is separate from the npm package. `.mcp.json` still pins `agent-fit-mcp@0.2.0`, and the server, rules, prompts and questions are unchanged. (The guardrail report from issue #7 was added to the skill after this entry and has no plugin version bump yet.)
 
 ### Added
 
