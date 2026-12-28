@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "date": "2026-12-28T13:14:53.217Z",
+    "runs_per_case": 3,
+    "note": "dev cases only, before the freeze"
+  },
+  "results": [
+    {
+      "caseId": "c11-nightly-build-fix",
+      "expected": "workflow_with_agent_step",
+      "outcome": "workflow_with_agent_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c12-invoice-order-match",
+      "expected": "workflow_with_agent_step",
+      "outcome": "workflow_with_agent_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c13-company-brief-draft",
+      "expected": "workflow_with_agent_step",
+      "outcome": "workflow_with_agent_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c14-weekly-data-question",
+      "expected": "workflow_with_agent_step",
+      "outcome": "workflow_with_agent_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c15-late-order-replies",
+      "expected": "workflow_with_agent_step",
+      "outcome": "workflow_with_agent_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c16-address-extract-retry",
+      "expected": "workflow_with_llm_step",
+      "outcome": "workflow_with_llm_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c17-export-polling",
+      "expected": "workflow",
+      "outcome": "workflow",
+      "outcome_v010": "workflow"
+    },
+    {
+      "caseId": "c18-sales-drop-research",
+      "expected": "single_agent",
+      "outcome": "single_agent",
+      "outcome_v010": "single_agent"
+    },
+    {
+      "caseId": "c19-ticket-topic-agent",
+      "expected": "workflow_with_llm_step",
+      "outcome": "workflow_with_llm_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c20-translate-then-summarise",
+      "expected": "workflow_with_llm_step",
+      "outcome": "workflow_with_llm_step",
+      "outcome_v010": "workflow_with_llm_step"
+    },
+    {
+      "caseId": "c21-handle-our-contracts",
+      "expected": "needs_info",
+      "outcome": "needs_info",
+      "asked": [
+        "stepsKnownInAdvance",
+        "judgment",
+        "nextStepDependsOnResults",
+        "separableSubtasks"
+      ],
+      "outcome_v010": "needs_info"
+    },
+    {
+      "caseId": "c22-smart-inbox-help",
+      "expected": "needs_info",
+      "outcome": "needs_info",
+      "asked": [
+        "stepsKnownInAdvance",
+        "nextStepDependsOnResults"
+      ],
+      "outcome_v010": "needs_info"
+    }
+  ]
+}

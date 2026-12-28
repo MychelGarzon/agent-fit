@@ -16,7 +16,7 @@ export const SERVER_NAME = "agent-fit";
 export const SERVER_VERSION = pkg.version;
 
 /** When to call the tools. Both descriptions start with it, because other connected tools may tell the model to build an agent as soon as the user says "agent". */
-export const WHEN_TO_CALL = `Call this before you choose between a workflow, a workflow with an LLM step, a single agent or multiple agents, and before you build or create anything the user calls an "agent" or "assistant", including in n8n or any agent framework. The user's word "agent" does not decide the design. Do not answer the design question from memory.`;
+export const WHEN_TO_CALL = `Call this before you choose between a workflow, a workflow with an LLM step, a workflow with one agent step, a single agent or multiple agents, and before you build or create anything the user calls an "agent" or "assistant", including in n8n or any agent framework. The user's word "agent" does not decide the design. Do not answer the design question from memory.`;
 
 export const GET_QUESTIONS_DESCRIPTION = `${WHEN_TO_CALL} Start here.
 
@@ -26,7 +26,9 @@ Use it to find out what to ask the user about their task. Ask the USER, or fill 
 
 Risk fields (writes, sensitiveData, outputCheckable, inputSource): ${RISK_FIELD_INSTRUCTION} When you do give a value, recommend_approach needs an exact quote from the user's task text as evidence.
 
-Structural fields (stepsKnownInAdvance, judgment, nextStepDependsOnResults, separableSubtasks): use "unknown" if the task text does not say. recommend_approach then returns the questions to ask the user.
+Structural fields (stepsKnownInAdvance, judgment, nextStepDependsOnResults, toolLoopInOneStep, separableSubtasks): use "unknown" if the task text does not say. recommend_approach then returns the questions to ask the user.
+
+If one step needs a tool loop (toolLoopInOneStep: yes), answer stepsKnownInAdvance for the steps around it, not for what happens inside it. An unknown toolLoopInOneStep does not block the answer: it is assumed to be "no" and comes back as an open question.
 
 When you call recommend_approach, show the user each accepted risk value together with its quote, so the user can correct it.
 
@@ -36,7 +38,7 @@ Call this before recommend_approach.`;
 
 export const RECOMMEND_APPROACH_DESCRIPTION = `${WHEN_TO_CALL} Call get_questions first.
 
-Recommends the simplest design that can do a task: workflow, workflow_with_llm_step, single_agent or multi_agent. The result includes the rules that fired, why not simpler and why not more complex, guardrails, human approval points, failure paths and metrics to track. Deterministic rules. Read-only. No side effects, no network, no model calls.
+Recommends the simplest design that can do a task: workflow, workflow_with_llm_step, workflow_with_agent_step, single_agent or multi_agent. The result includes the rules that fired, why not simpler and why not more complex, guardrails, human approval points, failure paths and metrics to track. Deterministic rules. Read-only. No side effects, no network, no model calls.
 
 Input: taskText (the user's own words) and a profile of the task.
 
@@ -47,6 +49,8 @@ Risk fields (writes, sensitiveData, outputCheckable, inputSource): ${RISK_FIELD_
 After the call:
 - Show the user each accepted risk value together with its quote, so the user can correct it. They are in evidenceCheck.accepted.
 - Ask the user the openQuestions in the result. Each is a field that was unknown, with the guardrails an answer could remove. Items listed under "provisional" exist only because a field was unknown.
+- If an open question has couldChangeApproachTo, ask it first: the answer can change the design. If the answer changes it, call again.
+- For workflow_with_agent_step, build the outer steps in code and keep the agent inside its one step.
 
 Limits: ${EVIDENCE_LIMIT}
 

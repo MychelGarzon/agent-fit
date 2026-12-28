@@ -4,12 +4,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { APPROACHES, APPROACH_DEFINITIONS, QUESTIONNAIRE, RISK_FIELD_INSTRUCTION } from "@agent-fit/core";
+import { core010 } from "../src/core-v010.ts";
 import { parseCsv } from "../src/csv.ts";
 import { REQUIRED_COLUMNS, parseLabelCsv } from "../src/labels.ts";
 import { TEMPLATE_COLUMNS, blindedCsv, instructionsText, labellerGuidance, templateCsv } from "../src/labelling-kit.ts";
 import { HOLDOUT_URL, holdoutDescription, loadHoldout } from "../src/holdout.ts";
 import { mkCase } from "./helpers.ts";
+
+// This kit is the frozen v0.1 one, so it is compared with the core that npm 0.1.0 had.
+const { APPROACHES, APPROACH_DEFINITIONS, QUESTIONNAIRE, RISK_FIELD_INSTRUCTION } = core010;
 
 const read = (name: string) => readFileSync(fileURLToPath(new URL(`../labelling/${name}`, import.meta.url)), "utf8");
 

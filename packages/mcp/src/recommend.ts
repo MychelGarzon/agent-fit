@@ -38,6 +38,8 @@ export const RecommendInputSchema = z.strictObject({
     stepsKnownInAdvance: plain(FIELD_VALUES.stepsKnownInAdvance),
     judgment: plain(FIELD_VALUES.judgment),
     nextStepDependsOnResults: plain(FIELD_VALUES.nextStepDependsOnResults),
+    /** Optional, so calls written for 0.1.0 still work. Missing means "unknown". */
+    toolLoopInOneStep: plain(FIELD_VALUES.toolLoopInOneStep).optional(),
     separableSubtasks: plain(FIELD_VALUES.separableSubtasks),
     writes: evidenced(FIELD_VALUES.writes),
     sensitiveData: evidenced(FIELD_VALUES.sensitiveData),

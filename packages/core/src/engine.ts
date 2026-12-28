@@ -179,7 +179,10 @@ const itemsOf = (lists: Record<ListKey, string[]>) => new Set(LIST_KEYS.flatMap(
  * Deterministic: no network, no model calls, same input gives the same output.
  */
 export function recommend(input: TaskProfileInput, options: RecommendOptions = {}): Recommendation {
-  const profile = TaskProfileSchema.parse(input);
+  const parsed = TaskProfileSchema.parse(input);
+  // An unknown toolLoopInOneStep never blocks. It is read as "no", and step 6 says so if a yes would matter (INFO-7).
+  const loopUnknown = parsed.toolLoopInOneStep === UNKNOWN;
+  const profile: TaskProfile = loopUnknown ? { ...parsed, toolLoopInOneStep: "no" } : parsed;
   const threshold = options.reviewThresholdPerDay ?? DEFAULT_REVIEW_THRESHOLD_PER_DAY;
 
   // 1. Missing information. Only structural fields can block the approach (INFO-1).
@@ -239,6 +242,24 @@ export function recommend(input: TaskProfileInput, options: RecommendOptions = {
       rules: [...rules],
     });
   }
+
+  // 6. An assumed "no" for the tool loop: would a "yes" give another approach?
+  const withLoop = completions({ ...profile, toolLoopInOneStep: "yes" }).map((p) => approachRuleFor(p).approach);
+  const loopApproach = loopUnknown ? withLoop.find((a) => a !== approach) : undefined;
+  if (loopApproach) {
+    const g = guideFor("toolLoopInOneStep");
+    infoFired.add("INFO-7");
+    openQuestions.push({
+      field: "toolLoopInOneStep",
+      question: g.question,
+      guidance: g.guidance,
+      options: [...g.options],
+      assumed: "no",
+      wouldRemove: [],
+      couldChangeApproachTo: loopApproach,
+      rules: [],
+    });
+  }
   const provisionalItems = new Set(openQuestions.flatMap((q) => q.wouldRemove));
 
   // Unknown structural fields that were not asked, with the rules they leave undecided (INFO-6).
@@ -264,8 +285,10 @@ export function recommend(input: TaskProfileInput, options: RecommendOptions = {
   const assumptions = [
     ...main.candidates.flatMap((r) => (r.assumption ? [r.assumption] : [])),
     ...main.firedOthers.flatMap((r) => (r.assumption ? [r.assumption] : [])),
-    ...openQuestions.map(
-      (q) => `${q.field} is unknown, so it was assumed ${q.assumed}. Guardrails that depend on this are provisional.`,
+    ...openQuestions.map((q) =>
+      q.couldChangeApproachTo
+        ? "No step needs a tool loop."
+        : `${q.field} is unknown, so it was assumed ${q.assumed}. Guardrails that depend on this are provisional.`,
     ),
   ];
   if (notChecked.some((n) => n.field === "volumePerDay" && n.rules.length)) {

@@ -3,7 +3,6 @@ import { recommend, type TaskProfile } from "@agent-fit/core";
 import { describe, expect, it } from "vitest";
 import { DESIGN_SYSTEM_PROMPT } from "../src/design-prompt.ts";
 import { DESIGN_SYSTEM_PROMPT_LONG } from "../src/design-prompt-long.ts";
-import { changedFrozenFiles } from "../src/freeze.ts";
 import { HOLDOUT_RUN_FROZEN_URL, holdoutRunFrozenPaths } from "../src/guardrails-holdout-run-freeze.ts";
 import { blind, gradedSet, pickPositives, runSanity, sanityPassed, seededShuffle, wordCount, type RawDesign, type SanityRow } from "../src/guardrails-holdout-run.ts";
 import { resultsMarkdown } from "../src/guardrails-holdout-score.ts";
@@ -11,6 +10,7 @@ import type { Checklist } from "../src/guardrails-run.ts";
 import type { Complete } from "../src/llm-label.ts";
 import { renderRecommendation } from "../src/tool-design.ts";
 import { renderV01, renderWith } from "../src/tool-design-v01.ts";
+import { archiveProblems } from "../src/frozen-archive.ts";
 
 const checklists = (JSON.parse(readFileSync(new URL("../guardrail-checklists-holdout.json", import.meta.url), "utf8")) as { checklists: Checklist[] }).checklists;
 const b = JSON.parse(readFileSync(new URL("../holdout/results/b.json", import.meta.url), "utf8")) as { results: { runs: { profile: TaskProfile }[] }[] };
@@ -107,8 +107,8 @@ describe("freeze before the guardrails holdout run", () => {
     expect(readFileSync(HOLDOUT_RUN_FROZEN_URL, "utf8")).not.toMatch(/api[_-]?key|AIza/i);
   });
 
-  it("fails if any frozen file changed after the freeze commit", () => {
-    expect(changedFrozenFiles(frozen.files), "these frozen files changed").toEqual([]);
+  it("still has every recorded hash verifiable (live file or stored copy, see frozen-archive.test.ts)", () => {
+    expect(archiveProblems()).toEqual([]);
   });
 });
 

@@ -2,7 +2,7 @@
 
 Pick the simplest AI agent approach that works for a task.
 
-You describe a task and answer nine questions. agent-fit returns one of four approaches, simplest first, with the guardrails the task needs. If it does not know enough, it asks for what is missing instead of guessing.
+You describe a task and answer ten questions. agent-fit returns one of five approaches, simplest first, with the guardrails the task needs. If it does not know enough, it asks for what is missing instead of guessing.
 
 There is no LLM inside agent-fit. It is a set of rules written as data. The same input always gives the same answer, and you can read every rule.
 
@@ -10,8 +10,11 @@ There is no LLM inside agent-fit. It is a set of rules written as data. The same
 |---|---|
 | `workflow` | The steps are known and fixed. No LLM needed. |
 | `workflow_with_llm_step` | The steps are fixed, and one step needs bounded judgment. |
-| `single_agent` | The next step depends on results, or the task is open ended. |
+| `workflow_with_agent_step` (experimental) | The steps are fixed, and one step needs a model that uses tools in a loop. |
+| `single_agent` | The steps are not known in advance, and each next step depends on earlier results. |
 | `multi_agent` | Subtasks must run separately and stay isolated. |
+
+> **`workflow_with_agent_step` is experimental.** It is new in 0.2.0. It has been tried only on 12 development cases, written by the same author as the rules. Their labels are drafts by an LLM that no human has reviewed. It has not been tested on a holdout yet, so there is no evidence so far that agent-fit picks it at the right times. Check that answer yourself before you build on it. See "Experimental in 0.2.0" below.
 
 ## Try it in two minutes
 
@@ -41,17 +44,29 @@ To use it inside Claude Code, see "Use it" below.
 
 ## How it works
 
-The engine takes a task profile with nine fields:
+The engine takes a task profile with ten fields:
 
-- Structural fields, which choose the approach: `stepsKnownInAdvance`, `judgment`, `nextStepDependsOnResults`, `separableSubtasks`.
+- Structural fields, which choose the approach: `stepsKnownInAdvance`, `judgment`, `nextStepDependsOnResults`, `toolLoopInOneStep` (experimental), `separableSubtasks`.
 - Risk fields, which add guardrails: `writes`, `sensitiveData`, `inputSource`, `outputCheckable`, `volumePerDay`.
 
 Design rules:
 
 - **Risk never changes the pick.** Writes, sensitive data, input source and checks add guardrails. They do not move the task up or down the ladder.
-- **Unknown means strictest.** An unknown risk field is treated as the safest assumption. Only an unknown structural field can produce `needs_info`.
+- **Unknown means strictest.** An unknown risk field is treated as the safest assumption. Only an unknown structural field can produce `needs_info`. There is one exception: an unknown `toolLoopInOneStep` never blocks. It is assumed to be `no`. If a `yes` would change the approach, the output says so and lists the question.
 - **Rules are data.** There are four groups: INFO (what to ask), A (pick an approach), C (resolve conflicts) and G (guardrails). They live in `packages/core/src/rules.ts`.
 - **No network, no model.** `packages/core` makes no network calls and uses no LLM.
+
+## Experimental in 0.2.0
+
+Version 0.2.0 adds the approach `workflow_with_agent_step` and the question that leads to it, `toolLoopInOneStep`. It is for tasks where the path is fixed, but one step must call tools, read the results and try again. An example is a nightly job that edits code and reruns the tests until they pass, then opens a draft pull request.
+
+- **What has been done:** the rules and the questions were tried on 12 development cases with draft labels. They come from the same author as the rules, so they cannot show that it works.
+- **What has not been done:** no human has checked those labels, and there is no holdout result. The holdout plan and its pass bar are in `evals/holdout-v0.2/`.
+- **What may change:** the approach, the question and its wording may change or be removed after the holdout run.
+- **How to avoid it:** answer `toolLoopInOneStep` with `no`. You then get the same recommendation as in 0.1.0. A test checks this over all 138,240 combinations of the 0.1.0 answers, with three example values for the daily volume.
+- **If you leave the question out:** the approach is the same as in 0.1.0. Every `workflow_with_llm_step` result gets one extra reason, one assumption and one open question.
+
+All changes are in `CHANGELOG.md`.
 
 ## Use it
 
@@ -70,7 +85,7 @@ claude plugin marketplace add MychelGarzon/agent-fit
 claude plugin install agent-fit@agent-fit
 ```
 
-The plugin starts the server with npx (pinned to `agent-fit-mcp@0.1.0`). Nothing leaves your machine.
+The plugin starts the server with npx (pinned to `agent-fit-mcp@0.1.0`). Nothing leaves your machine. This README describes 0.2.0. Version 0.1.0 has nine questions and four approaches, without the experimental one.
 
 ### From source
 
@@ -94,6 +109,8 @@ For the four risk fields, a value must come with evidence: an exact quote from t
 The skill in `skills/agent-fit/SKILL.md` tells the assistant to fill fields only from your own words, ask you about anything missing, and show the recommendation before it builds anything.
 
 ## Results
+
+These results are for v0.1, with nine questions and four approaches. They say nothing about `workflow_with_agent_step`, which has no holdout result yet.
 
 Three tests ran on a frozen holdout set. The model was `gemini-3.6-flash`, on 2026-12-17. Tests b and c ran each case 3 times.
 
@@ -153,14 +170,17 @@ The rule: the tool-assisted model counts as better only if it covers at least 10
 | LLM, long answer (700 words) | 64 of 163 (39.3%) | 529 |
 | LLM with the tool | 76 of 165 (46.1%) | 575 |
 
+In this table, "v0.2" is the second version of the guardrail rules, which is already in npm 0.1.0. It is not release 0.2.0.
+
 Result: the tool-assisted model was 6.8 points above the long baseline. The rule needed 10. Re-grading gave the same grade 96.8% of the time (60 of 62). **The reading fixed in advance was not met.** At this sample size no difference was detected. The tool-assisted model also wrote about 9% more words, and the amount per 100 words was nearly the same (0.32 against 0.30). The test is exploratory because the checklists were seen before grading.
 
 Full tables, deviations from the plan and raw files are in `evals/guardrails-assisted-run/RESULTS.md`.
 
 ## Roadmap
 
-- **Code Mode idea (v0.2, not built).** When a single agent has a very large tool set, the answer may be to expose the tools through one search tool and one execute tool, as Cloudflare's Code Mode does ([post](https://blog.cloudflare.com/code-mode-mcp/)). Cloudflare reports 1.17 million tokens down to about 1,000 for more than 2,500 endpoints. It would need a new profile field (a rough tool count) and new rules.
-- **Rule changes come after the v0.1 holdout run.** They will land with new cases and a new frozen run. The v0.1 results stay as they are.
+- **v0.2 holdout.** Next is a frozen run on new forum posts with human labels. The plan is to publish the result in this repository.
+- **Code Mode idea (not built, not in 0.2.0).** When a single agent has a very large tool set, the answer may be to expose the tools through one search tool and one execute tool, as Cloudflare's Code Mode does ([post](https://blog.cloudflare.com/code-mode-mcp/)). Cloudflare reports 1.17 million tokens down to about 1,000 for more than 2,500 endpoints. It would need a new profile field (a rough tool count) and new rules.
+- **Rule changes come after the v0.1 holdout run.** The 0.2.0 rules are released as experimental before their own frozen run. The v0.1 results stay as they are.
 - **Code Mode has a cost.** The model writes code, so it needs a sandbox. That does not fit the "no LLM in the core" promise. It would be advice in the output, never part of the engine.
 
 Found a task where agent-fit gives the wrong answer? Open an issue with the Wrong answer template. Real failures become the next test cases.

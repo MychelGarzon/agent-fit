@@ -1,0 +1,21 @@
+{
+  "note": "Fixed before any model run and listed in frozen-v0.2.json. The numbers are judgment calls, not researched values. The groups are small.",
+  "groups": {
+    "workflow_with_agent_step": 8,
+    "workflow_with_llm_step": 6,
+    "workflow": 4,
+    "single_agent": 4,
+    "needs_info": 2
+  },
+  "maxPostsStage1": 80,
+  "maxPostsTotal": 150,
+  "batchSize": 20,
+  "runsPerCase": 3,
+  "repeatsThatCount": 2,
+  "bars": {
+    "minHybridsRight": 6,
+    "maxFalseHybrids": 1,
+    "maxFewerOthersRightThanD": 1,
+    "maxExtraNeedsInfoThanD": 1
+  }
+}

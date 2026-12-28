@@ -19,6 +19,8 @@ taskText   string, 1 to 20,000 characters: the user's own words, unedited
 profile
   stepsKnownInAdvance, judgment, nextStepDependsOnResults, separableSubtasks
              plain values, or "unknown"
+  toolLoopInOneStep
+             the same, and optional: missing means "unknown". Added in 0.2.0, so 0.1.0 calls still work
   writes, sensitiveData, outputCheckable, inputSource
              "unknown", or { value, evidence }   (evidence: a quote from taskText, up to 500 characters)
   volumePerDay
@@ -34,6 +36,7 @@ Unknown keys are rejected. A risk field sent as a bare value, without evidence, 
 recommendation   exactly what core returns: an approach with its guardrails, approval points,
                  failure paths and metrics, or needs_info with the questions to ask.
                  For a decision it also has `provisional` and `openQuestions`.
+                 An open question with `couldChangeApproachTo` can change the approach itself.
 evidenceCheck
   accepted       [{ field, value, evidence }]    echoed so a person can read the value next to its quote
   downgraded     [{ field, claimedValue, evidence, reason, explanation }]
@@ -119,7 +122,7 @@ or compromised caller. This note is part of both tool descriptions.
   occurrences, and the accepted limits listed above.
 - **Logic (20 tests):** accepted and downgraded fields, downgraded equals `"unknown"`, needs_info for unknown
   structural fields, the threshold option, the input schema, and the output schemas.
-- **Integration (15 tests):** a real MCP client spawns the built server over stdio. It checks the tool list,
+- **Integration (19 tests):** a real MCP client spawns the built server over stdio. It checks the tool list,
   read-only annotations, the text of both descriptions, each tool call, error handling for bad input,
   that the server keeps serving after an error, and that it exits when the client closes.
 - I also broke the code on purpose in seven places (no substring check, no NFKC, trusting a downgraded

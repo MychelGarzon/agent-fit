@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FROZEN_URL, changedFrozenFiles, frozenPaths } from "../src/freeze.ts";
+import { FROZEN_URL, frozenPaths } from "../src/freeze.ts";
+import { archiveProblems } from "../src/frozen-archive.ts";
 
 const frozen = JSON.parse(readFileSync(FROZEN_URL, "utf8")) as { gemini_model: string; files: Record<string, string> };
 
@@ -17,8 +18,7 @@ describe("freeze before the holdout run", () => {
     expect(readFileSync(FROZEN_URL, "utf8")).not.toMatch(/api[_-]?key|AIza/i);
   });
 
-  it("fails if any frozen file changed after the freeze commit", () => {
-    const changed = changedFrozenFiles(frozen.files);
-    expect(changed, "these frozen files changed").toEqual([]);
+  it("still has every recorded hash verifiable (live file or stored copy, see frozen-archive.test.ts)", () => {
+    expect(archiveProblems()).toEqual([]);
   });
 });

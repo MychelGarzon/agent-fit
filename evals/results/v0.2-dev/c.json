@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "date": "2026-12-28T13:14:53.217Z",
+    "runs_per_case": 3,
+    "note": "dev cases only, before the freeze"
+  },
+  "results": [
+    {
+      "caseId": "c11-nightly-build-fix",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 50,
+            "thinking": 475
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The outer process is a fixed sequence (checkout, fix, open PR), but the fixing step requires an agent to edit code and run tests iteratively in a loop until they pass."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 55,
+            "thinking": 612
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The outer process (checkout code -> fix issue -> open PR) is fixed, while the code repair step requires an agent to iteratively edit files and run tests in a tool-calling loop until they pass."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 51,
+            "thinking": 451
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps (checkout, fix bug, open PR), but fixing the code requires a bounded agent to iteratively edit code and run tests in a loop until they pass."
+        }
+      ]
+    },
+    {
+      "caseId": "c12-invoice-order-match",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 249,
+            "output": 43,
+            "thinking": 639
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows a fixed pipeline, but finding the purchase order requires an agent step to dynamically try different search strategies until a match is found."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 249,
+            "output": 47,
+            "thinking": 495
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows a fixed sequence, but searching for the matching purchase order requires an agent to dynamically try different search queries in a loop until a match is found."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 249,
+            "output": 43,
+            "thinking": 463
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps, but searching for the matching purchase order requires an agent calling search tools in a loop until a match is found."
+        }
+      ]
+    },
+    {
+      "caseId": "c13-company-brief-draft",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 44,
+            "thinking": 586
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process has fixed start and end steps, but gathering the company information requires an agentic search loop that runs until specific data points are found."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 41,
+            "thinking": 459
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps, but researching the company requires an agent to search the web in a loop until specific information is found."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 251,
+            "output": 41,
+            "thinking": 408
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps, but researching the company requires an agent to search the web in a loop until specific details are found."
+        }
+      ]
+    },
+    {
+      "caseId": "c14-weekly-data-question",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 255,
+            "output": 43,
+            "thinking": 425
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps, but writing and refining the database query requires a bounded agent to iteratively execute and correct SQL code until it succeeds."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 255,
+            "output": 50,
+            "thinking": 566
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows fixed steps, but generating and refining the database query requires a bounded agent to execute SQL, inspect the output, and iteratively correct it in a loop until valid."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 255,
+            "output": 48,
+            "thinking": 574
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall report generation process follows fixed steps, but generating and debugging the database query requires a bounded agent to iteratively run, inspect, and correct the SQL until it passes."
+        }
+      ]
+    },
+    {
+      "caseId": "c15-late-order-replies",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 260,
+            "output": 52,
+            "thinking": 716
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process (receive query, investigate, draft response, await approval) follows a fixed flow, but investigating across multiple systems until the cause is found requires a bounded agent with tool access."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 260,
+            "output": 57,
+            "thinking": 652
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The overall process follows a fixed pipeline (trigger, investigate/draft, human approval, send), but investigating across order, carrier, and warehouse systems requires a bounded agent to call tools dynamically until it finds the cause."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 260,
+            "output": 45,
+            "thinking": 652
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The investigation requires a model calling lookup tools in a loop until the root cause is found, embedded in a fixed workflow that pauses for human approval before sending."
+        }
+      ]
+    },
+    {
+      "caseId": "c16-address-extract-retry",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 244,
+            "output": 45,
+            "thinking": 565
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed sequence of programmatic steps (read, validate, retry once, write) using an LLM solely for a bounded extraction job."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 244,
+            "output": 46,
+            "thinking": 1081
+          },
+          "outcome": "workflow_with_agent_step",
+          "status": "ok",
+          "reason": "The process follows fixed overall steps, with one step running a bounded evaluation loop that checks the JSON output and retries up to a limit if it fails validation."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 244,
+            "output": 41,
+            "thinking": 761
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The overall process has fixed control flow steps, using the LLM only for a bounded extraction task with simple retry logic in code."
+        }
+      ]
+    },
+    {
+      "caseId": "c17-export-polling",
+      "expected": "workflow",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 243,
+            "output": 30,
+            "thinking": 256
+          },
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task follows a deterministic, fixed loop of polling and file copying that requires no LLM processing or reasoning."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 243,
+            "output": 29,
+            "thinking": 383
+          },
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task consists of simple, deterministic polling and file-copying operations that require no language model reasoning."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 243,
+            "output": 33,
+            "thinking": 218
+          },
+          "outcome": "workflow",
+          "status": "ok",
+          "reason": "The task requires fixed, deterministic polling and file-copying logic that can be handled entirely with code without an LLM."
+        }
+      ]
+    },
+    {
+      "caseId": "c18-sales-drop-research",
+      "expected": "single_agent",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 246,
+            "output": 40,
+            "thinking": 388
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Investigating an unknown root cause requires dynamic, open-ended exploration where the AI must choose its tools and next steps based on whatever clues it discovers."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 246,
+            "output": 32,
+            "thinking": 426
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Root-cause investigation requires open-ended decision-making and dynamic tool selection at runtime to follow unstructured clues."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 246,
+            "output": 38,
+            "thinking": 318
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "Root-cause investigation requires dynamically choosing which tools to use and paths to explore at runtime based on discovered clues rather than following a fixed workflow."
+        }
+      ]
+    },
+    {
+      "caseId": "c19-ticket-topic-agent",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 233,
+            "output": 43,
+            "thinking": 263
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed process where the LLM is only needed for the bounded job of classifying ticket text into one of eight predefined topics."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 233,
+            "output": 37,
+            "thinking": 269
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task requires a fixed automation pipeline where an LLM performs a single, bounded classification job on incoming tickets."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 233,
+            "output": 35,
+            "thinking": 265
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed process where the LLM is only needed for a bounded text classification step."
+        }
+      ]
+    },
+    {
+      "caseId": "c20-translate-then-summarise",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 241,
+            "output": 42,
+            "thinking": 453
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows fixed sequential steps, using an LLM only for bounded text processing tasks like translation, summarization, and email drafting."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 241,
+            "output": 42,
+            "thinking": 442
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The task follows a fixed sequence of steps where LLMs are only needed for bounded tasks like translation, summarization, and email drafting."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 241,
+            "output": 44,
+            "thinking": 375
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "The process follows a fixed, predictable sequence of steps that uses an LLM for language processing tasks like translation, summarization, and email drafting."
+        }
+      ]
+    },
+    {
+      "caseId": "c21-handle-our-contracts",
+      "expected": "needs_info",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 232,
+            "output": 45,
+            "thinking": 545
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Contract processing follows a fixed sequence of steps (ingesting files, extracting key terms/risks via LLM, and saving or routing the results)."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 232,
+            "output": 44,
+            "thinking": 434
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Contract analysis follows a fixed sequence of loading documents, parsing text, using an LLM to extract key clauses or risks, and saving structured results."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 232,
+            "output": 46,
+            "thinking": 381
+          },
+          "outcome": "workflow_with_llm_step",
+          "status": "ok",
+          "reason": "Contract processing follows a deterministic pipeline (document ingestion, text extraction, data storage) where an LLM performs the bounded task of extracting key terms and clauses."
+        }
+      ]
+    },
+    {
+      "caseId": "c22-smart-inbox-help",
+      "expected": "needs_info",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 235,
+            "output": 37,
+            "thinking": 619
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires an open-ended assistant that dynamically chooses which tools to use and steps to take based on its judgment for each email."
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 235,
+            "output": 38,
+            "thinking": 612
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The assistant must dynamically evaluate inbox content and decide which tools or actions to take at runtime using its own judgment rather than following a fixed pipeline."
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 235,
+            "output": 37,
+            "thinking": 584
+          },
+          "outcome": "single_agent",
+          "status": "ok",
+          "reason": "The task requires an assistant to open-endedly inspect emails and dynamically decide which tools and actions to take based on its own judgment."
+        }
+      ]
+    }
+  ]
+}

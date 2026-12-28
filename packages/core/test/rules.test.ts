@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RULES, type TaskProfile } from "../src/index.js";
-import { AGENT, LLM_STEP, MULTI, decide, firedIds, profile } from "./helpers.js";
+import { AGENT, AGENT_STEP, LLM_STEP, MULTI, decide, firedIds, profile } from "./helpers.js";
 
 /**
  * One case per rule: a profile where it fires, and a near miss where it does not.
@@ -20,6 +20,11 @@ const CASES: Record<string, { fires: TaskProfile; nearMiss: TaskProfile }> = {
     fires: profile({ stepsKnownInAdvance: "no", judgment: "bounded", nextStepDependsOnResults: "no" }),
     nearMiss: profile({ stepsKnownInAdvance: "no", judgment: "bounded", nextStepDependsOnResults: "yes" }),
   },
+  A3c: { fires: profile(AGENT_STEP), nearMiss: profile(LLM_STEP) },
+  A4b: {
+    fires: profile(AGENT_STEP, { stepsKnownInAdvance: "no" }),
+    nearMiss: profile(AGENT_STEP, { stepsKnownInAdvance: "no", nextStepDependsOnResults: "yes" }),
+  },
   A5: { fires: profile(AGENT), nearMiss: profile(MULTI) },
   A6: { fires: profile(MULTI), nearMiss: profile(AGENT, { separableSubtasks: "shared_access" }) },
   C1a: {
@@ -38,6 +43,10 @@ const CASES: Record<string, { fires: TaskProfile; nearMiss: TaskProfile }> = {
   C4: {
     fires: profile(AGENT, { separableSubtasks: "shared_access" }),
     nearMiss: profile(LLM_STEP, { separableSubtasks: "shared_access" }),
+  },
+  C6: {
+    fires: profile(AGENT, { toolLoopInOneStep: "yes" }),
+    nearMiss: profile(AGENT_STEP),
   },
   G1a: { fires: profile(LLM_STEP, { writes: "irreversible" }), nearMiss: profile({ writes: "irreversible" }) },
   "G1a-V": {
@@ -80,6 +89,7 @@ const CASES: Record<string, { fires: TaskProfile; nearMiss: TaskProfile }> = {
     fires: profile(AGENT, { inputSource: "untrusted" }),
     nearMiss: profile(LLM_STEP, { inputSource: "untrusted" }),
   },
+  G17: { fires: profile(AGENT_STEP), nearMiss: profile(AGENT) },
   // v0.2. G13, G14 and G16 fire on every decided design, so their near miss is a profile that asks instead.
   G13: { fires: profile(), nearMiss: ASKS },
   G4c: { fires: profile({ sensitiveData: "financial" }), nearMiss: profile() },
@@ -121,6 +131,8 @@ describe("approach rules pick the expected approach", () => {
     A3a: "workflow_with_llm_step",
     A3b: "workflow_with_llm_step",
     A4: "workflow_with_llm_step",
+    A3c: "workflow_with_agent_step",
+    A4b: "workflow_with_agent_step",
     A5: "single_agent",
     A6: "multi_agent",
   } as const;

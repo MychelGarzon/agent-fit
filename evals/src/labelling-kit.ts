@@ -1,6 +1,6 @@
 /**
- * Builds the blinded labelling kit for an outside labeller from core's own text, so the design
- * definitions and questionnaire cannot drift from what the project uses.
+ * Builds the v0.1 blinded labelling kit for an outside labeller from the text of core as npm 0.1.0 had
+ * it (core-v010.ts), because the committed kit is frozen. The v0.2 kit is in hybrid/labelling-kit.ts.
  *
  *   node src/labelling-kit.ts
  *       writes evals/labelling/INSTRUCTIONS.md and evals/labelling/template.csv (header only)
@@ -19,11 +19,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { APPROACHES, APPROACH_DEFINITIONS, QUESTIONNAIRE, RISK_FIELD_INSTRUCTION, type FieldGuide } from "@agent-fit/core";
 import { loadCases } from "./cases.ts";
+import { core010 } from "./core-v010.ts";
 import { holdoutDescription, loadHoldout } from "./holdout.ts";
 import { loadReal } from "./real.ts";
 import { toCsv } from "./csv.ts";
+
+const { APPROACHES, APPROACH_DEFINITIONS, QUESTIONNAIRE, RISK_FIELD_INSTRUCTION } = core010;
 
 export const TEMPLATE_COLUMNS: readonly string[] = [
   "case_id",
@@ -35,7 +37,7 @@ export const TEMPLATE_COLUMNS: readonly string[] = [
 ];
 
 /** Core's guidance, minus the sentences that describe how the tool treats unknown values. */
-export function labellerGuidance(g: FieldGuide): string {
+export function labellerGuidance(g: { readonly guidance: string }): string {
   return g.guidance
     .replace(RISK_FIELD_INSTRUCTION, "")
     .replace(/;? ?the stricter approvals then apply\./, ".")

@@ -5,6 +5,7 @@ export const BASE: TaskProfile = {
   stepsKnownInAdvance: "yes",
   judgment: "none",
   nextStepDependsOnResults: "no",
+  toolLoopInOneStep: "no",
   separableSubtasks: "none",
   writes: "none",
   sensitiveData: "none",
@@ -14,6 +15,8 @@ export const BASE: TaskProfile = {
 };
 
 export const LLM_STEP: Partial<TaskProfile> = { judgment: "bounded" };
+/** A fixed path where one step needs a tool loop. */
+export const AGENT_STEP: Partial<TaskProfile> = { judgment: "bounded", toolLoopInOneStep: "yes" };
 export const AGENT: Partial<TaskProfile> = {
   stepsKnownInAdvance: "no",
   judgment: "bounded",

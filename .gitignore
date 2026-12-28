@@ -4,4 +4,5 @@ dist/
 *.log
 graphify-out/
 evals/holdout/local/
+evals/holdout-v0.2/local/
 evals/real/blocklist.local.txt

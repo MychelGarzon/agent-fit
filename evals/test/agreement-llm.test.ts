@@ -12,7 +12,7 @@ const row = (id: string, design: Labelled["design"], over: Partial<Labelled["fie
   description: "d",
   design,
   questions: [],
-  fields: { stepsKnownInAdvance: "yes", judgment: "none", nextStepDependsOnResults: "no", separableSubtasks: "none", writes: "none", sensitiveData: "none", inputSource: "trusted", outputCheckable: "automatically", volumePerDay: "unknown", ...over },
+  fields: { stepsKnownInAdvance: "yes", judgment: "none", nextStepDependsOnResults: "no", toolLoopInOneStep: null, separableSubtasks: "none", writes: "none", sensitiveData: "none", inputSource: "trusted", outputCheckable: "automatically", volumePerDay: "unknown", ...over },
 });
 
 describe("contestedCases", () => {

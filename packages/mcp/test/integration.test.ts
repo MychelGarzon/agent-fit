@@ -91,6 +91,15 @@ describe("tools list", () => {
     expect(d).toMatch(/Read-only/);
   });
 
+  it("the descriptions name the agent step and explain the tool loop field", async () => {
+    const { tools } = await client.listTools();
+    const get = (n: string) => tools.find((t) => t.name === n)?.description ?? "";
+    for (const t of tools) expect(t.description, t.name).toMatch(/a workflow with one agent step/);
+    expect(get("get_questions")).toMatch(/answer stepsKnownInAdvance for the steps around it/);
+    expect(get("recommend_approach")).toMatch(/workflow_with_agent_step/);
+    expect(get("recommend_approach")).toMatch(/couldChangeApproachTo, ask it first/);
+  });
+
   it("get_questions tells the caller not to invent answers", async () => {
     const { tools } = await client.listTools();
     const d = tools.find((t) => t.name === "get_questions")?.description ?? "";
@@ -110,7 +119,7 @@ describe("get_questions", () => {
     const r = await call("get_questions");
     expect(r.isError).toBeFalsy();
     const out = QuestionsOutputSchema.parse(structured(r));
-    expect(out.questions).toHaveLength(9);
+    expect(out.questions).toHaveLength(10);
     expect(out.riskFieldInstruction).toBe(RISK_FIELD_INSTRUCTION);
     // The text block mirrors the structured content for clients that ignore structuredContent.
     const text = (r.content as { type: string; text: string }[])[0]?.text ?? "";
@@ -129,6 +138,21 @@ describe("recommend_approach", () => {
     expect(out.recommendation.approach).toBe("workflow");
     expect(out.evidenceCheck.accepted).toEqual([{ field: "writes", value: "irreversible", evidence: "texts me if it goes down" }]);
     expect(out.evidenceCheck.downgraded).toEqual([]);
+  });
+
+  it("accepts a call written for 0.1.0 (no toolLoopInOneStep), keeps its approach and offers the new question", async () => {
+    const r = await call("recommend_approach", { taskText: TEXT, profile: profile({ judgment: "bounded" }) });
+    expect(r.isError).toBeFalsy();
+    const { recommendation } = RecommendOutputSchema.parse(structured(r));
+    if (recommendation.approach === "needs_info") throw new Error("expected a decision");
+    expect(recommendation.approach).toBe("workflow_with_llm_step");
+    expect(recommendation.openQuestions.at(-1)).toMatchObject({ field: "toolLoopInOneStep", assumed: "no", couldChangeApproachTo: "workflow_with_agent_step" });
+  });
+
+  it("returns workflow_with_agent_step when one step needs a tool loop", async () => {
+    const r = await call("recommend_approach", { taskText: TEXT, profile: profile({ judgment: "bounded", toolLoopInOneStep: "yes" }) });
+    const { recommendation } = RecommendOutputSchema.parse(structured(r));
+    expect(recommendation.approach).toBe("workflow_with_agent_step");
   });
 
   it("downgrades an invented quote and returns provisional guardrails and an open question", async () => {
