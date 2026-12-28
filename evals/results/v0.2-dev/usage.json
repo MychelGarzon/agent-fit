@@ -1,0 +1,11 @@
+{
+  "input": 82044,
+  "output": 8887,
+  "thinking": 184680,
+  "total": 275611,
+  "cost_usd": 0.7874,
+  "rates_per_M_usd": {
+    "input": 0.75,
+    "output_and_thinking": 3.75
+  }
+}

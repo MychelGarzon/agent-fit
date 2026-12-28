@@ -16,6 +16,18 @@ import { checkModel, complete as realComplete, config } from "../llm.ts";
 import { runB, runC, runD } from "./run.ts";
 
 const RUNS = 3;
+const TOKEN_CAP = 500_000;
+const used = { input: 0, output: 0, thinking: 0 };
+const total = () => used.input + used.output + used.thinking;
+const cost = () => (used.input * 0.75 + (used.output + used.thinking) * 3.75) / 1e6;
+const capped: typeof realComplete = async (prompt) => {
+  if (total() >= TOKEN_CAP) throw new Error(`Token cap ${TOKEN_CAP} reached (${total()}). Stopped.`);
+  const r = await realComplete(prompt);
+  used.input += r.inputTokens;
+  used.output += r.outputTokens;
+  used.thinking += r.thinkingTokens;
+  return r;
+};
 const casesUrl = new URL("../../cases-v0.2.json", import.meta.url);
 const outDir = fileURLToPath(new URL("../../results/v0.2-dev/", import.meta.url));
 
@@ -43,15 +55,23 @@ async function main() {
     const old = core010.recommend(nine as never);
     return { caseId: c.id, expected: c.expected, outcome: r.approach, asked: r.approach === "needs_info" ? r.questions?.map((q) => q.field) : undefined, outcome_v010: old.approach };
   }));
-  for (const [name, fn] of [["b", runB], ["c", runC], ["d", runD]] as const) {
-    const results = [];
-    for (const c of cases) {
-      const runs = [];
-      for (let r = 1; r <= RUNS; r++) runs.push(await fn(realComplete, c.description, r));
-      results.push({ caseId: c.id, expected: c.expected, runs });
+  try {
+    for (const [name, fn] of [["b", runB], ["c", runC], ["d", runD]] as const) {
+      const results: { caseId: string; expected: string; runs: unknown[] }[] = [];
+      try {
+        for (const c of cases) {
+          const runs: unknown[] = [];
+          results.push({ caseId: c.id, expected: c.expected, runs });
+          for (let r = 1; r <= RUNS; r++) runs.push(await fn(capped, c.description, r));
+        }
+      } finally {
+        write(name, results);
+      }
+      console.log(`${name}: done, ${results.length} cases, tokens so far ${total()}`);
     }
-    write(name, results);
-    console.log(`${name}: done, ${results.length} cases`);
+  } finally {
+    writeFileSync(`${outDir}usage.json`, JSON.stringify({ ...used, total: total(), cost_usd: Number(cost().toFixed(4)), rates_per_M_usd: { input: 0.75, output_and_thinking: 3.75 } }, null, 2) + "\n");
+    console.log(`usage ${JSON.stringify(used)} total ${total()} cost $${cost().toFixed(4)}`);
   }
 }
 

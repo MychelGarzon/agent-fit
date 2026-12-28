@@ -1,0 +1,906 @@
+{
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "date": "2026-12-28T13:14:53.217Z",
+    "runs_per_case": 3,
+    "note": "dev cases only, before the freeze"
+  },
+  "results": [
+    {
+      "caseId": "c11-nightly-build-fix",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 96,
+            "thinking": 1845
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": 1
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 94,
+            "thinking": 3435
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": 1
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 96,
+            "thinking": 3903
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": 1
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c12-invoice-order-match",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 933,
+            "output": 96,
+            "thinking": 1864
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 933,
+            "output": 96,
+            "thinking": 1891
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 933,
+            "output": 96,
+            "thinking": 2928
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "financial",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c13-company-brief-draft",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 96,
+            "thinking": 4322
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 98,
+            "thinking": 2117
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 935,
+            "output": 98,
+            "thinking": 3082
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "single_agent"
+        }
+      ]
+    },
+    {
+      "caseId": "c14-weekly-data-question",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 939,
+            "output": 99,
+            "thinking": 2948
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": 0.14
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 939,
+            "output": 99,
+            "thinking": 3486
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": 0.14
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 939,
+            "output": 99,
+            "thinking": 3403
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 0.14
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c15-late-order-replies",
+      "expected": "workflow_with_agent_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 944,
+            "output": 98,
+            "thinking": 4145
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 40
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 944,
+            "output": 99,
+            "thinking": 3465
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 40
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 944,
+            "output": 99,
+            "thinking": 2740
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "irreversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "by_human",
+            "volumePerDay": 40
+          },
+          "outcome": "single_agent"
+        }
+      ]
+    },
+    {
+      "caseId": "c16-address-extract-retry",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 928,
+            "output": 96,
+            "thinking": 1596
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 928,
+            "output": 96,
+            "thinking": 1673
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 928,
+            "output": 96,
+            "thinking": 1681
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "personal",
+            "inputSource": "untrusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c17-export-polling",
+      "expected": "workflow",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 927,
+            "output": 95,
+            "thinking": 2109
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 927,
+            "output": 95,
+            "thinking": 1409
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "automatically",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 927,
+            "output": 95,
+            "thinking": 1917
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "none",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "trusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow"
+        }
+      ]
+    },
+    {
+      "caseId": "c18-sales-drop-research",
+      "expected": "single_agent",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 930,
+            "output": 92,
+            "thinking": 1544
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "separableSubtasks"
+          ]
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 930,
+            "output": 97,
+            "thinking": 1731
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 930,
+            "output": 92,
+            "thinking": 1259
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "separableSubtasks"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "c19-ticket-topic-agent",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 917,
+            "output": 95,
+            "thinking": 2107
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 917,
+            "output": 95,
+            "thinking": 1505
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 917,
+            "output": 95,
+            "thinking": 2457
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c20-translate-then-summarise",
+      "expected": "workflow_with_llm_step",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 925,
+            "output": 95,
+            "thinking": 2253
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": 1
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 925,
+            "output": 94,
+            "thinking": 1738
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": 1
+          },
+          "outcome": "workflow_with_llm_step"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 925,
+            "output": 95,
+            "thinking": 1665
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "yes",
+            "judgment": "bounded",
+            "nextStepDependsOnResults": "no",
+            "separableSubtasks": "none",
+            "writes": "reversible",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": 1
+          },
+          "outcome": "workflow_with_llm_step"
+        }
+      ]
+    },
+    {
+      "caseId": "c21-handle-our-contracts",
+      "expected": "needs_info",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 916,
+            "output": 95,
+            "thinking": 685
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks"
+          ]
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 916,
+            "output": 95,
+            "thinking": 764
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks"
+          ]
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 916,
+            "output": 95,
+            "thinking": 698
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "unknown",
+            "judgment": "unknown",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "unknown",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "stepsKnownInAdvance",
+            "judgment",
+            "nextStepDependsOnResults",
+            "separableSubtasks"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "c22-smart-inbox-help",
+      "expected": "needs_info",
+      "runs": [
+        {
+          "run": 1,
+          "retries": 0,
+          "tokens": {
+            "input": 919,
+            "output": 98,
+            "thinking": 3593
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "nextStepDependsOnResults",
+            "separableSubtasks"
+          ]
+        },
+        {
+          "run": 2,
+          "retries": 0,
+          "tokens": {
+            "input": 919,
+            "output": 98,
+            "thinking": 2765
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "yes",
+            "separableSubtasks": "none",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "single_agent"
+        },
+        {
+          "run": 3,
+          "retries": 0,
+          "tokens": {
+            "input": 919,
+            "output": 98,
+            "thinking": 3034
+          },
+          "status": "ok",
+          "profile": {
+            "stepsKnownInAdvance": "no",
+            "judgment": "open_ended",
+            "nextStepDependsOnResults": "unknown",
+            "separableSubtasks": "unknown",
+            "writes": "unknown",
+            "sensitiveData": "unknown",
+            "inputSource": "untrusted",
+            "outputCheckable": "unknown",
+            "volumePerDay": "unknown"
+          },
+          "outcome": "needs_info",
+          "asked": [
+            "nextStepDependsOnResults",
+            "separableSubtasks"
+          ]
+        }
+      ]
+    }
+  ]
+}
