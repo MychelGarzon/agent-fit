@@ -51,7 +51,7 @@ async function main() {
   await checkModel();
   write("a", cases.map((c) => {
     const r = recommend(c.profile);
-    const { toolLoopInOneStep: _dropped, ...nine } = c.profile;
+    const nine = Object.fromEntries(Object.entries(c.profile).filter(([field]) => field !== "toolLoopInOneStep"));
     const old = core010.recommend(nine as never);
     return { caseId: c.id, expected: c.expected, outcome: r.approach, asked: r.approach === "needs_info" ? r.questions?.map((q) => q.field) : undefined, outcome_v010: old.approach };
   }));
